@@ -225,7 +225,7 @@ corrected_sections <- BlueCarbon::decompact(
 corrected_sections <- corrected_sections |>
   mutate(
     h = maxd_corrected - mind_corrected, # depth interval of sample 
-    oc = (dbd_corrected* (total_carbon_pct / 100)) * h,
+    oc =  total_carbon_pct,
     midd = (mind_corrected + maxd_corrected)/2 
   )
 
@@ -375,6 +375,7 @@ write_csv(mapping_data, file.path(output_folder, "core_summary.csv"))
 write_csv(mapping_data, file.path(output_folder, "mapping_data.csv"))
 ggsave(file.path(output_folder, "sediment_profiles.png"), Profile_plot1, width = 9, height = 5, dpi = 200)
 ggsave(file.path(output_folder, "cumulative_carbon_stock.png"), cumulative_plot1, width = 8, height = 6, dpi = 200)
+
 
 
 
