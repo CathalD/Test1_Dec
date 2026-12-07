@@ -2,7 +2,7 @@
 
 # Chemainus River Estuary Carbon Project
 
-setwd("C:/Users/cdoherty/Documents/Carbon Analysis and Mapping/BlueCarbon/Chemainus_Estuary/Carbon_ChemainusEstuary")
+#setwd("C:/Users/cdoherty/Documents/Carbon Analysis and Mapping/BlueCarbon/Chemainus_Estuary/Carbon_ChemainusEstuary")
 
 workbook <- "data/field/Chem_carbondata.xlsx"
 

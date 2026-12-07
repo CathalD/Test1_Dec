@@ -2,7 +2,7 @@
 
 # Part 2.1 - Spatial Analysis with Local data only
 
-setwd("C:/Users/cdoherty/Documents/Carbon Analysis and Mapping/BlueCarbon/Chemainus_Estuary/Carbon_ChemainusEstuary")
+#setwd("C:/Users/cdoherty/Documents/Carbon Analysis and Mapping/BlueCarbon/Chemainus_Estuary/Carbon_ChemainusEstuary")
 
 
 
@@ -226,6 +226,321 @@ ggplot(plot_df_Mat, aes(X, Y)) +
 
 
 
+# Now here we can redo everything - Setting the depth interval and optimizing the hyperparameters
+
+# Tune IDW power using all available training cores
+idw_powers <- c(0, 1, 2, 3)
+
+# Leave one core out at a time and use all remaining cores
+score_idw <- function(power) {
+  bind_rows(lapply(seq_len(nrow(core_data)), function(i) {
+    train <- core_data[-i, ]
+    test <- core_data[i, ]
+    
+    predicted <- gstat::idw(
+      log_stock_0_15 ~ 1,
+      locations = train,
+      newdata = test,
+      idp = power,
+      nmax = Inf,
+      debug.level = 0
+    )$var1.pred
+    
+    site_means <- tapply(train$stock_0_15, train$Site.ID, mean)
+    
+    data.frame(
+      power = power,
+      site = test$Site.ID,
+      core = test$Core.ID,
+      log_error = predicted - test$log_stock_0_15,
+      pooled_log_error = log(mean(site_means)) - test$log_stock_0_15
+    )
+  }))
+}
+
+idw_cv <- bind_rows(lapply(idw_powers, score_idw))
+
+idw_scores <- idw_cv |>
+  group_by(power) |>
+  summarise(log_rmse = sqrt(mean(log_error^2)), .groups = "drop") |>
+  arrange(log_rmse)
+
+pooled_score <- idw_cv |>
+  distinct(site, core, pooled_log_error) |>
+  summarise(log_rmse = sqrt(mean(pooled_log_error^2)))
+
+print(idw_scores)
+print(pooled_score)
+
+# Refit the best distance-weighted setting on all cores
+best_spatial_idw <- idw_scores |>
+  filter(power > 0) |>
+  slice(1)
+
+idw_prediction <- gstat::idw(
+  log_stock_0_15 ~ 1,
+  locations = core_data,
+  newdata = pred_points,
+  idp = best_spatial_idw$power,
+  nmax = Inf,
+  debug.level = 0
+)
+
+idw_map <- cells
+idw_map$stock_pred <- exp(idw_prediction$var1.pred)
+
+print(
+  ggplot(idw_map) +
+    geom_sf(aes(fill = stock_pred), colour = NA) +
+    geom_sf(data = core_data, colour = "black", size = 1.5) +
+    scale_fill_viridis_c(name = "kg C/m²") +
+    labs(title = "Tuned IDW stock prediction, 0–15 cm") +
+    theme_minimal()
+)
 
 
+
+
+
+# Krig parameter settings (distance and smoothness)
+
+# Build an empirical variogram from all cores
+emp_variogram <- gstat::variogram(
+  log_stock_0_15 ~ 1,
+  locations = core_data,
+  cutoff = 1500,
+  width = 250
+)
+
+matern_grid <- expand.grid(
+  scale_m = c(250, 500, 1000, 2000),
+  smoothness = c(0.5, 1.5, 2.5)
+)
+matern_nugget_fraction <- 0.05
+
+fit_matern_candidate <- function(scale_m, smoothness) {
+  unit_model <- gstat::vgm(
+    psill = 1 - matern_nugget_fraction,
+    model = "Mat",
+    range = scale_m,
+    nugget = matern_nugget_fraction,
+    kappa = smoothness
+  )
+  
+  unit_gamma <- gstat::variogramLine(
+    unit_model, dist_vector = emp_variogram$dist
+  )$gamma
+  
+  # Fit the total sill, weighting bins by their number of core pairs
+  weights <- emp_variogram$np
+  observed <- emp_variogram$gamma
+  sill <- sum(weights * unit_gamma * observed) /
+    sum(weights * unit_gamma^2)
+  
+  model <- gstat::vgm(
+    psill = (1 - matern_nugget_fraction) * sill,
+    model = "Mat",
+    range = scale_m,
+    nugget = matern_nugget_fraction * sill,
+    kappa = smoothness
+  )
+  
+  list(
+    model = model,
+    fit_error = sqrt(weighted.mean((observed - sill * unit_gamma)^2, weights))
+  )
+}
+
+matern_fits <- Map(
+  fit_matern_candidate, matern_grid$scale_m, matern_grid$smoothness
+)
+matern_grid$fit_error <- vapply(matern_fits, function(fit) fit$fit_error, numeric(1))
+
+print(arrange(matern_grid, fit_error))
+
+best_matern <- which.min(matern_grid$fit_error)
+matern_model <- matern_fits[[best_matern]]$model
+
+
+# Heatmap of the Matérn parameter combinations
+print(
+  ggplot(matern_grid, aes(factor(scale_m), factor(smoothness), fill = fit_error)) +
+    geom_tile(colour = "white") +
+    geom_text(aes(label = sprintf("%.4f", fit_error))) +
+    scale_fill_gradient(low = "#66c2a4", high = "#f7fbff") +
+    labs(
+      x = "Matérn distance scale (m)",
+      y = "Matérn smoothness",
+      fill = "Variogram RMSE"
+    ) +
+    theme_minimal()
+)
+
+
+matern_score_table <- matern_grid |>
+  arrange(smoothness, scale_m) |>
+  transmute(
+    smoothness,
+    distance = paste0(scale_m, " m"),
+    variogram_rmse = round(fit_error, 4)
+  ) |>
+  tidyr::pivot_wider(
+    names_from = distance,
+    values_from = variogram_rmse
+  )
+
+View(matern_score_table)
+
+# Compare the empirical points with the selected Matérn curve
+print(plot(emp_variogram, matern_model))
+
+
+matern_prediction <- gstat::krige(
+  log_stock_0_15 ~ 1,
+  locations = core_data,
+  newdata = pred_points,
+  model = matern_model,
+  nmax = Inf,
+  debug.level = 0
+)
+
+matern_map <- cells
+matern_map$stock_pred <- exp(matern_prediction$var1.pred)
+matern_map$log_prediction_variance <- matern_prediction$var1.var
+
+print(
+  ggplot(matern_map) +
+    geom_sf(aes(fill = stock_pred), colour = NA) +
+    geom_sf(data = core_data, colour = "black", size = 1.5) +
+    scale_fill_viridis_c(name = "kg C/m²") +
+    labs(title = "Matérn kriging, 0–15 cm") +
+    theme_minimal()
+)
+
+
+
+
+
+# Model evaluation ------
+
+# Compare all three methods on the same held-out cores
+matern_core_pred <- vapply(seq_len(nrow(core_data)), function(i) {
+  train <- core_data[-i, ]
+  test <- core_data[i, ]
+  
+  # Refit the sill while keeping the selected scale and smoothness fixed
+  fold_variogram <- gstat::variogram(
+    log_stock_0_15 ~ 1, locations = train, cutoff = 1500, width = 250
+  )
+  fitted <- gstat::variogramLine(
+    matern_model, dist_vector = fold_variogram$dist
+  )$gamma
+  weights <- fold_variogram$np
+  sill_multiplier <- sum(weights * fitted * fold_variogram$gamma) /
+    sum(weights * fitted^2)
+  
+  fold_model <- matern_model
+  fold_model$psill <- fold_model$psill * sill_multiplier
+  
+  gstat::krige(
+    log_stock_0_15 ~ 1, train, test, model = fold_model,
+    nmax = Inf, debug.level = 0
+  )$var1.pred
+}, numeric(1))
+
+methods <- c("Pooled mean", "IDW", "Matérn")
+core_results <- data.frame(
+  core = core_data$Core.ID,
+  observed = core_data$stock_0_15,
+  matern = exp(matern_core_pred)
+)
+
+comparison <- idw_cv |>
+  filter(power == best_spatial_idw$power) |>
+  left_join(core_results, by = "core") |>
+  transmute(
+    core, site, observed,
+    `Pooled mean` = observed * exp(pooled_log_error),
+    IDW = observed * exp(log_error),
+    `Matérn` = matern
+  ) |>
+  tidyr::pivot_longer(all_of(methods), names_to = "method", values_to = "predicted") |>
+  mutate(method = factor(method, levels = methods))
+
+comparison_scores <- comparison |>
+  group_by(method) |>
+  summarise(
+    log_rmse = sqrt(mean((log(predicted) - log(observed))^2)),
+    mae_kg_m2 = mean(abs(predicted - observed)),
+    bias_kg_m2 = mean(predicted - observed),
+    .groups = "drop"
+  )
+
+print(comparison_scores)
+
+# Plot the predictions at the held-out core locations
+stock_limits <- range(c(comparison$observed, comparison$predicted))
+comparison_scatter <- ggplot(comparison, aes(observed, predicted, colour = site)) +
+  geom_abline(slope = 1, intercept = 0, linetype = "dashed", colour = "grey55") +
+  geom_point(size = 2.6) +
+  facet_wrap(~ method, nrow = 1) +
+  coord_equal(xlim = stock_limits, ylim = stock_limits) +
+  scale_colour_brewer(palette = "Dark2", name = "Site") +
+  labs(
+    title = "Held-out core predictions",
+    x = "Observed stock (kg C/m²)",
+    y = "Predicted stock (kg C/m²)"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+
+print(comparison_scatter)
+
+# Put the all-core maps on the same colour scale
+pooled_stock <- mean(tapply(core_data$stock_0_15, core_data$Site.ID, mean))
+map_panels <- bind_rows(
+  mutate(cells, method = "Pooled mean", stock_pred = pooled_stock),
+  mutate(idw_map, method = "IDW"),
+  mutate(matern_map, method = "Matérn")
+) |>
+  mutate(method = factor(method, levels = methods))
+
+comparison_map <- ggplot(map_panels) +
+  geom_sf(aes(fill = stock_pred), colour = NA) +
+  geom_sf(data = boundary, fill = NA, colour = "grey20",
+          linetype = "dashed", linewidth = 0.3) +
+  geom_sf(data = core_data, shape = 21, fill = "white", size = 1.8) +
+  facet_wrap(~ method, nrow = 1) +
+  scale_fill_viridis_c(name = "Stock (kg C/m²)") +
+  coord_sf(datum = NA) +
+  labs(
+    title = "Chemainus sediment carbon stock, 0–15 cm",
+    caption = "Dots show cores. The dashed line marks the Chemainus boundary."
+  ) +
+  theme_void() +
+  theme(legend.position = "bottom", panel.spacing = grid::unit(0.8, "lines"))
+
+print(comparison_map)
+
+likelihood_scores <- bind_rows(
+  aic_table |>
+    filter(model == "Independent constant mean") |>
+    transmute(method = "Pooled mean", likelihood_model = model, AIC, AICc),
+  aic_table |>
+    filter(startsWith(model, "Matérn")) |>
+    slice_min(AICc, n = 1, with_ties = FALSE) |>
+    transmute(method = "Matérn", likelihood_model = model, AIC, AICc),
+  tibble(
+    method = "IDW",
+    likelihood_model = "No fitted likelihood",
+    AIC = NA_real_,
+    AICc = NA_real_
+  )
+)
+
+model_selection_summary <- comparison_scores |>
+  mutate(method = as.character(method)) |>
+  left_join(likelihood_scores, by = "method")
+
+print(model_selection_summary)
 
