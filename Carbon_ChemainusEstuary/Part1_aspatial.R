@@ -2,12 +2,12 @@
 
 # Chemainus River Estuary Carbon Project
 
-setwd("C:/Users/cdoherty/Documents/Carbon Analysis and Mapping/BlueCarbon/Chemainus_Estuary/Carbon_ChemainusEstuary")
+#setwd("C:/Users/cdoherty/Documents/Carbon Analysis and Mapping/BlueCarbon/Chemainus_Estuary/Carbon_ChemainusEstuary")
 
 workbook <- "data/field/Chem_carbondata.xlsx"
 
-
-reference_file <- "data/reference/janousek_core_locations.csv.gz"
+#Option to compare to external data:
+#reference_file <- "data/reference/janousek_core_locations.csv.gz"
 reporting_depth_cm <- 100
 
 output_folder <- "outputs/script1"  # Keep this path for the existing Script 2.
@@ -19,6 +19,7 @@ data_label <- "Chemainus River Estuary Carbon Project"
 diameter_cm <- 3
 
 
+#For external data comparision
 # Both field data and comparison data will have a "habitat label", here we will make sure they align
 habitat_codes <- c(
   em = "EM", "salt marsh" = "EM", saltmarsh = "EM", "tidal marsh" = "EM",
@@ -32,6 +33,11 @@ habitat_names <- c(EM = "Salt marsh", SG = "Seagrass", FL = "Tideflat", TS = "Ti
 
 
 
+
+
+# Analysis Starts here
+
+
 # ==============================
 # Import packages - 
 library(readxl)
@@ -43,7 +49,6 @@ library(janitor)
 
 
 # Read in workbook sheet 1
-# There are 3 general sites to consider
 
 sites <- read_excel(
   workbook,
@@ -169,7 +174,8 @@ sections <- read_excel(
 
 library(BlueCarbon)
 
-
+# Option to model LOI - Org C relationship
+# alternatively assume 0.5
 #loi_intercept <-
 #loi_slope <- 
 # -----------------
@@ -266,6 +272,7 @@ stocks <- stocks |>
 
 
 # Now we have out data frame we will be using, including:
+
 # 1. Carbon stocks (kg/m^2) to different depths
 # 2. Bulk density corrected for compaction
 # 3. Depth intervals corrected for compaction
@@ -283,19 +290,23 @@ Profiles <- corrected_sections |>
     bdb_cor = dbd_corrected
   )
 
+
+# Plot the data (Note to self - Make it a little more appealing...)
 Profile_plot1 <- ggplot(
   Profiles,
   aes(tc_pct, midd, colour = site_id, group = core_id)) +
-    geom_path(alpha = 0.5) +
-    geom_point(alpha = 0.75)+
-    scale_y_reverse()+
-    labs(
-      x = "Carbon concentration (%)",
-      y = "depth below ground surface (cm)",
-      colour = "site_id"
-    ) +
-    theme_bw()
+  geom_path(alpha = 0.5) +
+  geom_point(alpha = 0.75)+
+  scale_y_reverse()+
+  labs(
+    x = "Carbon concentration (%)",
+    y = "depth below ground surface (cm)",
+    colour = "site_id"
+  ) +
+  theme_bw()
 print(Profile_plot1)
+
+
 
 Profile_plot2 <- ggplot(
   Profiles,
@@ -354,12 +365,12 @@ stock_data <- cumulative_df |>
 clean_data <- cores |>
   select(`Core ID`, `Site ID`, zone, Latitude, Longitude)|>
   left_join(
-  stocks|>
-    mutate(
-      `Core ID` = core
-    ),
-  select(`Core ID`, maxd),
-  by = "Core ID")
+    stocks|>
+      mutate(
+        `Core ID` = core
+      ),
+    select(`Core ID`, maxd),
+    by = "Core ID")
 
 
 mapping_data <- clean_data |>
@@ -367,27 +378,11 @@ mapping_data <- clean_data |>
   left_join(
     stock_data|>
       select(`Core ID`, stock_0_15, stock_15_30, stock_30_50, stock_50_100, stock_max),
-      by = "Core ID")
+    by = "Core ID")
 
 
 dir.create(output_folder, recursive = TRUE, showWarnings = FALSE)
 write_csv(mapping_data, file.path(output_folder, "core_summary.csv"))
 write_csv(mapping_data, file.path(output_folder, "mapping_data.csv"))
 ggsave(file.path(output_folder, "sediment_profiles.png"), Profile_plot1, width = 9, height = 5, dpi = 200)
-ggsave(file.path(output_folder, "cumulative_carbon_stock.png"), cumulative_plot1, width = 8, height = 6, dpi = 200)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+ggsave(file.path(output_folder, "cumulative_carbon_stock.png"), cumulative_plot1, width = 8, height = 6, dpi = 200) 
