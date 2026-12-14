@@ -226,7 +226,7 @@ corrected_sections <- BlueCarbon::decompact(
 
 # Now that compaction is corrected for, we can run some Carbon analyses
 
-# Step 1 - estimate carbon stocks
+# Step 1 - depth interval, carbon and mid depth of each sample
 
 corrected_sections <- corrected_sections |>
   mutate(
@@ -235,40 +235,65 @@ corrected_sections <- corrected_sections |>
     midd = (mind_corrected + maxd_corrected)/2 
   )
 
-stocks <- estimate_oc_stock(
+# Step 2 - Carbon stocks at different depths
+
+# First we work through one depth, 0-15 cm
+# The package cuts the core at the depth we give it
+stock_15 <- estimate_oc_stock(
   df = corrected_sections,
   core = "Core ID",
   mind = "mind_corrected",
   maxd = "maxd_corrected",
+  depth = 15,
   dbd = "dbd_corrected",
   oc = "oc"
 )
 
-stocks_100 <- estimate_oc_stock(
-  df = corrected_sections,
-  core = "Core ID",
-  mind = "mind_corrected",
-  maxd = "maxd_corrected",
-  depth = 100,
-  dbd = "dbd_corrected",
-  oc = "oc"
-)
-
-stocks_30 <- estimate_oc_stock(
-  df = corrected_sections,
-  core = "Core ID",
-  mind = "mind_corrected",
-  maxd = "maxd_corrected",
-  depth = 30,
-  dbd = "dbd_corrected",
-  oc = "oc"
-)
-
-
-stocks <- stocks |>
+# The package gives g/cm^2, multiply by 10 to get kg/m^2
+stock_15 <- stock_15 |>
   mutate(
-    stock_kgm2 = (stocks$stock)* ((100*100)/(1000))
+    `Core ID` = core,
+    stock_0_15 = stock * 10
+  ) |>
+  select(`Core ID`, maxd, stock_0_15)
+
+# Start our two data frames. For the first depth they are the same
+stock_increments <- stock_15
+stock_cumulative <- stock_15
+
+# Now loop through the other depths
+top_depths <- c(15, 30, 50)
+bottom_depths <- c(30, 50, 100)
+
+for (i in 1:3) {
+
+  top <- top_depths[i]
+  bottom <- bottom_depths[i]
+
+  stock_i <- estimate_oc_stock(
+    df = corrected_sections,
+    core = "Core ID",
+    mind = "mind_corrected",
+    maxd = "maxd_corrected",
+    depth = bottom,
+    dbd = "dbd_corrected",
+    oc = "oc"
   )
+
+  # Cumulative stock, from the surface to this depth
+  cumulative_name <- paste0("stock_0_", bottom)
+  stock_cumulative[[cumulative_name]] <- stock_i$stock * 10
+
+  # Increment, this depth minus the depth above it
+  above_name <- paste0("stock_0_", top)
+  increment_name <- paste0("stock_", top, "_", bottom)
+  stock_increments[[increment_name]] <- stock_cumulative[[cumulative_name]] - stock_cumulative[[above_name]]
+}
+
+# Note - where a core is shorter than the depth, the package extends a straight line
+# through its cumulative carbon. Compare maxd with the depth to see which cores these are.
+print(stock_increments)
+print(stock_cumulative)
 
 
 # Now we have out data frame we will be using, including:
@@ -349,39 +374,28 @@ print(cumulative_plot1)
 
 # Export as Mapping Data compatible in data folder for next steps:
 
-# First add the carbon dat aback into the cores df
+# Core locations, to add to both of our stock data frames
+core_info <- cores |>
+  select(`Core ID`, `Site ID`, zone, Latitude, Longitude)
 
-stock_data <- cumulative_df |>
-  group_by(`Core ID`)|>
-  summarise(
-    stock_0_15 = sum(C_sample[midd>= 0 & midd < 15], na.rm = TRUE),
-    stock_15_30 = sum(C_sample[midd>= 15 & midd < 30], na.rm = TRUE),
-    stock_30_50 = sum(C_sample[midd>= 30 & midd < 50], na.rm = TRUE),
-    stock_50_100 = sum(C_sample[midd>= 50 & midd < 100], na.rm = TRUE),
-    stock_max = sum(C_sample),
-    stock_max_check = stock_0_15 + stock_15_30 + stock_30_50 + stock_50_100
-  )
+stock_increments <- core_info |>
+  left_join(stock_increments, by = "Core ID")
 
-clean_data <- cores |>
-  select(`Core ID`, `Site ID`, zone, Latitude, Longitude)|>
-  left_join(
-    stocks|>
-      mutate(
-        `Core ID` = core
-      ),
-    select(`Core ID`, maxd),
-    by = "Core ID")
+stock_cumulative <- core_info |>
+  left_join(stock_cumulative, by = "Core ID")
 
+# Measured stock for the full length of each core
+stock_max <- cumulative_df |>
+  group_by(`Core ID`) |>
+  summarise(stock_max = sum(C_sample))
 
-mapping_data <- clean_data |>
-  select(`Core ID`, `Site ID`, zone, Latitude, Longitude, maxd, stock)|>
-  left_join(
-    stock_data|>
-      select(`Core ID`, stock_0_15, stock_15_30, stock_30_50, stock_50_100, stock_max),
-    by = "Core ID")
+mapping_data <- stock_increments |>
+  left_join(stock_max, by = "Core ID")
 
 
 dir.create(output_folder, recursive = TRUE, showWarnings = FALSE)
+write_csv(stock_increments, file.path(output_folder, "stock_increments.csv"))
+write_csv(stock_cumulative, file.path(output_folder, "stock_cumulative.csv"))
 write_csv(mapping_data, file.path(output_folder, "core_summary.csv"))
 write_csv(mapping_data, file.path(output_folder, "mapping_data.csv"))
 ggsave(file.path(output_folder, "sediment_profiles.png"), Profile_plot1, width = 9, height = 5, dpi = 200)

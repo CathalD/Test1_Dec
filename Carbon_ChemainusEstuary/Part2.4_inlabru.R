@@ -1,31 +1,46 @@
-# Part 2.4 - Bayesian spatial model for 0–15 cm stock
+# Part 2.4 - Bayesian spatial model for one depth, with two packages
+
+# Both packages fit the same model:
+#   log(stock) at a place = intercept + spatial field + noise
+# The spatial field is a smooth surface. Places close together get similar values
+
+# inlabru - averages over all of the likely settings for the field (Bayesian)
+# sdmTMB  - finds the single best setting for the field (maximum likelihood)
+
+# First we set up what they share, then we run the same 5 steps for each one
 
 library(dplyr)
+library(readr)
 library(sf)
 library(ggplot2)
 library(INLA)
 library(inlabru)
 library(fmesher)
-
-
-# Alternative Mesh and Analysis::::
-
-# install.packages("pak")
-
 library(sdmTMB)
-library(INLA)
 
 
-mapping_file <- "outputs/script1/mapping_data.csv"
+mapping_file <- "outputs/script1/stock_cumulative.csv"
 grid_file <- "outputs/script2_local/prediction_grid.gpkg"
 boundary_file <- "data/boundary/Chem1.geojson"
 output_folder <- "outputs/script2.4_inlabru"
 analysis_crs <- 32610
 
-# 1. Load the same cores and prediction grid used in Part 2.1
+# Choose the depth to map: 15, 30, 50 or 100 (cm)
+analysis_depth <- 15
+stock_column <- paste0("stock_0_", analysis_depth)
+depth_label <- paste0("0-", analysis_depth, " cm")
+
+dir.create(output_folder, recursive = TRUE, showWarnings = FALSE)
+
+
+# Shared set up ------
+
+# Load the same cores and prediction grid used in Part 2.1
 core_data <- read.csv(mapping_file) |>
   st_as_sf(coords = c("Longitude", "Latitude"), crs = 4326) |>
   st_transform(analysis_crs)
+
+core_data$stock <- core_data[[stock_column]]
 
 cells <- st_read(grid_file, quiet = TRUE) |>
   st_transform(analysis_crs)
@@ -41,7 +56,8 @@ boundary <- st_read(boundary_file, quiet = TRUE) |>
 
 aoi <- st_buffer(st_union(st_geometry(boundary)), dist = 400)
 
-# 2. Build the mesh and define the Matérn spatial field
+# The mesh is a net of triangles. The spatial field is estimated at the corners
+# Small triangles in our area, and bigger ones outside of it
 mesh <- fm_mesh_2d(
   loc = core_data,
   boundary = aoi,
@@ -51,34 +67,53 @@ mesh <- fm_mesh_2d(
   crs = st_crs(core_data)
 )
 
-spde <- inla.spde2.pcmatern(
-  mesh = mesh,
-  prior.range = c(300, 0.05),
-  prior.sigma = c(2, 0.05)
+print(
+  ggplot() +
+    geom_fm(data = mesh) +
+    geom_sf(data = core_data, colour = "red", size = 2) +
+    labs(title = "Mesh used by both packages") +
+    theme_minimal()
 )
 
-# 3. Fit the lognormal model using the original stock column
+# The priors, what we believe before we see the data. Both packages use these
+# Range - the distance where places stop being similar. 5% chance it is under 300 m
+# Sigma - how much the field goes up and down (log scale). 5% chance it is over 2
+prior_range_m <- 300
+prior_sigma <- 2
+prior_probability <- 0.05
+
+
+
+# PART A - inlabru ------------------------------
+
+# Step 1 - Put the data in the format the package wants
+# inlabru reads the locations right from the sf geometry
+inlabru_data <- core_data
+
+# Step 2 - Define the spatial field with the mesh and priors
+spde <- inla.spde2.pcmatern(
+  mesh = mesh,
+  prior.range = c(prior_range_m, prior_probability),
+  prior.sigma = c(prior_sigma, prior_probability)
+)
+
+# Step 3 - Fit the model
+# First name the pieces of the model, then say how they add up
 components <- ~ Intercept(1) + field(geometry, model = spde)
 
 observations <- bru_obs(
-  stock_0_15 ~ Intercept + field,
+  stock ~ Intercept + field,
   family = "lognormal",
-  data = core_data
+  data = inlabru_data
 )
 
+inlabru_fit <- bru(components, observations, options = list(num.threads = "1:1"))
+print(summary(inlabru_fit))
 
-INLA::inla(y ~ 1,
-           family = "gaussian",
-           data = data.frame(y = 1:5),
-           num.threads = "1:1",
-           verbose = TRUE)
-
-fit <- bru(components, observations, options = list(num.threads = "1:1"))
-print(summary(fit))
-
-# 4. Transform posterior draws to stock units before summarizing
-pred <- predict(
-  fit,
+# Step 4 - Predict over the grid
+# Take 500 draws from the model, and turn each one back to stock units
+inlabru_pred <- predict(
+  inlabru_fit,
   newdata = pred_points,
   formula = ~ exp(Intercept + field),
   n.samples = 500,
@@ -86,175 +121,162 @@ pred <- predict(
 )
 
 inlabru_map <- cells |>
-  left_join(
-    st_drop_geometry(pred) |>
-      transmute(
-        cell_id,
-        stock_pred = median,
-        stock_lower = q0.025,
-        stock_upper = q0.975
-      ),
-    by = "cell_id"
+  mutate(
+    method = "inlabru",
+    stock_pred = inlabru_pred$median,
+    stock_lower = inlabru_pred$q0.025,
+    stock_upper = inlabru_pred$q0.975
   )
 
-# 5. Draw and save the stock surface
-print(
-  ggplot(inlabru_map) +
-    geom_sf(aes(fill = stock_pred), colour = NA) +
-    geom_sf(data = core_data, colour = "black", size = 1.5) +
-    scale_fill_viridis_c(name = "kg C/m²") +
-    labs(title = "Bayesian Matérn stock prediction, 0–15 cm") +
-    theme_minimal()
-)
+# Step 5 - Draw and save the stock surface
+inlabru_plot <- ggplot(inlabru_map) +
+  geom_sf(aes(fill = stock_pred), colour = NA) +
+  geom_sf(data = core_data, colour = "black", size = 1.5) +
+  scale_fill_viridis_c(name = "kg C/m²") +
+  labs(title = paste("inlabru stock prediction,", depth_label)) +
+  theme_minimal()
 
-dir.create(output_folder, recursive = TRUE, showWarnings = FALSE)
-st_write(
-  inlabru_map,
-  file.path(output_folder, "inlabru_stock_0_15.gpkg"),
-  delete_layer = TRUE,
-  quiet = TRUE
-)
+print(inlabru_plot)
+
+st_write(inlabru_map, file.path(output_folder, paste0("inlabru_stock_0_", analysis_depth, ".gpkg")),
+         delete_layer = TRUE, quiet = TRUE)
+ggsave(file.path(output_folder, paste0("inlabru_stock_0_", analysis_depth, ".png")),
+       inlabru_plot, width = 7, height = 6, dpi = 200)
 
 
 
+# PART B - sdmTMB ------------------------------
 
-# Testign with sdmTMB
+# Step 1 - Put the data in the format the package wants
+# sdmTMB wants a plain data frame with X and Y columns
+core_xy <- st_coordinates(core_data)
+pred_xy <- st_coordinates(pred_points)
 
-# First we have our data...
+sdmtmb_data <- core_data |>
+  st_drop_geometry() |>
+  mutate(X = core_xy[, 1], Y = core_xy[, 2])
 
-# 1. Load the same cores and prediction grid used in Part 2.1
-core_data <- read.csv(mapping_file) |>
-  st_as_sf(coords = c("Longitude", "Latitude"), crs = 4326) |>
-  st_transform(analysis_crs)
+sdmtmb_grid <- data.frame(cell_id = pred_points$cell_id, X = pred_xy[, 1], Y = pred_xy[, 2])
 
-coords <- st_coordinates(core_data)
+# Step 2 - Define the spatial field with the mesh and priors
+# We give it the same mesh that inlabru used
+sdmtmb_mesh <- make_mesh(sdmtmb_data, xy_cols = c("X", "Y"), mesh = mesh)
 
-core_data <- core_data |>
-  mutate(
-    X = coords[,1],
-    Y = coords[,2]
+sdmtmb_priors <- sdmTMBpriors(
+  matern_s = pc_matern(
+    range_gt = prior_range_m,
+    range_prob = prior_probability,
+    sigma_lt = prior_sigma,
+    sigma_prob = prior_probability
   )
-head(core_data)
-plot(st_geometry(core_data))
-
-cells <- st_read(grid_file, quiet = TRUE) |>
-  st_transform(analysis_crs)
-pred_points <- st_sf(
-  cell_id = cells$cell_id,
-  geometry = st_point_on_surface(st_geometry(cells))
 )
 
-pred_coords = st_coordinates(pred_points$geometry)
+# Step 3 - Fit the model
+# spatial = "on" adds the field, so we only write the intercept (1)
+sdmtmb_fit <- sdmTMB(
+  stock ~ 1,
+  data = sdmtmb_data,
+  mesh = sdmtmb_mesh,
+  family = lognormal(link = "log"),
+  spatial = "on",
+  priors = sdmtmb_priors
+)
+print(sdmtmb_fit)
+sanity(sdmtmb_fit)
 
-pred_points <- pred_points|>
-  mutate(
-    X = pred_coords[,1],
-    Y = pred_coords[,2]
-  ) |>
-  as_tibble()
+# Look at the field settings. sigma_O is how much the field goes up and down
+sdmtmb_settings <- tidy(sdmtmb_fit, effects = "ran_pars")
+print(sdmtmb_settings)
+field_sd <- sdmtmb_settings$estimate[sdmtmb_settings$term == "sigma_O"]
 
+# If sigma_O is zero, the best fit is a flat field. The sanity check says to leave it out
+# So we fit again with only the intercept, which gives the same map with a working error
+sdmtmb_final <- sdmtmb_fit
 
-boundary <- st_read(boundary_file, quiet = TRUE) |>
-  st_transform(analysis_crs) |>
-  st_make_valid()
-aoi <- st_buffer(st_union(st_geometry(boundary)), dist = 400)
-head(mapping_data)
-
-head(sdm_data)
-head(pred_points)
-
-# Make a mesh
-
-sdm_data <- read.csv(mapping_file) |>
-  as_tibble()
-
-sdm_sf <- sdm_data |>
-  st_as_sf(
-    coords = c("Longitude", "Latitude"),
-    crs = 4326
-  ) |>
-  st_transform(analysis_crs)
-
-coords <- st_coordinates(sdm_sf)
-
-sdm_data <- sdm_data |>
-  mutate(
-    X = coords[,1],
-    Y = coords[,2]
+if (field_sd < 0.01) {
+  print("The spatial field is zero, fitting again without it")
+  sdmtmb_final <- sdmTMB(
+    stock ~ 1,
+    data = sdmtmb_data,
+    family = lognormal(link = "log"),
+    spatial = "off"
   )
+}
 
-mesh <- make_mesh(
-  sdm_data,
-  xy_cols = c("X", "Y"),
-  cutoff = 10
-)
+# Step 4 - Predict over the grid
+# sdmTMB predicts the mean of a lognormal, but inlabru above gives the median
+# Taking away half of the noise variance turns the mean into the median
+final_settings <- tidy(sdmtmb_final, effects = "ran_pars")
+noise_sd <- final_settings$estimate[final_settings$term == "phi"]
+mean_to_median <- noise_sd^2 / 2
 
+# est is the prediction on the log scale, and est_se is its standard error
+sdmtmb_pred <- predict(sdmtmb_final, newdata = sdmtmb_grid, se_fit = TRUE)
 
-mesh2 <- make_mesh(
-  pred_points,
-  xy_cols = c("X", "Y"),
-  cutoff = 10
-)
-
-
-
-names(sdm_data)
-head(sdm_data)
-
-plot(mesh)
-plot(mesh2)
-
-fit <- sdmTMB(
-  stock_0_15 ~ 1,
-  data = sdm_data,
-  mesh = mesh,
-  family = tweedie(link = "log"),
-  spatial = "on"
-)
-fit
-
-set.seed(1)
-r <- residuals(fit, type = "mle-mvn")
-qqnorm(r)
-abline(0, 1)
-library(ggeffects)
-ggeffects::ggpredict(fit, "stock_0_15 [0:30, by = 1]") |> plot()
-
-
-cells <- st_read(grid_file, quiet = TRUE) |>
-  st_transform(analysis_crs)
-
-pred_points <- st_sf(
-  cell_id = cells$cell_id,
-  geometry = st_point_on_surface(st_geometry(cells))
-)
-
-coords <- st_coordinates(pred_points)
-
-pred_points <- pred_points |>
+sdmtmb_map <- cells |>
   mutate(
-    X = coords[,1],
-    Y = coords[,2]
+    method = "sdmTMB",
+    stock_pred = exp(sdmtmb_pred$est - mean_to_median),
+    stock_lower = exp(sdmtmb_pred$est - mean_to_median - 1.96 * sdmtmb_pred$est_se),
+    stock_upper = exp(sdmtmb_pred$est - mean_to_median + 1.96 * sdmtmb_pred$est_se)
   )
 
-p = predict(fit, newdata = pred_points)
+# Step 5 - Draw and save the stock surface
+sdmtmb_plot <- ggplot(sdmtmb_map) +
+  geom_sf(aes(fill = stock_pred), colour = NA) +
+  geom_sf(data = core_data, colour = "black", size = 1.5) +
+  scale_fill_viridis_c(name = "kg C/m²") +
+  labs(title = paste("sdmTMB stock prediction,", depth_label)) +
+  theme_minimal()
+
+print(sdmtmb_plot)
+
+st_write(sdmtmb_map, file.path(output_folder, paste0("sdmTMB_stock_0_", analysis_depth, ".gpkg")),
+         delete_layer = TRUE, quiet = TRUE)
+ggsave(file.path(output_folder, paste0("sdmTMB_stock_0_", analysis_depth, ".png")),
+       sdmtmb_plot, width = 7, height = 6, dpi = 200)
 
 
 
+# PART C - Compare the two ------------------------------
 
+both_maps <- bind_rows(inlabru_map, sdmtmb_map)
 
-# -==-=-=-=-==-=-=-=-
+comparison_table <- both_maps |>
+  st_drop_geometry() |>
+  group_by(method) |>
+  summarise(
+    lowest_stock = min(stock_pred),
+    middle_stock = median(stock_pred),
+    highest_stock = max(stock_pred),
+    mean_interval_width = mean(stock_upper - stock_lower)
+  )
 
-# LEts redooo this section please...
+# The noise and the field settings from each package
+inlabru_settings <- inlabru_fit$summary.hyperpar
+comparison_table$noise_sd <- c(1 / sqrt(inlabru_settings[1, "0.5quant"]), noise_sd)
+comparison_table$field_range_m <- c(
+  inlabru_settings["Range for field", "0.5quant"],
+  sdmtmb_settings$estimate[sdmtmb_settings$term == "range"]
+)
+comparison_table$field_sigma <- c(
+  inlabru_settings["Stdev for field", "0.5quant"],
+  field_sd
+)
 
+print(as.data.frame(comparison_table))
 
+comparison_plot <- ggplot(both_maps) +
+  geom_sf(aes(fill = stock_pred), colour = NA) +
+  geom_sf(data = core_data, shape = 21, fill = "white", size = 1.8) +
+  facet_wrap(~ method, nrow = 1) +
+  scale_fill_viridis_c(name = "kg C/m²") +
+  coord_sf(datum = NA) +
+  labs(title = paste("Same model, two packages,", depth_label)) +
+  theme_minimal()
 
+print(comparison_plot)
 
-
-
-
-
-
-
-
-
+write_csv(comparison_table, file.path(output_folder, paste0("model_comparison_0_", analysis_depth, ".csv")))
+ggsave(file.path(output_folder, paste0("model_comparison_0_", analysis_depth, ".png")),
+       comparison_plot, width = 9, height = 5, dpi = 200)

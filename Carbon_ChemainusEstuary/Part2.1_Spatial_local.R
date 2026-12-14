@@ -6,13 +6,18 @@
 
 
 
-mapping_file <- "outputs/script1/mapping_data.csv"
-boundary_file <- "data/boundary/Chem2.geojson"
+mapping_file <- "outputs/script1/stock_cumulative.csv"
+boundary_file <- "data/boundary/Chem1.geojson"
 output_folder <- "outputs/script2_local"
 input_data_crs <- 4326 # WSG 84
 analysis_crs <- 32610      # WGS 84 / UTM zone 10N covering British Columbia coastline
 cell_size_m <- 100
-analysis_depth = 15
+
+# Choose the depth to map: 15, 30, 50 or 100 (cm)
+# This picks the matching column from Part 1, e.g. 15 uses stock_0_15
+analysis_depth <- 15
+stock_column <- paste0("stock_0_", analysis_depth)
+depth_label <- paste0("0-", analysis_depth, " cm")
 
 
 
@@ -31,13 +36,18 @@ library(mapview)
 
 mapping_data <- read.csv(mapping_file)
 
+# Keep the stock for our chosen depth
+mapping_data$stock <- mapping_data[[stock_column]]
+
 core_data <- st_as_sf(mapping_data, 
                       coords = c("Longitude", "Latitude"),
                       crs = input_data_crs) |>
   st_transform(analysis_crs) |>
   mutate(
-    log_stock_0_15 = log(stock_0_15)
+    log_stock = log(stock)
   )
+
+dir.create(output_folder, recursive = TRUE, showWarnings = FALSE)
 
 # Field points
 
@@ -94,7 +104,6 @@ cells <- st_sf(
 pred_points <- st_point_on_surface(cells)
 
 # Export to outputs folder for rest of the analysis:
-dir.create(output_folder, recursive = TRUE, showWarnings = FALSE)
 st_write(cells, file.path(output_folder, "prediction_grid.gpkg"),
          delete_layer = TRUE, quiet = TRUE)
 
@@ -121,7 +130,7 @@ nugget_fraction <- 0.05 # assume 5%
 
 # Equal weight by making idp power = 1 
 
-f_stock_EW <- gstat::gstat(formula = log_stock_0_15 ~ 1,
+f_stock_EW <- gstat::gstat(formula = log_stock ~ 1,
                            data = core_data,
                            nmax = 12,
                            set = list(idp = 0))
@@ -148,7 +157,7 @@ ggplot(plot_df_EW, aes(X, Y)) +
     size = 2,
     inherit.aes = FALSE
   ) +
-  scale_fill_viridis_c(name = "Stock (0-15)") +
+  scale_fill_viridis_c(name = depth_label) +
   coord_sf() +
   theme_minimal()
 
@@ -156,7 +165,7 @@ ggplot(plot_df_EW, aes(X, Y)) +
 
 # Inverse Distance weighted (Change Power to 2)
 
-f_stock_IDW <- gstat::gstat(formula = log_stock_0_15 ~ 1,
+f_stock_IDW <- gstat::gstat(formula = log_stock ~ 1,
                             data = core_data,
                             nmax = 12,
                             set = list(idp = 2))
@@ -179,18 +188,18 @@ ggplot(plot_df_IDW, aes(X, Y)) +
     size = 2,
     inherit.aes = FALSE
   ) +
-  scale_fill_viridis_c(name = "Stock (0-15)") +
+  scale_fill_viridis_c(name = depth_label) +
   coord_sf() +
   theme_minimal()
 
 # Apply a Matern Covariance to conisder directional attributes..
 
 # First fit the variogram...
-v_emp <- variogram(log_stock_0_15 ~ 1, 
+v_emp <- variogram(log_stock ~ 1, 
                    data = core_data, 
                    alpha = c(0, 45, 90, 135))
 
-v_init <- vgm(psill = var(core_data$log_stock_0_15, na.rm = TRUE), 
+v_init <- vgm(psill = var(core_data$log_stock, na.rm = TRUE), 
               model = "Mat", 
               range = 100,    # Replace with approximate major range in your map units
               nugget = 0.00,  # Replace with initial nugget estimate
@@ -198,7 +207,7 @@ v_init <- vgm(psill = var(core_data$log_stock_0_15, na.rm = TRUE),
 v_fit <- fit.variogram(v_emp, model = v_init)
 plot(v_emp, v_fit)
 
-p_stock_Mat <- gstat::krige(formula = log_stock_0_15 ~ 1,
+p_stock_Mat <- gstat::krige(formula = log_stock ~ 1,
                             locations = core_data,
                             newdata = pred_points,
                             model = v_fit,
@@ -220,7 +229,7 @@ ggplot(plot_df_Mat, aes(X, Y)) +
     size = 2,
     inherit.aes = FALSE
   ) +
-  scale_fill_viridis_c(name = "Stock (0-15)") +
+  scale_fill_viridis_c(name = depth_label) +
   coord_sf() +
   theme_minimal()
 
@@ -239,7 +248,7 @@ score_idw <- function(power) {
     test <- core_data[i, ]
     
     predicted <- gstat::idw(
-      log_stock_0_15 ~ 1,
+      log_stock ~ 1,
       locations = train,
       newdata = test,
       idp = power,
@@ -247,14 +256,14 @@ score_idw <- function(power) {
       debug.level = 0
     )$var1.pred
     
-    site_means <- tapply(train$stock_0_15, train$Site.ID, mean)
+    site_means <- tapply(train$stock, train$Site.ID, mean)
     
     data.frame(
       power = power,
       site = test$Site.ID,
       core = test$Core.ID,
-      log_error = predicted - test$log_stock_0_15,
-      pooled_log_error = log(mean(site_means)) - test$log_stock_0_15
+      log_error = predicted - test$log_stock,
+      pooled_log_error = log(mean(site_means)) - test$log_stock
     )
   }))
 }
@@ -279,7 +288,7 @@ best_spatial_idw <- idw_scores |>
   slice(1)
 
 idw_prediction <- gstat::idw(
-  log_stock_0_15 ~ 1,
+  log_stock ~ 1,
   locations = core_data,
   newdata = pred_points,
   idp = best_spatial_idw$power,
@@ -295,7 +304,7 @@ print(
     geom_sf(aes(fill = stock_pred), colour = NA) +
     geom_sf(data = core_data, colour = "black", size = 1.5) +
     scale_fill_viridis_c(name = "kg C/m²") +
-    labs(title = "Tuned IDW stock prediction, 0–15 cm") +
+    labs(title = paste("Tuned IDW stock prediction,", depth_label)) +
     theme_minimal()
 )
 
@@ -307,7 +316,7 @@ print(
 
 # Build an empirical variogram from all cores
 emp_variogram <- gstat::variogram(
-  log_stock_0_15 ~ 1,
+  log_stock ~ 1,
   locations = core_data,
   cutoff = 1500,
   width = 250
@@ -397,7 +406,7 @@ print(plot(emp_variogram, matern_model))
 
 
 matern_prediction <- gstat::krige(
-  log_stock_0_15 ~ 1,
+  log_stock ~ 1,
   locations = core_data,
   newdata = pred_points,
   model = matern_model,
@@ -414,7 +423,7 @@ print(
     geom_sf(aes(fill = stock_pred), colour = NA) +
     geom_sf(data = core_data, colour = "black", size = 1.5) +
     scale_fill_viridis_c(name = "kg C/m²") +
-    labs(title = "Matérn kriging, 0–15 cm") +
+    labs(title = paste("Matérn kriging,", depth_label)) +
     theme_minimal()
 )
 
@@ -431,7 +440,7 @@ matern_core_pred <- vapply(seq_len(nrow(core_data)), function(i) {
   
   # Refit the sill while keeping the selected scale and smoothness fixed
   fold_variogram <- gstat::variogram(
-    log_stock_0_15 ~ 1, locations = train, cutoff = 1500, width = 250
+    log_stock ~ 1, locations = train, cutoff = 1500, width = 250
   )
   fitted <- gstat::variogramLine(
     matern_model, dist_vector = fold_variogram$dist
@@ -444,7 +453,7 @@ matern_core_pred <- vapply(seq_len(nrow(core_data)), function(i) {
   fold_model$psill <- fold_model$psill * sill_multiplier
   
   gstat::krige(
-    log_stock_0_15 ~ 1, train, test, model = fold_model,
+    log_stock ~ 1, train, test, model = fold_model,
     nmax = Inf, debug.level = 0
   )$var1.pred
 }, numeric(1))
@@ -452,7 +461,7 @@ matern_core_pred <- vapply(seq_len(nrow(core_data)), function(i) {
 methods <- c("Pooled mean", "IDW", "Matérn")
 core_results <- data.frame(
   core = core_data$Core.ID,
-  observed = core_data$stock_0_15,
+  observed = core_data$stock,
   matern = exp(matern_core_pred)
 )
 
@@ -498,7 +507,7 @@ comparison_scatter <- ggplot(comparison, aes(observed, predicted, colour = site)
 print(comparison_scatter)
 
 # Put the all-core maps on the same colour scale
-pooled_stock <- mean(tapply(core_data$stock_0_15, core_data$Site.ID, mean))
+pooled_stock <- mean(tapply(core_data$stock, core_data$Site.ID, mean))
 map_panels <- bind_rows(
   mutate(cells, method = "Pooled mean", stock_pred = pooled_stock),
   mutate(idw_map, method = "IDW"),
@@ -515,7 +524,7 @@ comparison_map <- ggplot(map_panels) +
   scale_fill_viridis_c(name = "Stock (kg C/m²)") +
   coord_sf(datum = NA) +
   labs(
-    title = "Chemainus sediment carbon stock, 0–15 cm",
+    title = paste("Chemainus sediment carbon stock,", depth_label),
     caption = "Dots show cores. The dashed line marks the Chemainus boundary."
   ) +
   theme_void() +
@@ -523,24 +532,35 @@ comparison_map <- ggplot(map_panels) +
 
 print(comparison_map)
 
-likelihood_scores <- bind_rows(
-  aic_table |>
-    filter(model == "Independent constant mean") |>
-    transmute(method = "Pooled mean", likelihood_model = model, AIC, AICc),
-  aic_table |>
-    filter(startsWith(model, "Matérn")) |>
-    slice_min(AICc, n = 1, with_ties = FALSE) |>
-    transmute(method = "Matérn", likelihood_model = model, AIC, AICc),
-  tibble(
-    method = "IDW",
-    likelihood_model = "No fitted likelihood",
-    AIC = NA_real_,
-    AICc = NA_real_
-  )
-)
 
-model_selection_summary <- comparison_scores |>
-  mutate(method = as.character(method)) |>
-  left_join(likelihood_scores, by = "method")
+# Select the best model ------
 
-print(model_selection_summary)
+# The best model has the lowest RMSE on the held-out cores
+best_method <- comparison_scores |>
+  arrange(log_rmse) |>
+  slice(1)
+
+print(best_method)
+
+# Keep the map from that method
+best_map <- map_panels |>
+  filter(method == best_method$method)
+
+best_plot <- ggplot(best_map) +
+  geom_sf(aes(fill = stock_pred), colour = NA) +
+  geom_sf(data = core_data, colour = "black", size = 1.5) +
+  scale_fill_viridis_c(name = "kg C/m²") +
+  labs(title = paste0("Best model: ", best_method$method, ", ", depth_label)) +
+  theme_minimal()
+
+print(best_plot)
+
+
+# Save the results, with the depth in the file name
+write_csv(comparison_scores, file.path(output_folder, paste0("model_rmse_0_", analysis_depth, ".csv")))
+st_write(map_panels, file.path(output_folder, paste0("stock_maps_0_", analysis_depth, ".gpkg")),
+         delete_layer = TRUE, quiet = TRUE)
+ggsave(file.path(output_folder, paste0("model_comparison_0_", analysis_depth, ".png")),
+       comparison_map, width = 10, height = 5, dpi = 200)
+ggsave(file.path(output_folder, paste0("best_model_0_", analysis_depth, ".png")),
+       best_plot, width = 7, height = 6, dpi = 200)
