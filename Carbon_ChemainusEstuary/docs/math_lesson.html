@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blue carbon mapping maths</title>
+<meta name="claude:search" content="A step-by-step lesson on the maths behind mapping sediment carbon in a tidal marsh, written for a first-year undergraduate. It walks from core stocks and log scales through IDW, kriging, regression, PCA, random forests, Bayes' rule, Gaussian processes, INLA and sdmTMB, model scores and a similarity-based prior. Equations sit beside interactive charts with sliders. Also a course handout or worked-example explainer for geostatistics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c171c);--ink:light-dark(#10202a,#e4eef1);--soft:light-dark(#4a5c66,#a9bcc4);
+--sea:light-dark(#0b5a6e,#5fb4c9);--seaband:light-dark(#0b4d5e,#0a2c36);--marsh:light-dark(#4c7a34,#8cc06a);
+--mud:light-dark(#b0541f,#e8955e);--panel:light-dark(#eef4f5,#13252c);--rule:light-dark(#cfdde1,#24414b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px);color:var(--sea)}h3{font-size:21px;margin-top:1.6em}
+p,li{max-width:70ch}
+a{color:var(--sea)}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:var(--seaband);color:#f2f8f9}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{color:#d3e5ea;font-size:17.5px}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+nav.scroll{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);display:flex;gap:6px;padding:8px max(5vw,16px);white-space:nowrap}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);padding:10px 12px;border-radius:8px;font-size:14px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--panel)}
+.scroll{overflow-x:auto}
+section{border-top:1px solid var(--rule)}
+section:nth-of-type(even){background:var(--panel)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.eq{overflow-x:auto;padding:4px 0}
+.key{border-left:4px solid var(--mud);padding:10px 16px;margin:18px 0;background:color-mix(in srgb,var(--mud) 8%,transparent)}
+.key b{color:var(--mud)}
+.fig{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:16px}
+section:nth-of-type(odd) .fig{background:var(--panel)}
+.fig svg{width:100%;display:block;color:var(--ink)}
+figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+label{display:flex;align-items:center;gap:12px;font-size:15px;margin:10px 0;flex-wrap:wrap}
+label span{min-width:9em}
+input[type=range]{flex:1;min-width:140px;height:44px;accent-color:var(--sea)}
+output{font-variant-numeric:tabular-nums;font-weight:600;min-width:4.5em}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;border-bottom:1px solid var(--rule);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--soft)}
+.bars div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14.5px;margin:6px 0}
+.bars i{display:block;height:18px;background:var(--sea);border-radius:3px}
+.bars i.hi{background:var(--mud)}
+.bars b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0;padding:0;list-style:none}
+.steps li{background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:12px;font-size:14.5px}
+.steps li b{display:block;color:var(--sea);font-size:15px}
+.small{font-size:14px;color:var(--soft)}
+code{font-size:.92em;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+section:nth-of-type(even) code{background:var(--bg)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap">
+<div>
+<h1>The maths behind a carbon map, from twelve cores</h1>
+<p>Every map in the Chemainus workflow is a guess at places nobody cored. This lesson shows how each method makes that guess, how we score it, and how the AlphaEarth prior borrows knowledge from 680 other tidal marshes.</p>
+<p>Each section has the equations, our own numbers worked through, and a chart you can move. No maths beyond first-year calculus and a bit of matrix notation is assumed, and every symbol is explained where it first appears.</p>
+</div>
+<figure style="margin:0">
+<svg viewBox="0 0 560 330" role="img" aria-label="A tidal marsh cross-section with a sediment core cut into four depth intervals, and a map grid built from it">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a7d92"/><stop offset="1" stop-color="#0f5466"/></linearGradient>
+<linearGradient id="mud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b5439"/><stop offset="1" stop-color="#2f2418"/></linearGradient>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f2c79b"/></marker>
+</defs>
+<rect width="560" height="330" fill="url(#sky)"/>
+<path d="M0 118 C80 108 140 122 220 114 S360 104 400 116 L400 330 L0 330Z" fill="url(#mud)"/>
+<path d="M0 118 C80 108 140 122 220 114 S360 104 400 116" fill="none" stroke="#9fcf7a" stroke-width="3"/>
+<g stroke="#8cc06a" stroke-width="2.2" stroke-linecap="round">
+<path d="M30 116 l-4 -22 M36 115 l2 -26 M44 114 l6 -20 M120 114 l-5 -24 M128 113 l1 -28 M136 114 l6 -21 M250 112 l-3 -24 M258 111 l3 -27 M330 110 l-4 -22 M338 110 l3 -25 M346 111 l6 -19"/>
+</g>
+<g font-family="Inter,sans-serif" font-size="12" fill="#f2f8f9">
+<rect x="176" y="98" width="34" height="196" rx="4" fill="#d9c7a6" stroke="#f2f8f9" stroke-width="1.5"/>
+<rect x="180" y="112" width="26" height="27" fill="#5a3b1f"/>
+<rect x="180" y="139" width="26" height="27" fill="#6a4727"/>
+<rect x="180" y="166" width="26" height="36" fill="#7b5532"/>
+<rect x="180" y="202" width="26" height="88" fill="#8a6340" opacity=".55"/>
+<path d="M180 202 h26 v88 h-26z" fill="none" stroke="#f2c79b" stroke-dasharray="4 3"/>
+<text x="218" y="130">0–15 cm</text><text x="218" y="157">15–30</text><text x="218" y="189">30–50</text><text x="218" y="250">50–100</text>
+<text x="218" y="266" fill="#f2c79b">extrapolated</text>
+<text x="20" y="40" font-size="14" font-weight="600">12 cores</text>
+<text x="20" y="58" fill="#cfe4ea">stock = density × carbon × thickness</text>
+</g>
+<path d="M300 210 C340 210 360 200 410 190" fill="none" stroke="#f2c79b" stroke-width="2" marker-end="url(#ah)"/>
+<g transform="translate(418 120)">
+<g id="grid"></g>
+<rect x="0" y="0" width="128" height="128" fill="none" stroke="#f2f8f9" stroke-width="1.5"/>
+<text x="0" y="146" font-family="Inter,sans-serif" font-size="12" fill="#f2f8f9">map: a guess in every cell</text>
+</g>
+</svg>
+</figure>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#stocks">1 Core stocks</a><a href="#logs">2 Logs</a><a href="#scoring">3 Scoring</a><a href="#idw">4 IDW</a><a href="#kriging">5 Kriging</a><a href="#regression">6 Covariates</a><a href="#pca">7 PCA &amp; forests</a><a href="#bayes">8 Bayes</a><a href="#spde">9 Spatial fields</a><a href="#packages">10 inlabru vs sdmTMB</a><a href="#scores">11 AIC &amp; WAIC</a><a href="#prior">12 AlphaEarth prior</a><a href="#intervals">13 Depth intervals</a>
+</nav>
+
+<main>
+
+<!-- 1 -->
+<section class="band" id="stocks"><div class="wrap">
+<h2>1. A core's carbon stock is density × carbon fraction × thickness</h2>
+<div class="two">
+<div>
+<p>A carbon stock is the mass of carbon under one square metre of marsh, down to a chosen depth. Each core is cut into sections (mostly 1 cm). For each section we know its <b>dry bulk density</b> \(\rho\) (grams of dry sediment per cm³) and its <b>carbon content</b> \(c\) (% of the dry mass that is carbon). The section is \(h\) cm thick.</p>
+<p>Imagine a column of sediment 1 cm² across. Its volume is \(1 \times h\) cm³, its dry mass is \(\rho h\) g, and the carbon in it is:</p>
+<div class="eq">$$ s_j = \rho_j \cdot \frac{c_j}{100} \cdot h_j \quad \left[\tfrac{\text{g}}{\text{cm}^3}\cdot\text{cm} = \tfrac{\text{g C}}{\text{cm}^2}\right] $$</div>
+<p>The core's stock to depth \(D\) is the sum over all sections above \(D\) (a section that crosses \(D\) only counts its part above \(D\)):</p>
+<div class="eq">$$ S(0\text{–}D) = \sum_{j} s_j \quad\text{then}\quad 1\ \tfrac{\text{g}}{\text{cm}^2} = 10\ \tfrac{\text{kg}}{\text{m}^2} $$</div>
+<p>The ×10 comes from units: 1 m² is 10 000 cm², and 1 kg is 1000 g, so \(10\,000/1000 = 10\). That is the <code>stock * 10</code> in Part 1.</p>
+<h3>Correcting for compaction</h3>
+<p>Pushing a tube into soft mud squashes it. If the core is shortened by a fraction \(k\) (RM_1: \(k = 3.226\%\)), <code>BlueCarbon::decompact()</code> stretches each depth back and spreads the same mass over the larger volume:</p>
+<div class="eq">$$ z_{\text{corrected}} = \frac{z}{1-k}, \qquad \rho_{\text{corrected}} = \rho\,(1-k) $$</div>
+<p>Multiply them and \(\rho\,h\) does not change: \(\rho(1-k)\cdot \tfrac{h}{1-k} = \rho h\). So decompaction never changes how much carbon a section holds. It changes <b>which depth interval</b> that carbon is counted in.</p>
+</div>
+<div>
+<div class="fig">
+<h3 style="margin-top:0">Worked example: core RM_1, first section</h3>
+<div class="scroll"><table>
+<thead><tr><th>Quantity</th><th>Raw</th><th>Corrected</th></tr></thead>
+<tbody>
+<tr><td>Depth (cm)</td><td>0–1</td><td>0–1.033</td></tr>
+<tr><td>Thickness \(h\) (cm)</td><td>1</td><td>1.033</td></tr>
+<tr><td>Bulk density \(\rho\) (g/cm³)</td><td>0.5350</td><td>0.5177</td></tr>
+<tr><td>Carbon \(c\) (%)</td><td>3.96</td><td>3.96</td></tr>
+</tbody></table></div>
+<div class="eq">$$ s_1 = 0.5177 \times 0.0396 \times 1.033 = 0.02118\ \tfrac{\text{g C}}{\text{cm}^2} = 0.212\ \tfrac{\text{kg C}}{\text{m}^2} $$</div>
+<p class="small">Adding all of RM_1's sections down to 15 cm gives 3.98 kg C/m². Note: our <code>c</code> is total carbon; inorganic carbon is negligible here.</p>
+</div>
+<h3>Cores that stop short, and depth intervals</h3>
+<p>No core reached 100 cm (they are 28–71 cm long). When asked for a depth below the bottom, <code>estimate_oc_stock()</code> continues the straight line through the core's cumulative carbon. Interval stocks are differences of cumulative ones:</p>
+<div class="eq">$$ S(15\text{–}30) = S(0\text{–}30) - S(0\text{–}15) $$</div>
+<p>A straight line means a constant carbon per cm, so below the core every 50–100 cm value is exactly \(50/20 = 2.5\) times its 30–50 value. For RM_1: \(4.69 \times 2.5 \approx 12.3\) kg/m².</p>
+</div>
+</div>
+</div></section>
+
+<!-- 2 -->
+<section class="band" id="logs"><div class="wrap">
+<h2>2. We model the log of the stock, so errors are proportions</h2>
+<div class="two">
+<div>
+<p>Stocks cannot be negative and tend to be skewed: a few places hold a lot more. Taking the natural log fixes both. If \(y = \log S\), then a model on \(y\) predicts <em>multiplicative</em> differences: adding 0.1 to \(y\) means multiplying \(S\) by \(e^{0.1} = 1.105\), about +10.5%.</p>
+<p>If \(y\) is normally distributed with mean \(\mu\) and standard deviation \(\sigma\), then \(S\) is <b>lognormal</b>. Its middle value and its average are different:</p>
+<div class="eq">$$ \text{median}(S) = e^{\mu}, \qquad \text{mean}(S) = e^{\mu + \sigma^2/2} $$</div>
+<p>For our 12 cores at 0–15 cm: \(\mu = 1.169\), \(\sigma = 0.374\). So the median is \(e^{1.169} = 3.22\) kg/m², and the mean is \(3.22 \times e^{0.070} = 3.45\) kg/m². Our maps report the <b>median</b>: half of the plausible values are above it and half below.</p>
+<div class="key"><b>Why this matters later:</b> sdmTMB's lognormal family predicts the mean, so Part 2.4 subtracts \(\sigma^2/2\) before taking <code>exp()</code> to get the median. Part 2.1's kriging back-transforms with \(e^{m + v/2}\), which is the mean.</div>
+</div>
+<div class="fig">
+<svg id="logplot" height="250" role="img" aria-label="The 12 core stocks on the original scale and on the log scale; the low MF cores are less extreme on the log scale"></svg>
+<figcaption>The 12 cores at 0–15 cm. On the kg scale (top) the three MF cores sit far left; on the log scale (bottom) the spread is more even, which is what a normal distribution expects.</figcaption>
+</div>
+</div>
+</div></section>
+
+<!-- 3 -->
+<section class="band" id="scoring"><div class="wrap">
+<h2>3. A model is judged on cores it has never seen</h2>
+<div class="two">
+<div>
+<p>Any model can match the cores it was fitted to. What we care about is predicting places <em>without</em> a core. <b>Leave-one-out cross-validation</b> (LOO) imitates that: hide core \(i\), fit the model on the other 11, predict core \(i\), and record the error. Repeat for all 12.</p>
+<div class="eq">$$ e_i = \hat{y}_{-i} - y_i, \qquad \text{RMSE} = \sqrt{\frac{1}{n}\sum_{i=1}^{n} e_i^2} $$</div>
+<p>\(\hat{y}_{-i}\) means "the prediction for core \(i\) from a model that did not see core \(i\)". Because \(y\) is a log, the RMSE is a typical <b>ratio</b>: an RMSE of 0.366 means predictions are typically off by a factor of \(e^{0.366} = 1.44\), that is about 44% too high or 31% too low.</p>
+<p>Part 2.2 also hides a whole <b>site</b> at once (all three cores at IM, say). That is harder, and closer to predicting a marsh area we never visited.</p>
+</div>
+<div class="fig">
+<svg id="loo" viewBox="0 0 480 220" role="img" aria-label="Leave-one-out: one core is hidden, the model is fitted to the other eleven, and the hidden core is predicted"></svg>
+<figcaption>Fold 6 of 12: core MF_1 is hidden (orange). The model only sees the 11 blue cores, then predicts MF_1. The error is the gap between the prediction and the hidden value.</figcaption>
+</div>
+</div>
+</div></section>
+
+<!-- 4 -->
+<section class="band" id="idw"><div class="wrap">
+<h2>4. Inverse distance weighting: near cores count more</h2>
+<div class="two">
+<div>
+<p>The simplest map is the <b>pooled mean</b>: predict the same value everywhere. Part 2.1 uses the average of the four site averages, so a site with more cores does not count more. It scored log RMSE 0.366, and every spatial method has to beat it.</p>
+<p><b>IDW</b> predicts a location \(x_0\) as a weighted average of the cores, with weights that shrink with distance \(d_i\):</p>
+<div class="eq">$$ \hat{y}(x_0) = \frac{\sum_i w_i\, y_i}{\sum_i w_i}, \qquad w_i = \frac{1}{d_i^{\,p}} $$</div>
+<p>The power \(p\) decides how fast influence fades. \(p = 0\) gives every core the same weight (the plain mean). Large \(p\) lets the nearest core dominate, which gives "bullseye" maps. Part 2.1 tries \(p = 1, 2, 3\) and keeps the one with the best LOO score. IDW scored 0.409, worse than the pooled mean: neighbouring cores here are not much more alike than distant ones.</p>
+<p class="small">IDW has no idea of uncertainty and cannot predict above the highest or below the lowest core.</p>
+</div>
+<div class="fig">
+<label for="p"><span>Power \(p\)</span><input id="p" type="range" min="0" max="4" step="0.1" value="2"><output id="pout">2.0</output></label>
+<div class="bars" id="idwbars"></div>
+<p id="idwpred" style="font-weight:600"></p>
+<figcaption>Four example cores at different distances from a cell. Move the power and watch the weight shift onto the nearest core.</figcaption>
+</div>
+</div>
+</div></section>
+
+<!-- 5 -->
+<section class="band" id="kriging"><div class="wrap">
+<h2>5. Kriging: let the data say how similarity fades with distance</h2>
+<div class="two">
+<div>
+<p>IDW chooses the weights by a fixed rule. <b>Kriging</b> first measures how alike cores are at each distance, then chooses the weights that make the prediction error as small as possible.</p>
+<h3>The variogram</h3>
+<p>For every pair of cores a distance \(h\) apart, take half the squared difference. Averaging over all pairs in a distance bin \(N(h)\) gives the <b>semivariance</b>:</p>
+<div class="eq">$$ \gamma(h) = \frac{1}{2|N(h)|}\sum_{(i,j)\in N(h)} \big(y_i - y_j\big)^2 $$</div>
+<p>If nearby cores are alike, \(\gamma\) is small at short distances and rises to a plateau (the <b>sill</b>, about the variance of \(y\)). The distance where it levels off is the <b>range</b>. A jump at \(h = 0\) is the <b>nugget</b>: variation at scales shorter than our core spacing, plus measurement error. Part 2.1 fixes the nugget at 5% of the sill.</p>
+<h3>The Matérn model</h3>
+<p>We fit a smooth curve to \(\gamma(h)\). In terms of <b>correlation</b> \(\rho(h) = 1 - \gamma(h)/\text{sill}\), the Matérn family is:</p>
+<div class="eq">$$ \rho(h) = \frac{2^{1-\nu}}{\Gamma(\nu)}\,(\kappa h)^{\nu} K_{\nu}(\kappa h), \qquad \kappa = \frac{\sqrt{8\nu}}{r} $$</div>
+<p>\(K_\nu\) is a modified Bessel function (a standard special function), \(\Gamma\) is the gamma function, \(r\) is the range (where correlation has dropped to about 0.13) and \(\nu\) is the <b>smoothness</b>. \(\nu = 0.5\) gives the exponential curve \(e^{-\kappa h}\): rough surfaces. Larger \(\nu\) gives smoother ones. INLA's fields use \(\nu = 1\).</p>
+</div>
+<div>
+<div class="fig">
+<label for="r"><span>Range \(r\) (m)</span><input id="r" type="range" min="50" max="1500" step="10" value="450"><output id="rout">450</output></label>
+<label for="nu"><span>Smoothness \(\nu\)</span><input id="nu" type="range" min="0" max="3" step="1" value="1"><output id="nuout">1</output></label>
+<svg id="matern" height="240" role="img" aria-label="Matérn correlation against distance for the chosen range and smoothness"></svg>
+<figcaption>Correlation between two places against their distance apart. The dashed line marks the range \(r\).</figcaption>
+</div>
+<h3>Choosing the weights</h3>
+<p>Ordinary kriging predicts \(\hat{y}(x_0) = \sum_i \lambda_i y_i\) with weights that add to 1 (so the prediction is unbiased) and that minimise the expected squared error. Setting the derivative to zero gives a linear system:</p>
+<div class="eq">$$ \begin{bmatrix} \Gamma & \mathbf{1} \\ \mathbf{1}^\top & 0 \end{bmatrix}\begin{bmatrix}\boldsymbol\lambda \\ \mu\end{bmatrix} = \begin{bmatrix}\boldsymbol\gamma_0 \\ 1\end{bmatrix} $$</div>
+<p>\(\Gamma\) holds \(\gamma\) between every pair of cores, \(\boldsymbol\gamma_0\) holds \(\gamma\) between each core and \(x_0\), and \(\mu\) is a Lagrange multiplier that enforces \(\sum\lambda_i = 1\). The same algebra gives a <b>kriging variance</b> at every cell, so kriging, unlike IDW, gives uncertainty. Here kriging scored 0.424, also worse than the pooled mean.</p>
+</div>
+</div>
+</div></section>
+
+<!-- 6 -->
+<section class="band" id="regression"><div class="wrap">
+<h2>6. Covariates: a straight line from what the satellite sees</h2>
+<div class="two">
+<div>
+<p>Instead of distance, use something measured everywhere: elevation, NDVI (greenness) or Sentinel-1 VH radar backscatter. A <b>linear regression</b> on the log scale is:</p>
+<div class="eq">$$ y_i = \beta_0 + \beta_1 x_i + \varepsilon_i, \qquad \varepsilon_i \sim N(0, \sigma^2) $$</div>
+<p><b>Least squares</b> picks the \(\beta\)s that make \(\sum \varepsilon_i^2\) smallest. Writing all cores as a matrix \(X\) (a column of 1s and a column of \(x\)), the answer is:</p>
+<div class="eq">$$ \hat{\boldsymbol\beta} = (X^\top X)^{-1} X^\top \mathbf{y} $$</div>
+<p><b>R²</b> is the share of variation in \(y\) the line explains: \(R^2 = 1 - \sum \varepsilon_i^2 / \sum (y_i - \bar y)^2\). The <b>p-value</b> is the chance of a slope at least this steep if the true slope were 0.</p>
+<h3>Reading the VH result</h3>
+<p>Slope 0.0556 per dB: each 1 dB more backscatter means \(e^{0.0556} = 1.057\), about 5.7% more carbon. R² = 0.51, p = 0.0095. The relationship leans on the three MF cores, which have both low VH and low carbon.</p>
+<div class="key"><b>The "Site" model</b> is regression on group labels: \(y_i = \beta_{\text{site}(i)} + \varepsilon_i\). Its estimate is just each site's average. It scores best (0.172) but cannot be mapped: we only know the site value where we already sampled.</div>
+</div>
+<div class="fig">
+<h3 style="margin-top:0">Hidden-core log RMSE, 0–15 cm (lower is better)</h3>
+<div class="bars" id="covbars"></div>
+<figcaption>From Part 2.2, core-by-core LOO. Site is shaded because it cannot be mapped between sites. Only VH clearly beats the pooled mean.</figcaption>
+</div>
+</div>
+</div></section>
+
+<!-- 7 -->
+<section class="band" id="pca"><div class="wrap">
+<h2>7. PCA squeezes 64 AlphaEarth numbers into two; a forest bends the line</h2>
+<div class="two">
+<div>
+<h3 style="margin-top:0">Principal component analysis</h3>
+<p>AlphaEarth gives every 10 m pixel 64 numbers (an <b>embedding</b>) summarising a year of satellite images. Many of these move together. PCA finds new axes that capture as much variation as possible with as few axes as possible.</p>
+<ol>
+<li>Standardise each band over 5,000 sample pixels: \(z = (x - \bar x)/s\).</li>
+<li>Form the 64 × 64 correlation matrix \(R = \tfrac{1}{n-1} Z^\top Z\).</li>
+<li>Solve \(R\,\mathbf{v}_k = \lambda_k \mathbf{v}_k\). Each eigenvector \(\mathbf{v}_k\) is a direction; its eigenvalue \(\lambda_k\) is the variance along it.</li>
+<li>A pixel's score on component \(k\) is \(\text{PC}_k = \mathbf{z}^\top \mathbf{v}_k\).</li>
+</ol>
+<p>Share of variance explained: \(\lambda_k / \sum_j \lambda_j\). Here PC1 explains 33% and PC2 16.5%, so two numbers keep about half of what the 64 say.</p>
+</div>
+<div>
+<h3 style="margin-top:0">Random forest</h3>
+<p>A <b>regression tree</b> splits the cores again and again on one predictor ("PC1 below 0.4?") to make each group as alike as possible, then predicts each group's average. One tree is jumpy. A <b>random forest</b> grows hundreds, each on a bootstrap resample of the cores and a random subset of predictors, and averages them:</p>
+<div class="eq">$$ \hat{y}(x) = \frac{1}{B}\sum_{b=1}^{B} T_b(x) $$</div>
+<p>This allows curves and thresholds a straight line cannot draw. On PC1 + PC2, the forest scored 0.307 against 0.373 for a straight line. A shuffle test (refitting with the stock values randomly reassigned) showed a gain this large by luck about 15% of the time, so it is suggestive, not proof, with 12 cores.</p>
+<div class="fig">
+<div class="bars" id="rfbars"></div>
+<figcaption>Hidden-core log RMSE, 0–15 cm: straight line vs random forest on the same predictors.</figcaption>
+</div>
+</div>
+</div>
+</div></section>
+
+<!-- 8 -->
+<section class="band" id="bayes"><div class="wrap">
+<h2>8. Bayes' rule: a first guess updated by data</h2>
+<div class="two">
+<div>
+<p>A Bayesian model treats an unknown quantity \(\theta\) (say, how far Chemainus sits from typical tidal marsh) as uncertain, and describes that uncertainty with a probability distribution. Before data, that is the <b>prior</b> \(p(\theta)\). The data enter through the <b>likelihood</b> \(p(y\mid\theta)\): how probable our cores are if \(\theta\) were true. <b>Bayes' rule</b> combines them into the <b>posterior</b>:</p>
+<div class="eq">$$ p(\theta \mid y) = \frac{p(y\mid\theta)\,p(\theta)}{p(y)} \;\propto\; \text{likelihood} \times \text{prior} $$</div>
+<h3>When everything is normal, the answer is a weighted average</h3>
+<p>Let the prior be \(\theta \sim N(m_0, s_0^2)\) and the data give an estimate \(\bar y\) with standard error \(s_y = \sigma/\sqrt{n}\). Use <b>precision</b>, one over the variance, as "how much we trust it": \(\tau_0 = 1/s_0^2\), \(\tau_y = 1/s_y^2\). Then:</p>
+<div class="eq">$$ \theta \mid y \sim N\!\left( \frac{\tau_0 m_0 + \tau_y \bar y}{\tau_0 + \tau_y},\; \frac{1}{\tau_0+\tau_y} \right) $$</div>
+<p>The posterior mean sits between the prior and the data, pulled towards whichever is more precise, and the posterior is narrower than both.</p>
+<h3>Our numbers</h3>
+<p>Prior: shift \(\sim N(0, 0.454^2)\), so \(\tau_0 = 4.9\). Data: average shift \(-0.377\), \(\sigma = 0.374\), \(n = 12\), so \(s_y = 0.108\) and \(\tau_y = 86\). Posterior mean \(= \frac{86 \times (-0.377)}{4.9 + 86} = -0.357\), SD \(0.105\). sdmTMB's fitted shift was \(-0.36\).</p>
+</div>
+<div class="fig">
+<label for="ps"><span>Prior SD \(s_0\)</span><input id="ps" type="range" min="0.03" max="1" step="0.01" value="0.454"><output id="psout">0.454</output></label>
+<label for="nn"><span>Number of cores \(n\)</span><input id="nn" type="range" min="1" max="40" step="1" value="12"><output id="nnout">12</output></label>
+<svg id="bayesplot" height="260" role="img" aria-label="Prior, likelihood and posterior for the level shift"></svg>
+<p id="bayesres" style="font-weight:600"></p>
+<figcaption>Prior (grey), what the cores alone say (blue) and the posterior (orange). Shrink the prior SD, or remove cores, and the posterior is pulled back toward 0, the reference marshes.</figcaption>
+</div>
+</div>
+</div></section>
+
+<!-- 9 -->
+<section class="band" id="spde"><div class="wrap">
+<h2>9. A spatial field is a smooth random surface, built on a mesh</h2>
+<div class="two">
+<div>
+<p>Parts 2.4 to 2.6 add a <b>spatial random field</b> \(u(\mathbf{s})\) to the model at every location \(\mathbf{s}\):</p>
+<div class="eq">$$ y_i = \beta_0 + u(\mathbf{s}_i) + \varepsilon_i, \qquad \varepsilon_i \sim N(0, \sigma_\varepsilon^2) $$</div>
+<p>\(u\) is a <b>Gaussian process</b>: at any set of locations its values are jointly normal with mean 0 and covariance \(\text{Cov}\big(u(\mathbf{s}), u(\mathbf{s}')\big) = \sigma_u^2\,\rho\big(\lVert \mathbf{s}-\mathbf{s}'\rVert\big)\), where \(\rho\) is the Matérn correlation from section 5. The field is how the model says "places close together are alike", and its spread \(\sigma_u\) and range \(r\) are learned from the data.</p>
+<h3>Why a mesh</h3>
+<p>A Gaussian process over thousands of grid cells needs a huge covariance matrix that is full of non-zero numbers. Lindgren, Rue and Lindström (2011) showed that a Matérn field with \(\nu = 1\) in 2D solves a <b>stochastic partial differential equation</b> (SPDE):</p>
+<div class="eq">$$ (\kappa^2 - \Delta)\,\big(\tau\, u(\mathbf{s})\big) = \mathcal{W}(\mathbf{s}) $$</div>
+<p>\(\Delta\) is the Laplacian (sum of second derivatives) and \(\mathcal{W}\) is white noise. Solving it approximately on a <b>triangle mesh</b> gives values at the mesh corners whose <em>precision</em> matrix \(Q\) (inverse covariance) is <b>sparse</b>: each corner only talks to its neighbours. Sparse matrices are fast, so both INLA and sdmTMB use this trick. A value inside a triangle is a weighted blend of its three corners.</p>
+<p class="small">Our mesh: triangle sides up to 100 m inside the area and 500 m outside, corners no closer than 20 m, extending 400 m past the boundary so the edges don't distort the field.</p>
+</div>
+<div>
+<h3 style="margin-top:0">Penalised-complexity (PC) priors</h3>
+<p>With 12 cores, the data alone can barely pin down the range and spread. A PC prior (Simpson et al. 2017) prefers the simpler model, "no field", unless the data push away from it. We set it with two plain statements:</p>
+<div class="eq">$$ P(r \lt 300\ \text{m}) = 0.05, \qquad P(\sigma_u \gt 2) = 0.05 $$</div>
+<p>In words: we are 95% sure the field does not vary on scales shorter than 300 m, and 95% sure it does not move log stock by more than about ±2. Everything in between is left to the data.</p>
+<div class="fig">
+<svg id="meshfig" viewBox="0 0 420 260" role="img" aria-label="A triangle mesh with small triangles near the cores and large ones outside"></svg>
+<figcaption>A sketch of the idea: fine triangles where the cores are, coarse ones beyond. The field is estimated at every corner.</figcaption>
+</div>
+</div>
+</div>
+</div></section>
+
+<!-- 10 -->
+<section class="band" id="packages"><div class="wrap">
+<h2>10. inlabru averages over uncertainty; sdmTMB picks the single best fit</h2>
+<div class="two">
+<div>
+<p>Both packages fit the same model. The difference is how they treat the <b>hyperparameters</b> \(\boldsymbol\theta = (\sigma_\varepsilon, \sigma_u, r)\), the settings of the noise and the field.</p>
+<h3>sdmTMB: maximum likelihood with a Laplace approximation</h3>
+<p>The likelihood of \(\boldsymbol\theta\) needs the field \(u\) integrated out:</p>
+<div class="eq">$$ L(\boldsymbol\theta) = \int p(\mathbf{y}\mid \mathbf{u}, \boldsymbol\theta)\, p(\mathbf{u}\mid\boldsymbol\theta)\, d\mathbf{u} $$</div>
+<p>That integral has no formula. The <b>Laplace approximation</b> replaces the integrand by a normal curve centred on its peak, which can be integrated exactly. sdmTMB then finds the single \(\hat{\boldsymbol\theta}\) that maximises \(L\), and predicts as if \(\hat{\boldsymbol\theta}\) were exactly right (a "plug-in" estimate).</p>
+<p>With our 12 cores, the best fit is \(\hat\sigma_u = 0\): the likelihood is highest with no field at all. When an estimate sits on the edge of what's possible (a spread can't be below 0), its standard error can't be computed, which is the "non-positive-definite Hessian" warning. Part 2.4 then refits without the field.</p>
+</div>
+<div>
+<h3 style="margin-top:0">inlabru / INLA: integrate over the hyperparameters too</h3>
+<p>INLA approximates the full posterior of \(\boldsymbol\theta\):</p>
+<div class="eq">$$ \tilde p(\boldsymbol\theta \mid \mathbf{y}) \propto \frac{p(\mathbf{y}\mid\mathbf{u},\boldsymbol\theta)\,p(\mathbf{u}\mid\boldsymbol\theta)\,p(\boldsymbol\theta)}{\tilde p_G(\mathbf{u}\mid\boldsymbol\theta,\mathbf{y})}\Bigg|_{\mathbf{u} = \mathbf{u}^*(\boldsymbol\theta)} $$</div>
+<p>\(\tilde p_G\) is the Gaussian (Laplace) approximation, evaluated at its peak \(\mathbf{u}^*\). INLA evaluates this on a grid of \(\boldsymbol\theta\) values and averages predictions over them, weighted by how plausible each is. A field spread of 0 is possible but so are 0.1, 0.2, …, so the field keeps some size (0.22 at 0–15 cm) and the intervals are wider and more honest.</p>
+<h3>Units: why sdmTMB works in kilometres</h3>
+<p>sdmTMB's optimiser works on \(\log r\). With coordinates in metres, \(r\) is in the hundreds and the numbers it juggles are far from 1, which makes the search unstable. Dividing coordinates by 1000 rescales the range (449 m becomes 0.449 km) without changing the model.</p>
+<div class="fig">
+<div class="scroll"><table class="stack">
+<thead><tr><th>0–15 cm</th><th>inlabru</th><th>sdmTMB</th></tr></thead>
+<tbody>
+<tr><td>Map middle (kg/m²)</td><td>3.26</td><td>3.22</td></tr>
+<tr><td>Map range</td><td>2.58–3.65</td><td>flat</td></tr>
+<tr><td>Field SD</td><td>0.22</td><td>0.00</td></tr>
+<tr><td>95% interval width</td><td>6.2</td><td>1.35</td></tr>
+</tbody></table></div>
+<figcaption>Part 2.4. Same data, same model; different ways of handling uncertainty about the settings.</figcaption>
+</div>
+</div>
+</div>
+</div></section>
+
+<!-- 11 -->
+<section class="band" id="scores"><div class="wrap">
+<h2>11. AIC, AICc and WAIC score fit minus complexity</h2>
+<div class="two">
+<div>
+<p>The <b>log-likelihood</b> \(\log L\) measures how well a fitted model explains the data: higher is better. Adding parameters always raises it, so the scores add a penalty for each estimated parameter \(k\):</p>
+<div class="eq">$$ \text{AIC} = 2k - 2\log L, \qquad \text{AICc} = \text{AIC} + \frac{2k(k+1)}{n-k-1} $$</div>
+<p>AICc's extra penalty matters when \(n\) is small, as ours is (12). Lower is better; differences under about 2 are ties.</p>
+<h3>Worked example: the VH model</h3>
+<p>\(k = 3\) (intercept, VH slope, noise SD), AIC = 34.99, so \(\log L = (6 - 34.99)/2 = -14.49\). AICc \(= 34.99 + \frac{2 \cdot 3 \cdot 4}{12-3-1} = 34.99 + 3 = 37.99\).</p>
+<h3>WAIC, the Bayesian version</h3>
+<p>For each core \(i\) and each posterior draw \(s = 1\dots S\):</p>
+<div class="eq">$$ \text{lppd} = \sum_i \log\!\Big(\frac{1}{S}\sum_s p(y_i\mid\theta_s)\Big), \quad p_{\text{WAIC}} = \sum_i \text{Var}_s\big[\log p(y_i\mid\theta_s)\big] $$</div>
+<div class="eq">$$ \text{WAIC} = -2\,(\text{lppd} - p_{\text{WAIC}}) $$</div>
+<p>\(p_{\text{WAIC}}\) is the effective number of parameters, estimated from how much the fit wobbles across draws.</p>
+</div>
+<div>
+<div class="key"><b>The −42 trap.</b> With a field and a covariate, inlabru set the noise SD to 0.008. Each core is then explained almost exactly by its own bump in the field, \(p(y_i\mid\theta)\) becomes enormous, and WAIC drops to about −42 for every such model. When we actually hid cores, those models predicted <em>worse</em>. Hidden-core RMSE is the score we trust.</div>
+<div class="fig">
+<h3 style="margin-top:0">Part 2.6, 0–15 cm</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Model</th><th>AICc</th><th>WAIC</th><th>Hidden RMSE</th></tr></thead>
+<tbody>
+<tr><td>Site</td><td>30.15</td><td>21.58</td><td>0.172</td></tr>
+<tr><td>VH + VH²</td><td>37.64</td><td>33.09</td><td>0.305</td></tr>
+<tr><td>VH</td><td>37.99</td><td>34.99</td><td>0.309</td></tr>
+<tr><td>VH + field</td><td>48.99</td><td>−41.99</td><td>0.360</td></tr>
+<tr><td>NDVI</td><td>42.66</td><td>40.08</td><td>0.383</td></tr>
+<tr><td>Average</td><td>42.78</td><td>42.02</td><td>0.391</td></tr>
+<tr><td>Elevation</td><td>45.30</td><td>42.96</td><td>0.418</td></tr>
+<tr><td>Average + field</td><td>51.16</td><td>40.61</td><td>0.446</td></tr>
+</tbody></table></div>
+<figcaption>AICc and hidden-core RMSE agree on the order. WAIC rewards the overfit field models.</figcaption>
+</div>
+</div>
+</div>
+</div></section>
+
+<!-- 12 -->
+<section class="band" id="prior"><div class="wrap">
+<h2>12. The AlphaEarth prior: a Gaussian process where "near" means "looks alike"</h2>
+<div class="two">
+<div>
+<p>Section 9's field says places a short <em>distance</em> apart are alike. Part 2.5 uses the same mathematics, but measures closeness by how alike two places look in AlphaEarth. It learns from 680 tidal marsh cores (54 estuaries, Alaska to Mexico) in Janousek et al. (2025), then predicts a first guess for every Chemainus cell.</p>
+<h3>Step 1: similarity</h3>
+<p>Scale each 64-number embedding \(\mathbf{a}\) to length 1. The similarity of two places is their dot product, the <b>cosine</b> of the angle between them:</p>
+<div class="eq">$$ \text{sim}(\mathbf{a},\mathbf{b}) = \sum_{k=1}^{64} a_k b_k = \cos\angle(\mathbf{a},\mathbf{b}) $$</div>
+<p>1 means they look the same; 0 means unrelated.</p>
+<h3>Step 2: a kernel turns similarity into covariance</h3>
+<div class="eq">$$ k(\mathbf{a},\mathbf{b}) = \sigma_e^2 \exp\!\Big(-\frac{1-\text{sim}(\mathbf{a},\mathbf{b})}{\ell}\Big) $$</div>
+<p>Because \(\lVert\mathbf a-\mathbf b\rVert^2 = 2(1-\text{sim})\) for unit vectors, this is the familiar Gaussian kernel on the embedding. \(\sigma_e\) is how much AlphaEarth can move a stock; \(\ell\) (the lengthscale) is how fast that influence fades.</p>
+<h3>Step 3: the reference model</h3>
+<div class="eq">$$ y_i = \mu + f(\mathbf a_i) + \eta_{\text{est}(i)} + \varepsilon_i $$</div>
+<p>\(f\) is the AlphaEarth effect (a GP with kernel \(k\)), \(\eta\) an estuary effect with SD \(\sigma_\eta\) (shared by cores in the same estuary, so ten cores from one estuary count as one group), and \(\varepsilon\) noise with SD \(\sigma_\varepsilon\). The covariance of all 680 cores is:</p>
+<div class="eq">$$ K = K_e + \sigma_\eta^2 Z + \sigma_\varepsilon^2 I, \qquad Z_{ij} = 1 \text{ if same estuary} $$</div>
+</div>
+<div>
+<div class="fig">
+<label for="ls"><span>Lengthscale \(\ell\)</span><input id="ls" type="range" min="0.03" max="1" step="0.01" value="0.223"><output id="lsout">0.223</output></label>
+<svg id="kernel" height="230" role="img" aria-label="Kernel weight against AlphaEarth similarity for the chosen lengthscale"></svg>
+<p id="kres" style="font-weight:600"></p>
+<figcaption>How strongly two places' stocks move together, by how alike they look. The fitted \(\ell = 0.223\): a reference core with similarity 0.95 counts about 1.6× as much as one with 0.85. The workshop's fixed 0.10 is the steeper curve.</figcaption>
+</div>
+<h3>Step 4: fit the five settings</h3>
+<p>Choose \(\mu, \sigma_e, \ell, \sigma_\eta, \sigma_\varepsilon\) to maximise the Gaussian log-likelihood (the code minimises its negative):</p>
+<div class="eq">$$ -\log L = \tfrac12 \log|K| + \tfrac12 (\mathbf y - \mu)^\top K^{-1} (\mathbf y-\mu) + \text{const} $$</div>
+<p>The first term punishes covariances that are too loose; the second punishes ones too tight for the data. A <b>Cholesky factor</b> \(K = L^\top L\) makes both cheap: \(\log|K| = 2\sum\log L_{ii}\).</p>
+<p>Fitted: \(\mu = 1.43\) (4.2 kg/m²), \(\sigma_e = 0.37\), \(\ell = 0.22\), \(\sigma_\eta = 0.19\), \(\sigma_\varepsilon = 0.32\). AlphaEarth carries 50% of the variance, estuaries 13% and noise 37%.</p>
+</div>
+</div>
+<div class="two" style="margin-top:24px">
+<div>
+<h3>Step 5: predict the prior at a new place</h3>
+<p>With \(\mathbf k_*\) the covariance between a new place and each reference core, the standard GP equations give:</p>
+<div class="eq">$$ m(\mathbf a_*) = \mu + \mathbf k_*^\top K^{-1}(\mathbf y - \mu) $$</div>
+<div class="eq">$$ v(\mathbf a_*) = \sigma_e^2 - \mathbf k_*^\top K^{-1}\mathbf k_* + \sigma_\eta^2 + \sigma_\varepsilon^2 $$</div>
+<p>The mean is the reference average plus a weighted sum of how far each reference core sits from it; similar cores get more weight, and repeats share theirs. The variance starts at the full spread and shrinks by what similar references explain; Chemainus is a new estuary, so the estuary and noise terms come back. Prior SD at our cores is about 0.45.</p>
+<p>Held-out estuary test (predict each estuary's average without it): GP 0.338, workshop kernel average 0.369, plain average 0.405.</p>
+</div>
+<div>
+<h3>Step 6: update with our cores</h3>
+<p>The prior map \(m(\mathbf s)\) enters as a fixed <b>offset</b>, and a level shift \(\delta\) is estimated with the prior from section 8:</p>
+<div class="eq">$$ y_i = m(\mathbf s_i) + \delta + u(\mathbf s_i) + \varepsilon_i, \qquad \delta \sim N(0, 0.454^2) $$</div>
+<p>Both packages agree on \(\delta \approx -0.35\): Chemainus holds about \(1 - e^{-0.35} = 30\%\) less carbon than similar-looking marshes. sdmTMB requires priors on fixed effects to be centred on 0, which is why the reference guess goes in as an offset rather than as the prior's mean.</p>
+<p>In inlabru the noise also gets a prior centred on the reference noise SD (0.32), a gamma prior on its precision \(1/\sigma_\varepsilon^2\), which stops the collapse seen in section 11.</p>
+<div class="fig"><div class="bars" id="priorbars"></div><figcaption>Map middle at 0–15 cm (kg C/m²): the reference prior, then both updates.</figcaption></div>
+</div>
+</div>
+</div></section>
+
+<!-- 13 -->
+<section class="band" id="intervals"><div class="wrap">
+<h2>13. Depth intervals are modelled separately, then added</h2>
+<div class="two">
+<div>
+<p>Each interval (0–15, 15–30, 30–50, 50–100 cm) gets its own model and map, and <code>run_analysis.R</code> adds the maps cell by cell:</p>
+<div class="eq">$$ \hat S_{0\text{–}30}(\mathbf s) = \hat S_{0\text{–}15}(\mathbf s) + \hat S_{15\text{–}30}(\mathbf s) $$</div>
+<p>Because every interval is positive, the totals always grow with depth, which separate 0–30 and 0–50 models could not guarantee.</p>
+<h3>Why the added range is cautious</h3>
+<p>For two uncertain amounts \(A\) and \(B\):</p>
+<div class="eq">$$ \text{Var}(A+B) = \text{Var}(A) + \text{Var}(B) + 2\,\text{Cov}(A,B) $$</div>
+<p>If the intervals' errors were independent (\(\text{Cov} = 0\)), the SD of the total would be \(\sqrt{s_A^2 + s_B^2}\). Adding the lower limits together and the upper limits together corresponds to \(s_A + s_B\), the case where every interval is too high (or too low) at the same time. That is the widest possible, hence "cautious".</p>
+<p class="small">Strictly, the sum of medians is not the median of the sum either, but for these skews the difference is small next to the uncertainty.</p>
+</div>
+<div class="fig">
+<h3 style="margin-top:0">Map middle, inlabru (kg C/m²)</h3>
+<div class="bars" id="intbars"></div>
+<p class="small">Measured to the bottom of each interval: 0–15: 12 of 12 cores; 15–30: 11; 30–50: 2; 50–100: none. Values below 30 cm rest mostly on the straight-line extension from section 1.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Further reading</h2>
+<ul>
+<li>Rasmussen &amp; Williams (2006), <a href="https://gaussianprocess.org/gpml/">Gaussian Processes for Machine Learning</a>, chapters 2 and 5 (free).</li>
+<li>Lindgren, Rue &amp; Lindström (2011), <a href="https://lup.lub.lu.se/search/publication/2065439">the SPDE approach</a>, JRSS B 73(4).</li>
+<li>Simpson et al. (2017), <a href="https://www.projecteuclid.org/euclid.ss/1491465621">penalised complexity priors</a>, Statistical Science 32(1).</li>
+<li>Anderson et al. (2025), <a href="https://www.jstatsoft.org/article/view/v115i02">sdmTMB</a>, Journal of Statistical Software 115(2).</li>
+<li>Janousek et al. (2025), <a href="https://www.usgs.gov/publications/blue-carbon-stocks-along-pacific-coast-north-america-are-mainly-driven-local-rather">Pacific blue carbon stocks</a>, Global Biogeochemical Cycles 39.</li>
+<li>Brown et al. (2025), <a href="https://arxiv.org/abs/2507.22291">AlphaEarth Foundations</a>, arXiv 2507.22291.</li>
+</ul>
+</div></section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+try { renderMathInElement(document.body, {delimiters:[{left:"$$",right:"$$",display:true},{left:"\\(",right:"\\)",display:false}], throwOnError:false}); } catch (e) {}
+
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, at, txt) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; return e; };
+
+// hero grid
+{
+  const g = $("grid"); const vals = [];
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+    const v = 0.5 + 0.4 * Math.sin(r / 2.2) * Math.cos(c / 2.6) + 0.1 * Math.cos(r + c);
+    g.appendChild(el("rect", {x: c * 16, y: r * 16, width: 16, height: 16, fill: `hsl(${150 - v * 90} 45% ${30 + v * 30}%)`}));
+  }
+}
+
+// generic line chart
+function chart(svg, series, o) {
+  const w = svg.clientWidth || 400, h = +svg.getAttribute("height");
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.replaceChildren();
+  const m = {l: 44, r: 12, t: 12, b: 36}, pw = w - m.l - m.r, ph = h - m.t - m.b;
+  const X = x => m.l + (x - o.x0) / (o.x1 - o.x0) * pw, Y = y => m.t + ph - (y - o.y0) / (o.y1 - o.y0) * ph;
+  const ink = "currentColor";
+  svg.appendChild(el("line", {x1: m.l, y1: m.t + ph, x2: m.l + pw, y2: m.t + ph, stroke: ink, "stroke-opacity": .4}));
+  svg.appendChild(el("line", {x1: m.l, y1: m.t, x2: m.l, y2: m.t + ph, stroke: ink, "stroke-opacity": .4}));
+  for (const t of o.xt) { svg.appendChild(el("text", {x: X(t), y: m.t + ph + 16, "text-anchor": "middle", "font-size": 12, fill: ink}, o.xf ? o.xf(t) : t)); }
+  for (const t of o.yt) { svg.appendChild(el("text", {x: m.l - 6, y: Y(t) + 4, "text-anchor": "end", "font-size": 12, fill: ink}, t)); }
+  svg.appendChild(el("text", {x: m.l + pw / 2, y: h - 2, "text-anchor": "middle", "font-size": 12, fill: ink, "fill-opacity": .75}, o.xl));
+  for (const s of series) {
+    if (s.vline != null) { svg.appendChild(el("line", {x1: X(s.vline), x2: X(s.vline), y1: m.t, y2: m.t + ph, stroke: s.c, "stroke-dasharray": "4 4"})); continue; }
+    const d = s.pts.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1)).join("");
+    svg.appendChild(el("path", {d, fill: "none", stroke: s.c, "stroke-width": s.w || 2.5, "stroke-dasharray": s.dash || ""}));
+    if (s.label) { const p = s.pts[s.li ?? Math.floor(s.pts.length * 0.6)]; svg.appendChild(el("text", {x: X(p[0]) + 6, y: Y(p[1]) - 6, "font-size": 12.5, fill: s.c, "font-weight": 600}, s.label)); }
+  }
+  return {X, Y};
+}
+
+// 2 log plot
+const cores = [["IM_1",4.37],["IM_2",3.69],["IM_3",4.46],["NM_1",3.31],["NM_3",3.09],["MF_1",2.22],["NM_4",4.13],["MF_2",1.85],["MF_3",1.46],["RM_1",3.98],["RM_2",4.15],["RM_3",4.17]];
+function drawLog() {
+  const svg = $("logplot"), w = svg.clientWidth || 400, h = 250; svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.replaceChildren();
+  const rows = [{lab: "kg C/m²", f: v => v, lo: 1, hi: 5, ticks: [1,2,3,4,5], y: 70}, {lab: "log(stock)", f: Math.log, lo: 0, hi: 1.7, ticks: [0,0.5,1,1.5], y: 180}];
+  for (const r of rows) {
+    const X = v => 40 + (r.f(v) - r.lo) / (r.hi - r.lo) * (w - 60);
+    svg.appendChild(el("line", {x1: 40, x2: w - 20, y1: r.y, y2: r.y, stroke: "currentColor", "stroke-opacity": .4}));
+    for (const t of r.ticks) { const x = 40 + (t - r.lo) / (r.hi - r.lo) * (w - 60); svg.appendChild(el("text", {x, y: r.y + 20, "text-anchor": "middle", "font-size": 12, fill: "currentColor"}, t)); }
+    svg.appendChild(el("text", {x: 40, y: r.y - 34, "font-size": 13, "font-weight": 600, fill: "currentColor"}, r.lab));
+    cores.forEach(([n, v], i) => svg.appendChild(el("circle", {cx: X(v), cy: r.y - 8 - (i % 3) * 7, r: 6, fill: n.startsWith("MF") ? css("--mud") : css("--sea"), "fill-opacity": .85})));
+  }
+}
+
+// 3 LOO diagram
+{
+  const svg = $("loo");
+  const pos = [[60,60],[90,90],[70,130],[180,50],[210,90],[300,150],[200,140],[330,110],[360,160],[400,50],[430,80],[420,130]];
+  pos.forEach(([x, y], i) => {
+    const hid = i === 5;
+    svg.appendChild(el("circle", {cx: x, cy: y, r: 10, fill: hid ? css("--mud") : css("--sea"), stroke: hid ? css("--mud") : "none", "fill-opacity": hid ? .25 : .9, "stroke-width": 2, "stroke-dasharray": hid ? "3 3" : ""}));
+  });
+  svg.appendChild(el("text", {x: 300, y: 185, "text-anchor": "middle", "font-size": 13, fill: css("--mud"), "font-weight": 600}, "hidden: predict me"));
+  svg.appendChild(el("text", {x: 20, y: 210, "font-size": 13, fill: "currentColor"}, "Fit on 11 cores → predict the hidden one → repeat 12 times"));
+}
+
+// 4 IDW
+const idwCores = [{n:"Core A, 60 m",d:60,y:1.38},{n:"Core B, 150 m",d:150,y:1.48},{n:"Core C, 400 m",d:400,y:0.80},{n:"Core D, 900 m",d:900,y:1.43}];
+function drawIdw() {
+  const p = +$("p").value; $("pout").textContent = p.toFixed(1);
+  const w = idwCores.map(c => 1 / c.d ** p), s = w.reduce((a, b) => a + b, 0);
+  const pred = idwCores.reduce((a, c, i) => a + w[i] / s * c.y, 0);
+  $("idwbars").innerHTML = idwCores.map((c, i) => `<div><span>${c.n}</span><i style="width:${(w[i] / s * 100).toFixed(1)}%" class="${i === 0 ? "hi" : ""}"></i><b>${(w[i] / s * 100).toFixed(0)}%</b></div>`).join("");
+  $("idwpred").textContent = `Prediction: log stock ${pred.toFixed(2)}, about ${Math.exp(pred).toFixed(2)} kg C/m²`;
+}
+
+// 5 Matern
+function besselI1(x) { const t = (x / 3.75) ** 2; return x * (0.5 + t * (0.87890594 + t * (0.51498869 + t * (0.15084934 + t * (0.02658733 + t * (0.00301532 + t * 0.00032411)))))); }
+function besselK1(x) {
+  if (x <= 2) { const t = (x / 2) ** 2; return (x * Math.log(x / 2) * besselI1(x) + 1 + t * (0.15443144 + t * (-0.67278579 + t * (-0.18156897 + t * (-0.01919402 + t * (-0.00110404 + t * (-0.00004686))))))) / x; }
+  const t = 2 / x; return Math.exp(-x) / Math.sqrt(x) * (1.25331414 + t * (0.23498619 + t * (-0.0365562 + t * (0.01504268 + t * (-0.00780353 + t * (0.00325614 + t * (-0.00068245)))))));
+}
+const nus = [0.5, 1, 1.5, 2.5];
+function matern(d, r, nu) {
+  if (d === 0) return 1; const k = Math.sqrt(8 * nu) / r, x = k * d;
+  if (nu === 0.5) return Math.exp(-x);
+  if (nu === 1) return x * besselK1(x);
+  if (nu === 1.5) return (1 + x) * Math.exp(-x);
+  return (1 + x + x * x / 3) * Math.exp(-x);
+}
+function drawMatern() {
+  const r = +$("r").value, nu = nus[+$("nu").value]; $("rout").textContent = r; $("nuout").textContent = nu;
+  const pts = []; for (let d = 0; d <= 2000; d += 10) pts.push([d, matern(d, r, nu)]);
+  chart($("matern"), [{pts, c: css("--sea"), label: "ν = " + nu, li: 20}, {vline: r, c: css("--mud")}], {x0: 0, x1: 2000, y0: 0, y1: 1, xt: [0, 500, 1000, 1500, 2000], yt: [0, 0.5, 1], xl: "distance apart (m)"});
+}
+
+// 6 / 7 bars
+function bars(id, rows, max) {
+  $(id).innerHTML = rows.map(([n, v, hi]) => `<div><span>${n}</span><i class="${hi ? "hi" : ""}" style="width:${(v / max * 100).toFixed(1)}%${hi === "x" ? ";opacity:.35" : ""}"></i><b>${v.toFixed(3)}</b></div>`).join("");
+}
+bars("covbars", [["Site","0.172","x"],["Site + VH",0.248,"x"],["VH",0.307,1],["Pooled mean",0.366],["NDVI",0.380],["Elevation",0.417]].map(r => [r[0], +r[1], r[2]]), 0.45);
+bars("rfbars", [["Line: PC1+PC2",0.373],["Forest: PC1+PC2",0.307,1],["Line: 3 covariates",0.353],["Forest: 3 covariates",0.349]], 0.45);
+
+// 8 Bayes
+const npdf = (x, m, s) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+function drawBayes() {
+  const s0 = +$("ps").value, n = +$("nn").value; $("psout").textContent = s0.toFixed(3); $("nnout").textContent = n;
+  const ybar = -0.377, sy = 0.374 / Math.sqrt(n), t0 = 1 / s0 ** 2, ty = 1 / sy ** 2;
+  const pm = ty * ybar / (t0 + ty), psd = 1 / Math.sqrt(t0 + ty);
+  const xs = []; for (let x = -1.5; x <= 1.0001; x += 0.01) xs.push(x);
+  const mk = (m, s) => xs.map(x => [x, npdf(x, m, s)]);
+  const top = Math.max(npdf(0, 0, s0), npdf(ybar, ybar, sy), npdf(pm, pm, psd)) * 1.08;
+  chart($("bayesplot"), [{pts: mk(0, s0), c: css("--soft"), label: "prior", li: Math.round(1.5 / 0.01) + 10}, {pts: mk(ybar, sy), c: css("--sea"), label: "cores", dash: "6 4", li: Math.round((1.5 + ybar) / 0.01) - 30}, {pts: mk(pm, psd), c: css("--mud"), label: "posterior", w: 3.2, li: Math.round((1.5 + pm) / 0.01) + 8}],
+    {x0: -1.5, x1: 1, y0: 0, y1: top, xt: [-1.5, -1, -0.5, 0, 0.5, 1], yt: [], xl: "level shift δ (log scale)"});
+  $("bayesres").textContent = `Posterior shift ${pm.toFixed(3)} ± ${psd.toFixed(3)}: Chemainus at ${(Math.exp(pm) * 100).toFixed(0)}% of similar marshes`;
+}
+
+// 9 mesh sketch
+{
+  const svg = $("meshfig"), pts = [];
+  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const coreXY = [[150,110],[170,130],[160,150],[230,100],[250,125],[240,150],[280,160],[200,170],[300,120]];
+  for (const c of coreXY) pts.push(c);
+  for (let i = 0; i < 40; i++) pts.push([120 + rnd() * 200, 80 + rnd() * 110]);
+  for (let i = 0; i < 26; i++) { const a = i / 26 * 2 * Math.PI; pts.push([210 + 190 * Math.cos(a), 130 + 120 * Math.sin(a)]); }
+  for (let i = 0; i < 14; i++) { const a = i / 14 * 2 * Math.PI; pts.push([210 + 120 * Math.cos(a), 130 + 85 * Math.sin(a)]); }
+  const near = pts.map((p, i) => pts.map((q, j) => [Math.hypot(p[0] - q[0], p[1] - q[1]), j]).filter(d => d[1] !== i).sort((a, b) => a[0] - b[0]).slice(0, 4));
+  near.forEach((ns, i) => ns.forEach(([d, j]) => { if (j > i || d < 70) svg.appendChild(el("line", {x1: pts[i][0], y1: pts[i][1], x2: pts[j][0], y2: pts[j][1], stroke: "currentColor", "stroke-opacity": .28})); }));
+  svg.appendChild(el("ellipse", {cx: 210, cy: 130, rx: 95, ry: 62, fill: "none", stroke: css("--marsh"), "stroke-width": 2, "stroke-dasharray": "5 4"}));
+  for (const c of coreXY) svg.appendChild(el("circle", {cx: c[0], cy: c[1], r: 5, fill: css("--mud")}));
+  svg.appendChild(el("text", {x: 214, y: 58, "text-anchor": "middle", "font-size": 12.5, fill: css("--marsh"), "font-weight": 600}, "study area"));
+  svg.appendChild(el("text", {x: 10, y: 250, "font-size": 12.5, fill: "currentColor"}, "orange: cores · outer ring: 400 m buffer, big triangles"));
+}
+
+// 12 kernel
+function drawKernel() {
+  const l = +$("ls").value; $("lsout").textContent = l.toFixed(3);
+  const pts = [], ws = []; for (let s = 0; s <= 1.0001; s += 0.01) { pts.push([s, Math.exp(-(1 - s) / l)]); ws.push([s, Math.exp(-(1 - s) / 0.1)]); }
+  chart($("kernel"), [{pts: ws, c: css("--soft"), dash: "5 4", label: "workshop 0.10", li: 88}, {pts, c: css("--sea"), label: "ℓ = " + l.toFixed(2), li: 55}], {x0: 0, x1: 1, y0: 0, y1: 1, xt: [0, 0.25, 0.5, 0.75, 1], yt: [0, 0.5, 1], xl: "AlphaEarth similarity"});
+  $("kres").textContent = `Weight at similarity 0.95 is ${Math.exp(0.1 / l).toFixed(2)}× the weight at 0.85`;
+}
+
+bars("priorbars", [["Reference prior",4.62],["inlabru update",3.24,1],["sdmTMB update",3.22,1]], 5.2);
+$("priorbars").querySelectorAll("b").forEach(b => b.textContent = (+b.textContent).toFixed(2));
+bars("intbars", [["0–15",3.26],["15–30",3.16],["30–50",4.21],["50–100",10.76,1],["0–30 total",6.42],["0–50 total",10.62],["0–100 total",21.37,1]], 23);
+$("intbars").querySelectorAll("b").forEach(b => b.textContent = (+b.textContent).toFixed(2));
+
+const drawAll = () => { drawLog(); drawIdw(); drawMatern(); drawBayes(); drawKernel(); };
+["p"].forEach(i => $(i).addEventListener("input", drawIdw));
+["r","nu"].forEach(i => $(i).addEventListener("input", drawMatern));
+["ps","nn"].forEach(i => $(i).addEventListener("input", drawBayes));
+$("ls").addEventListener("input", drawKernel);
+const ro = new ResizeObserver(drawAll); ro.observe(document.body);
+drawAll();
+}
+</script>
+</body>
+</html>
