@@ -19,16 +19,39 @@ library(fmesher)
 library(sdmTMB)
 
 
-mapping_file <- "outputs/script1/stock_cumulative.csv"
+mapping_file <- "outputs/script1/stock_increments.csv"
 grid_file <- "outputs/script2_local/prediction_grid.gpkg"
 boundary_file <- "data/boundary/Chem1.geojson"
 output_folder <- "outputs/script2.4_inlabru"
-analysis_crs <- 32610
 
-# Choose the depth to map: 15, 30, 50 or 100 (cm)
-analysis_depth <- 15
-stock_column <- paste0("stock_0_", analysis_depth)
-depth_label <- paste0("0-", analysis_depth, " cm")
+# These settings can also be set in run_analysis.R
+# If you run this script on its own, the values below are used
+if (!exists("use_run_settings")) {
+  analysis_crs <- 32610
+
+  # Choose the depth interval: 0-15, 15-30, 30-50 or 50-100 (cm)
+  depth_top <- 0
+  depth_bottom <- 15
+
+  # The mesh - small triangles in our area, bigger ones outside of it (metres)
+  aoi_buffer_m <- 400
+  mesh_max_edge <- c(100, 500)
+  mesh_offset <- c(100, 500)
+  mesh_cutoff <- 20
+
+  # The priors for the spatial field
+  # Range - 5% chance it is under 300 m. Sigma - 5% chance it is over 2 (log scale)
+  prior_range_m <- 300
+  prior_sigma <- 2
+  prior_probability <- 0.05
+
+  # Prediction draws for inlabru, and the random seed so results repeat
+  n_samples <- 500
+  seed <- 42L
+}
+stock_column <- paste0("stock_", depth_top, "_", depth_bottom)
+depth_label <- paste0(depth_top, "-", depth_bottom, " cm")
+depth_name <- paste0(depth_top, "_", depth_bottom)
 
 dir.create(output_folder, recursive = TRUE, showWarnings = FALSE)
 
@@ -54,16 +77,16 @@ boundary <- st_read(boundary_file, quiet = TRUE) |>
   st_transform(analysis_crs) |>
   st_make_valid()
 
-aoi <- st_buffer(st_union(st_geometry(boundary)), dist = 400)
+aoi <- st_buffer(st_union(st_geometry(boundary)), dist = aoi_buffer_m)
 
 # The mesh is a net of triangles. The spatial field is estimated at the corners
 # Small triangles in our area, and bigger ones outside of it
 mesh <- fm_mesh_2d(
   loc = core_data,
   boundary = aoi,
-  max.edge = c(100, 500),
-  offset = c(100, 500),
-  cutoff = 20,
+  max.edge = mesh_max_edge,
+  offset = mesh_offset,
+  cutoff = mesh_cutoff,
   crs = st_crs(core_data)
 )
 
@@ -76,11 +99,9 @@ print(
 )
 
 # The priors, what we believe before we see the data. Both packages use these
-# Range - the distance where places stop being similar. 5% chance it is under 300 m
-# Sigma - how much the field goes up and down (log scale). 5% chance it is over 2
-prior_range_m <- 300
-prior_sigma <- 2
-prior_probability <- 0.05
+# Range - the distance where places stop being similar
+# Sigma - how much the field goes up and down (log scale)
+# The values are set at the top: prior_range_m, prior_sigma and prior_probability
 
 
 
@@ -116,8 +137,8 @@ inlabru_pred <- predict(
   inlabru_fit,
   newdata = pred_points,
   formula = ~ exp(Intercept + field),
-  n.samples = 500,
-  seed = 42L
+  n.samples = n_samples,
+  seed = seed
 )
 
 inlabru_map <- cells |>
@@ -138,9 +159,9 @@ inlabru_plot <- ggplot(inlabru_map) +
 
 print(inlabru_plot)
 
-st_write(inlabru_map, file.path(output_folder, paste0("inlabru_stock_0_", analysis_depth, ".gpkg")),
+st_write(inlabru_map, file.path(output_folder, "inlabru_stock.gpkg"), layer = paste0("stock_", depth_name),
          delete_layer = TRUE, quiet = TRUE)
-ggsave(file.path(output_folder, paste0("inlabru_stock_0_", analysis_depth, ".png")),
+ggsave(file.path(output_folder, paste0("inlabru_stock_", depth_name, ".png")),
        inlabru_plot, width = 7, height = 6, dpi = 200)
 
 
@@ -148,9 +169,9 @@ ggsave(file.path(output_folder, paste0("inlabru_stock_0_", analysis_depth, ".png
 # PART B - sdmTMB ------------------------------
 
 # Step 1 - Put the data in the format the package wants
-# sdmTMB wants a plain data frame with X and Y columns
-core_xy <- st_coordinates(core_data)
-pred_xy <- st_coordinates(pred_points)
+# sdmTMB wants a plain data frame with X and Y columns, in kilometres
+core_xy <- st_coordinates(core_data) / 1000
+pred_xy <- st_coordinates(pred_points) / 1000
 
 sdmtmb_data <- core_data |>
   st_drop_geometry() |>
@@ -159,12 +180,15 @@ sdmtmb_data <- core_data |>
 sdmtmb_grid <- data.frame(cell_id = pred_points$cell_id, X = pred_xy[, 1], Y = pred_xy[, 2])
 
 # Step 2 - Define the spatial field with the mesh and priors
-# We give it the same mesh that inlabru used
-sdmtmb_mesh <- make_mesh(sdmtmb_data, xy_cols = c("X", "Y"), mesh = mesh)
+# We give it the same mesh that inlabru used, with its corners changed to kilometres
+mesh_km <- mesh
+mesh_km$loc <- mesh$loc / 1000
+mesh_km$crs <- NULL
+sdmtmb_mesh <- make_mesh(sdmtmb_data, xy_cols = c("X", "Y"), mesh = mesh_km)
 
 sdmtmb_priors <- sdmTMBpriors(
   matern_s = pc_matern(
-    range_gt = prior_range_m,
+    range_gt = prior_range_m / 1000, # in kilometres
     range_prob = prior_probability,
     sigma_lt = prior_sigma,
     sigma_prob = prior_probability
@@ -231,9 +255,9 @@ sdmtmb_plot <- ggplot(sdmtmb_map) +
 
 print(sdmtmb_plot)
 
-st_write(sdmtmb_map, file.path(output_folder, paste0("sdmTMB_stock_0_", analysis_depth, ".gpkg")),
+st_write(sdmtmb_map, file.path(output_folder, "sdmTMB_stock.gpkg"), layer = paste0("stock_", depth_name),
          delete_layer = TRUE, quiet = TRUE)
-ggsave(file.path(output_folder, paste0("sdmTMB_stock_0_", analysis_depth, ".png")),
+ggsave(file.path(output_folder, paste0("sdmTMB_stock_", depth_name, ".png")),
        sdmtmb_plot, width = 7, height = 6, dpi = 200)
 
 
@@ -257,7 +281,7 @@ inlabru_settings <- inlabru_fit$summary.hyperpar
 comparison_table$noise_sd <- c(1 / sqrt(inlabru_settings[1, "0.5quant"]), noise_sd)
 comparison_table$field_range_m <- c(
   inlabru_settings["Range for field", "0.5quant"],
-  sdmtmb_settings$estimate[sdmtmb_settings$term == "range"]
+  sdmtmb_settings$estimate[sdmtmb_settings$term == "range"] * 1000 # back to metres
 )
 comparison_table$field_sigma <- c(
   inlabru_settings["Stdev for field", "0.5quant"],
@@ -277,6 +301,6 @@ comparison_plot <- ggplot(both_maps) +
 
 print(comparison_plot)
 
-write_csv(comparison_table, file.path(output_folder, paste0("model_comparison_0_", analysis_depth, ".csv")))
-ggsave(file.path(output_folder, paste0("model_comparison_0_", analysis_depth, ".png")),
+write_csv(comparison_table, file.path(output_folder, paste0("model_comparison_", depth_name, ".csv")))
+ggsave(file.path(output_folder, paste0("model_comparison_", depth_name, ".png")),
        comparison_plot, width = 9, height = 5, dpi = 200)

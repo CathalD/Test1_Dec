@@ -1,4 +1,4 @@
-# Part 2.5 - Which model is the best?
+# Part 2.6 - Which model is the best?
 
 # In Part 2.4 we fit one model with two packages
 # Here we build the model up one piece at a time, and ask if each piece is worth it
@@ -21,16 +21,39 @@ library(fmesher)
 library(sdmTMB)
 
 
-mapping_file <- "outputs/script1/stock_cumulative.csv"
+mapping_file <- "outputs/script1/stock_increments.csv"
 covariate_file <- "data/covariates/coastal_predictors_2024_fieldpoints.csv"
 boundary_file <- "data/boundary/Chem1.geojson"
-output_folder <- "outputs/script2.5_model_comparison"
-analysis_crs <- 32610
+output_folder <- "outputs/script2.6_model_comparison"
 
-# Choose the depth: 15, 30, 50 or 100 (cm)
-analysis_depth <- 15
-stock_column <- paste0("stock_0_", analysis_depth)
-depth_label <- paste0("0-", analysis_depth, " cm")
+# These settings can also be set in run_analysis.R
+# If you run this script on its own, the values below are used
+if (!exists("use_run_settings")) {
+  analysis_crs <- 32610
+
+  # Choose the depth interval: 0-15, 15-30, 30-50 or 50-100 (cm)
+  depth_top <- 0
+  depth_bottom <- 15
+
+  # The mesh - small triangles in our area, bigger ones outside of it (metres)
+  aoi_buffer_m <- 400
+  mesh_max_edge <- c(100, 500)
+  mesh_offset <- c(100, 500)
+  mesh_cutoff <- 20
+
+  # The priors for the spatial field
+  # Range - 5% chance it is under 300 m. Sigma - 5% chance it is over 2 (log scale)
+  prior_range_m <- 300
+  prior_sigma <- 2
+  prior_probability <- 0.05
+
+  # Prediction draws for inlabru, and the random seed so results repeat
+  n_samples <- 500
+  seed <- 42L
+}
+stock_column <- paste0("stock_", depth_top, "_", depth_bottom)
+depth_label <- paste0(depth_top, "-", depth_bottom, " cm")
+depth_name <- paste0(depth_top, "_", depth_bottom)
 
 dir.create(output_folder, recursive = TRUE, showWarnings = FALSE)
 
@@ -60,7 +83,8 @@ core_data <- core_data |>
 core_points <- st_as_sf(core_data, coords = c("Longitude", "Latitude"), crs = 4326) |>
   st_transform(analysis_crs)
 
-core_xy <- st_coordinates(core_points)
+# sdmTMB works best with X and Y in kilometres
+core_xy <- st_coordinates(core_points) / 1000
 core_data$X <- core_xy[, 1]
 core_data$Y <- core_xy[, 2]
 
@@ -71,23 +95,27 @@ boundary <- st_read(boundary_file, quiet = TRUE) |>
   st_transform(analysis_crs) |>
   st_make_valid()
 
-aoi <- st_buffer(st_union(st_geometry(boundary)), dist = 400)
+aoi <- st_buffer(st_union(st_geometry(boundary)), dist = aoi_buffer_m)
 
 mesh <- fm_mesh_2d(
   loc = core_points,
   boundary = aoi,
-  max.edge = c(100, 500),
-  offset = c(100, 500),
-  cutoff = 20,
+  max.edge = mesh_max_edge,
+  offset = mesh_offset,
+  cutoff = mesh_cutoff,
   crs = st_crs(core_points)
 )
 
-sdmtmb_mesh <- make_mesh(core_data, xy_cols = c("X", "Y"), mesh = mesh)
+# The same mesh for sdmTMB, with its corners changed to kilometres
+mesh_km <- mesh
+mesh_km$loc <- mesh$loc / 1000
+mesh_km$crs <- NULL
+sdmtmb_mesh <- make_mesh(core_data, xy_cols = c("X", "Y"), mesh = mesh_km)
 
 spde <- inla.spde2.pcmatern(
   mesh = mesh,
-  prior.range = c(300, 0.05),
-  prior.sigma = c(2, 0.05)
+  prior.range = c(prior_range_m, prior_probability),
+  prior.sigma = c(prior_sigma, prior_probability)
 )
 
 
@@ -243,8 +271,8 @@ for (j in 1:nrow(tests)) {
       fit_i,
       newdata = core_points[i, ],
       formula = as.formula(paste("~", pieces)),
-      n.samples = 500,
-      seed = 42L
+      n.samples = n_samples,
+      seed = seed
     )
     error[i] <- pred_i$median - log(core_points$stock[i])
   }
@@ -281,6 +309,6 @@ comparison_plot <- ggplot(tests, aes(log_rmse, reorder(paste(model, ifelse(field
 
 print(comparison_plot)
 
-write_csv(model_comparison, file.path(output_folder, paste0("model_comparison_0_", analysis_depth, ".csv")))
-ggsave(file.path(output_folder, paste0("model_comparison_0_", analysis_depth, ".png")),
+write_csv(model_comparison, file.path(output_folder, paste0("model_comparison_", depth_name, ".csv")))
+ggsave(file.path(output_folder, paste0("model_comparison_", depth_name, ".png")),
        comparison_plot, width = 8, height = 4.5, dpi = 200)

@@ -6,18 +6,26 @@
 
 
 
-mapping_file <- "outputs/script1/stock_cumulative.csv"
+mapping_file <- "outputs/script1/stock_increments.csv"
 boundary_file <- "data/boundary/Chem1.geojson"
 output_folder <- "outputs/script2_local"
 input_data_crs <- 4326 # WSG 84
-analysis_crs <- 32610      # WGS 84 / UTM zone 10N covering British Columbia coastline
-cell_size_m <- 100
 
-# Choose the depth to map: 15, 30, 50 or 100 (cm)
-# This picks the matching column from Part 1, e.g. 15 uses stock_0_15
-analysis_depth <- 15
-stock_column <- paste0("stock_0_", analysis_depth)
-depth_label <- paste0("0-", analysis_depth, " cm")
+# These settings can also be set in run_analysis.R
+# If you run this script on its own, the values below are used
+if (!exists("use_run_settings")) {
+  analysis_crs <- 32610      # WGS 84 / UTM zone 10N covering British Columbia coastline
+  cell_size_m <- 100
+
+  # Choose the depth interval: 0-15, 15-30, 30-50 or 50-100 (cm)
+  # This picks the matching column from Part 1, e.g. 15-30 uses stock_15_30
+  depth_top <- 0
+  depth_bottom <- 15
+}
+
+stock_column <- paste0("stock_", depth_top, "_", depth_bottom)
+depth_label <- paste0(depth_top, "-", depth_bottom, " cm")
+depth_name <- paste0(depth_top, "_", depth_bottom)
 
 
 
@@ -557,10 +565,10 @@ print(best_plot)
 
 
 # Save the results, with the depth in the file name
-write_csv(comparison_scores, file.path(output_folder, paste0("model_rmse_0_", analysis_depth, ".csv")))
-st_write(map_panels, file.path(output_folder, paste0("stock_maps_0_", analysis_depth, ".gpkg")),
+write_csv(comparison_scores, file.path(output_folder, paste0("model_rmse_", depth_name, ".csv")))
+st_write(map_panels, file.path(output_folder, "stock_maps.gpkg"), layer = paste0("stock_", depth_name),
          delete_layer = TRUE, quiet = TRUE)
-ggsave(file.path(output_folder, paste0("model_comparison_0_", analysis_depth, ".png")),
+ggsave(file.path(output_folder, paste0("model_comparison_", depth_name, ".png")),
        comparison_map, width = 10, height = 5, dpi = 200)
-ggsave(file.path(output_folder, paste0("best_model_0_", analysis_depth, ".png")),
+ggsave(file.path(output_folder, paste0("best_model_", depth_name, ".png")),
        best_plot, width = 7, height = 6, dpi = 200)

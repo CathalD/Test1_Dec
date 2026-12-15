@@ -2,17 +2,27 @@
 
 
 # Same settings as in 2.1
-mapping_file <- "outputs/script1/stock_cumulative.csv"
+mapping_file <- "outputs/script1/stock_increments.csv"
 covariate_file <- "data/covariates/coastal_predictors_2024_fieldpoints.csv"
 grid_file <- "outputs/script2_local/prediction_grid.gpkg"
 output_folder <- "outputs/script2.2_covariates"
 input_data_crs <- 4326 # WSG 84
-analysis_crs <- 32610      # WGS 84 / UTM zone 10N covering British Columbia coastline
 
-# Choose the depth to look at: 15, 30, 50 or 100 (cm)
-analysis_depth <- 15
-stock_column <- paste0("stock_0_", analysis_depth)
-depth_label <- paste0("0-", analysis_depth, " cm")
+# These settings can also be set in run_analysis.R
+# If you run this script on its own, the values below are used
+if (!exists("use_run_settings")) {
+  analysis_crs <- 32610      # WGS 84 / UTM zone 10N covering British Columbia coastline
+
+  # Choose the depth interval: 0-15, 15-30, 30-50 or 50-100 (cm)
+  depth_top <- 0
+  depth_bottom <- 15
+
+  # The random seed, so the PCA sample and random forest repeat
+  seed <- 42L
+}
+stock_column <- paste0("stock_", depth_top, "_", depth_bottom)
+depth_label <- paste0(depth_top, "-", depth_bottom, " cm")
+depth_name <- paste0(depth_top, "_", depth_bottom)
 
 
 library(dplyr)
@@ -248,7 +258,7 @@ print(model_scores)
 alphaearth <- terra::rast("data/covariates/alphaearth_2024_aoi.tif")
 
 # Build the PCA from the whole landscape, not from our cores
-set.seed(42)
+set.seed(seed)
 landscape <- spatSample(alphaearth, size = 5000, na.rm = TRUE)
 pca <- prcomp(landscape, center = TRUE, scale. = TRUE)
 
@@ -305,7 +315,7 @@ for (set_name in names(predictor_sets)) {
     linear_fit <- lm(model, data = train)
     linear_error[i] <- predict(linear_fit, newdata = test) - test$log_stock
 
-    set.seed(42)
+    set.seed(seed)
     forest_fit <- randomForest(model, data = train, ntree = 500)
     forest_error[i] <- predict(forest_fit, newdata = test) - test$log_stock
   }
@@ -327,12 +337,12 @@ print(nonlinear_scores)
 
 # Save the results ------
 
-write_csv(covariate_results, file.path(output_folder, paste0("covariate_results_0_", analysis_depth, ".csv")))
-write_csv(model_scores, file.path(output_folder, paste0("model_scores_0_", analysis_depth, ".csv")))
-write_csv(nonlinear_scores, file.path(output_folder, paste0("nonlinear_scores_0_", analysis_depth, ".csv")))
-st_write(covariate_maps, file.path(output_folder, paste0("covariate_maps_0_", analysis_depth, ".gpkg")),
+write_csv(covariate_results, file.path(output_folder, paste0("covariate_results_", depth_name, ".csv")))
+write_csv(model_scores, file.path(output_folder, paste0("model_scores_", depth_name, ".csv")))
+write_csv(nonlinear_scores, file.path(output_folder, paste0("nonlinear_scores_", depth_name, ".csv")))
+st_write(covariate_maps, file.path(output_folder, "covariate_maps.gpkg"), layer = paste0("stock_", depth_name),
          delete_layer = TRUE, quiet = TRUE)
-ggsave(file.path(output_folder, paste0("covariate_maps_0_", analysis_depth, ".png")),
+ggsave(file.path(output_folder, paste0("covariate_maps_", depth_name, ".png")),
        covariate_map_plot, width = 10, height = 5, dpi = 200)
-ggsave(file.path(output_folder, paste0("pca_stock_0_", analysis_depth, ".png")),
+ggsave(file.path(output_folder, paste0("pca_stock_", depth_name, ".png")),
        pca_plot, width = 7, height = 5, dpi = 200)
