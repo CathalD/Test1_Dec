@@ -1,0 +1,3269 @@
+<VRTDataset rasterXSize="1471" rasterYSize="1140">
+  <SRS dataAxisToSRSAxisMapping="1,2">PROJCS["WGS 84 / UTM zone 10N",GEOGCS["WGS 84",DATUM["WGS_1984",SPHEROID["WGS 84",6378137,298.257223563,AUTHORITY["EPSG","7030"]],AUTHORITY["EPSG","6326"]],PRIMEM["Greenwich",0,AUTHORITY["EPSG","8901"]],UNIT["degree",0.0174532925199433,AUTHORITY["EPSG","9122"]],AUTHORITY["EPSG","4326"]],PROJECTION["Transverse_Mercator"],PARAMETER["latitude_of_origin",0],PARAMETER["central_meridian",-123],PARAMETER["scale_factor",0.9996],PARAMETER["false_easting",500000],PARAMETER["false_northing",0],UNIT["metre",1,AUTHORITY["EPSG","9001"]],AXIS["Easting",EAST],AXIS["Northing",NORTH],AUTHORITY["EPSG","32610"]]</SRS>
+  <GeoTransform>  4.9589000000000000e+05,  1.0000000000000000e+01,  0.0000000000000000e+00,  5.4373000000000000e+06,  0.0000000000000000e+00, -1.0000000000000000e+01</GeoTransform>
+  <VRTRasterBand dataType="Float32" band="1">
+    <NoDataValue>-9999</NoDataValue>
+    <ColorInterp>Gray</ColorInterp>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="2">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>2</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>2</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>2</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>2</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>2</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>2</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="3">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>3</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>3</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>3</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>3</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>3</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>3</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="4">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>4</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>4</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>4</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>4</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>4</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>4</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="5">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>5</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>5</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>5</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>5</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>5</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>5</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="6">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>6</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>6</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>6</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>6</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>6</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>6</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="7">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>7</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>7</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>7</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>7</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>7</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>7</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="8">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>8</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>8</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>8</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>8</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>8</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>8</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="9">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>9</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>9</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>9</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>9</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>9</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>9</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="10">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>10</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>10</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>10</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>10</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>10</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>10</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="11">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>11</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>11</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>11</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>11</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>11</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>11</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="12">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>12</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>12</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>12</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>12</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>12</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>12</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="13">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>13</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>13</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>13</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>13</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>13</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>13</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="14">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>14</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>14</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>14</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>14</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>14</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>14</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="15">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>15</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>15</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>15</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>15</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>15</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>15</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="16">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>16</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>16</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>16</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>16</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>16</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>16</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="17">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>17</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>17</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>17</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>17</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>17</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>17</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="18">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>18</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>18</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>18</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>18</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>18</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>18</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="19">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>19</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>19</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>19</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>19</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>19</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>19</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="20">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>20</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>20</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>20</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>20</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>20</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>20</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="21">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>21</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>21</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>21</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>21</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>21</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>21</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="22">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>22</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>22</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>22</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>22</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>22</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>22</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="23">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>23</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>23</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>23</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>23</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>23</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>23</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="24">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>24</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>24</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>24</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>24</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>24</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>24</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="25">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>25</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>25</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>25</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>25</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>25</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>25</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="26">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>26</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>26</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>26</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>26</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>26</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>26</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="27">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>27</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>27</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>27</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>27</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>27</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>27</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="28">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>28</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>28</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>28</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>28</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>28</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>28</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="29">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>29</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>29</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>29</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>29</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>29</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>29</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="30">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>30</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>30</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>30</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>30</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>30</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>30</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="31">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>31</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>31</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>31</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>31</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>31</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>31</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="32">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>32</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>32</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>32</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>32</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>32</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>32</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="33">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>33</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>33</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>33</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>33</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>33</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>33</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="34">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>34</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>34</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>34</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>34</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>34</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>34</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="35">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>35</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>35</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>35</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>35</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>35</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>35</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="36">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>36</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>36</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>36</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>36</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>36</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>36</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="37">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>37</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>37</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>37</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>37</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>37</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>37</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="38">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>38</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>38</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>38</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>38</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>38</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>38</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="39">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>39</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>39</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>39</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>39</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>39</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>39</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="40">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>40</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>40</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>40</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>40</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>40</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>40</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="41">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>41</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>41</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>41</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>41</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>41</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>41</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="42">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>42</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>42</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>42</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>42</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>42</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>42</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="43">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>43</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>43</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>43</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>43</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>43</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>43</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="44">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>44</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>44</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>44</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>44</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>44</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>44</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="45">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>45</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>45</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>45</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>45</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>45</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>45</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="46">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>46</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>46</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>46</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>46</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>46</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>46</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="47">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>47</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>47</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>47</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>47</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>47</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>47</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="48">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>48</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>48</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>48</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>48</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>48</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>48</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="49">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>49</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>49</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>49</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>49</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>49</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>49</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="50">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>50</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>50</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>50</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>50</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>50</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>50</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="51">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>51</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>51</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>51</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>51</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>51</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>51</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="52">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>52</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>52</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>52</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>52</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>52</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>52</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="53">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>53</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>53</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>53</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>53</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>53</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>53</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="54">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>54</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>54</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>54</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>54</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>54</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>54</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="55">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>55</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>55</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>55</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>55</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>55</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>55</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="56">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>56</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>56</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>56</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>56</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>56</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>56</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="57">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>57</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>57</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>57</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>57</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>57</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>57</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="58">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>58</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>58</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>58</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>58</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>58</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>58</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="59">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>59</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>59</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>59</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>59</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>59</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>59</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="60">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>60</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>60</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>60</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>60</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>60</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>60</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="61">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>61</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>61</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>61</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>61</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>61</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>61</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="62">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>62</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>62</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>62</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>62</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>62</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>62</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="63">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>63</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>63</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>63</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>63</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>63</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>63</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="64">
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c1.tif</SourceFilename>
+      <SourceBand>64</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c2.tif</SourceFilename>
+      <SourceBand>64</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="0" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r1c3.tif</SourceFilename>
+      <SourceBand>64</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="0" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c1.tif</SourceFilename>
+      <SourceBand>64</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="0" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c2.tif</SourceFilename>
+      <SourceBand>64</SourceBand>
+      <SourceProperties RasterXSize="490" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="490" ySize="570" />
+      <DstRect xOff="490" yOff="570" xSize="490" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">alphaearth_2024_aoi-r2c3.tif</SourceFilename>
+      <SourceBand>64</SourceBand>
+      <SourceProperties RasterXSize="491" RasterYSize="570" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="491" ySize="570" />
+      <DstRect xOff="980" yOff="570" xSize="491" ySize="570" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+</VRTDataset>
