@@ -1,32 +1,41 @@
 # Run the Chemainus carbon analysis
 
-# Step 1 - Set everything up here
-# Step 2 - Choose which scripts to run
-# Step 3 - Run them, one depth interval at a time
-# Step 4 - Add the intervals together to get 0-30, 0-50 and 0-100 cm
+# How to use this file
+# 1. Run Step 1 to load the settings. Every Part script uses them
+# 2. Then either open each Part script and run it line by line (recommended the first time),
+#    or run Steps 2 to 4 here to run everything for all of the depth intervals
 
-# Each Part script still works on its own. When it is run from here,
-# it uses these settings instead of the ones written at its top
+# The Parts, in order
+# Part 0  - Bring in the Janousek dataset (run once)
+# Part 1  - From the field sheet to carbon stocks
+# Part 2A - What is the spatial relationship between the data and within the AOI?
+# Part 2B - How about other things we can measure? Covariates
+# Part 2C - Bayesian models: how can prior information help us make better predictions?
+# Part 2D - Can prior data help us make better predictions?
+# Part 2E - Given our analysis, which model is best?
 
 
 
 # Step 1 - Settings ------------------------------
 
-# This tells each script to use the settings below
-use_run_settings <- TRUE
-
 # Projection - WGS 84 / UTM zone 10N, in metres
 analysis_crs <- 32610
 
-# Size of each map cell (metres). Part 2.1 builds the grid, so run it after changing this
+# Our study area
+boundary_file <- "data/boundary/Chem1.geojson"
+
+# Size of each map cell (metres)
 cell_size_m <- 100
 
-# The depth intervals to model (cm). Part 1 calculates all four
-# Each interval is modelled on its own, then Step 4 adds them together
+# The depth interval to work through, step by step (cm)
+depth_top <- 0
+depth_bottom <- 15
+
+# All of the depth intervals, for running everything in Step 3
 depth_tops <- c(0, 15, 30, 50)
 depth_bottoms <- c(15, 30, 50, 100)
 
-# The mesh for inlabru and sdmTMB (metres)
+# The mesh for the Bayesian models in Parts 2C to 2E (metres)
 aoi_buffer_m <- 400              # how far the mesh reaches past the boundary
 mesh_max_edge <- c(100, 500)     # longest triangle side, inside and outside our area
 mesh_offset <- c(100, 500)       # how far the inner and outer parts extend
@@ -41,41 +50,40 @@ prior_probability <- 0.05
 n_samples <- 500
 seed <- 42L
 
-# Reference cores for the AlphaEarth prior: EM is emergent (tidal) marsh
+# Reference cores for the prior in Part 2D: EM is emergent (tidal) marsh
 reference_ecosystem <- "EM"
 
 
 
-# Step 2 - Choose which scripts to run ------------------------------
+# Step 2 - Choose which Parts to run ------------------------------
 
-# TRUE runs the script, FALSE skips it
-run_part1 <- TRUE                  # stocks from the field data (all depths at once)
-run_part2.1 <- TRUE                # IDW, kriging and the prediction grid
-run_part2.2 <- TRUE                # covariates, PCA and random forest
-run_part2.4 <- TRUE                # inlabru and sdmTMB with a spatial field
-run_part2.5 <- TRUE                # AlphaEarth prior from the reference cores
-run_part2.6 <- FALSE               # model comparison, slow (about 10 minutes for each depth)
+# TRUE runs the Part, FALSE skips it
+run_part0 <- TRUE     # Janousek dataset, once
+run_part1 <- TRUE     # carbon stocks, once
+run_part2A <- TRUE    # spatial relationships
+run_part2B <- TRUE    # covariates
+run_part2C <- TRUE    # Bayesian models
+run_part2D <- TRUE    # prior data
+run_part2E <- FALSE   # which model is best, slow (about 10 minutes for each interval)
 
 
 
 # Step 3 - Run ------------------------------
 
-if (run_part1) {
-  print("Running Part 1")
-  source("Part1_aspatial.R")
-}
+if (run_part0) source("Part0_JanousekData.R")
+if (run_part1) source("Part1_CoreStocks.R")
 
-for (i in seq_along(depth_tops)) {
+for (i in 1:length(depth_tops)) {
 
   depth_top <- depth_tops[i]
   depth_bottom <- depth_bottoms[i]
   print(paste0("Running ", depth_top, "-", depth_bottom, " cm"))
 
-  if (run_part2.1) source("Part2.1_Spatial_local.R")
-  if (run_part2.2) source("Part2.2_Spatial_Covariates.R")
-  if (run_part2.4) source("Part2.4_inlabru.R")
-  if (run_part2.5) source("Part2.5_AlphaEarthPrior.R")
-  if (run_part2.6) source("Part2.6_ModelComparison.R")
+  if (run_part2A) source("Part2A_SpatialRelationships.R")
+  if (run_part2B) source("Part2B_Covariates.R")
+  if (run_part2C) source("Part2C_BayesianModels.R")
+  if (run_part2D) source("Part2D_PriorData.R")
+  if (run_part2E) source("Part2E_BestModel.R")
 }
 
 
@@ -93,16 +101,16 @@ for (i in seq_along(depth_tops)) {
 library(sf)
 
 map_files <- c(
-  "outputs/script2_local/stock_maps.gpkg",
-  "outputs/script2.2_covariates/covariate_maps.gpkg",
-  "outputs/script2.4_inlabru/inlabru_stock.gpkg",
-  "outputs/script2.4_inlabru/sdmTMB_stock.gpkg",
-  "outputs/script2.5_alphaearth_prior/maps.gpkg"
+  "outputs/part2a_spatial/stock_maps.gpkg",
+  "outputs/part2b_covariates/covariate_maps.gpkg",
+  "outputs/part2c_bayesian/inlabru_stock.gpkg",
+  "outputs/part2c_bayesian/sdmTMB_stock.gpkg",
+  "outputs/part2d_prior_data/maps.gpkg"
 )
 
 for (map_file in map_files) {
 
-  # Skip a file if its script has not been run yet
+  # Skip a file if its Part has not been run yet
   if (!file.exists(map_file)) next
 
   total <- st_read(map_file, layer = paste0("stock_", depth_tops[1], "_", depth_bottoms[1]), quiet = TRUE)
@@ -124,14 +132,24 @@ for (map_file in map_files) {
 
 # A note on each interval: how many cores were measured all the way down,
 # and how many were extended below their bottom by Part 1
-cores <- read.csv("outputs/script1/stock_increments.csv")
+cores <- read.csv("outputs/part1_stocks/stock_increments.csv")
 
-interval_notes <- data.frame(
-  interval_cm = paste0(depth_tops, "-", depth_bottoms),
-  cores_measured = sapply(depth_bottoms, function(bottom) sum(cores$maxd >= bottom)),
-  cores_extrapolated = sapply(depth_bottoms, function(bottom) sum(cores$maxd < bottom))
-)
+interval_notes <- data.frame()
+
+for (i in 1:length(depth_tops)) {
+  interval_notes <- rbind(
+    interval_notes,
+    data.frame(
+      interval_cm = paste0(depth_tops[i], "-", depth_bottoms[i]),
+      cores_measured = sum(cores$maxd >= depth_bottoms[i]),
+      cores_extrapolated = sum(cores$maxd < depth_bottoms[i])
+    )
+  )
+}
+
 print(interval_notes)
 write.csv(interval_notes, "outputs/interval_notes.csv", row.names = FALSE)
 
-print("Done. Outputs are named by interval, e.g. _15_30, and each geopackage has a layer for every interval and total")
+# Put the depth back to the first interval, ready for working step by step
+depth_top <- depth_tops[1]
+depth_bottom <- depth_bottoms[1]

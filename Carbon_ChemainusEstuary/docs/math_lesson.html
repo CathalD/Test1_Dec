@@ -162,8 +162,8 @@ section:nth-of-type(even) code{background:var(--bg)}
 <p>Stocks cannot be negative and tend to be skewed: a few places hold a lot more. Taking the natural log fixes both. If \(y = \log S\), then a model on \(y\) predicts <em>multiplicative</em> differences: adding 0.1 to \(y\) means multiplying \(S\) by \(e^{0.1} = 1.105\), about +10.5%.</p>
 <p>If \(y\) is normally distributed with mean \(\mu\) and standard deviation \(\sigma\), then \(S\) is <b>lognormal</b>. Its middle value and its average are different:</p>
 <div class="eq">$$ \text{median}(S) = e^{\mu}, \qquad \text{mean}(S) = e^{\mu + \sigma^2/2} $$</div>
-<p>For our 12 cores at 0–15 cm: \(\mu = 1.169\), \(\sigma = 0.374\). So the median is \(e^{1.169} = 3.22\) kg/m², and the mean is \(3.22 \times e^{0.070} = 3.45\) kg/m². Our maps report the <b>median</b>: half of the plausible values are above it and half below.</p>
-<div class="key"><b>Why this matters later:</b> sdmTMB's lognormal family predicts the mean, so Part 2.4 subtracts \(\sigma^2/2\) before taking <code>exp()</code> to get the median. Part 2.1's kriging back-transforms with \(e^{m + v/2}\), which is the mean.</div>
+<p>For our 12 cores at 0–15 cm: \(\mu = 1.169\), \(\sigma = 0.374\). So the median is \(e^{1.169} = 3.22\) kg/m², and the mean is \(3.22 \times e^{0.070} = 3.45\) kg/m². The median is the typical value: half of the plausible values are above it and half below. Our maps report the <b>mean</b>, because means can be added up: over map cells for a total, and over depth intervals.</p>
+<div class="key"><b>Why this matters later:</b> every model predicts on the log scale, and plain <code>exp()</code> of that gives the median. To get the mean, each Part adds half a variance first: kriging uses its own variance for each cell, IDW uses its squared error on hidden cores, regression uses the spread around the line, and inlabru and sdmTMB use their noise variance. sdmTMB's lognormal family in Part 2C already predicts the mean.</div>
 </div>
 <div class="fig">
 <svg id="logplot" height="250" role="img" aria-label="The 12 core stocks on the original scale and on the log scale; the low MF cores are less extreme on the log scale"></svg>
@@ -180,7 +180,7 @@ section:nth-of-type(even) code{background:var(--bg)}
 <p>Any model can match the cores it was fitted to. What we care about is predicting places <em>without</em> a core. <b>Leave-one-out cross-validation</b> (LOO) imitates that: hide core \(i\), fit the model on the other 11, predict core \(i\), and record the error. Repeat for all 12.</p>
 <div class="eq">$$ e_i = \hat{y}_{-i} - y_i, \qquad \text{RMSE} = \sqrt{\frac{1}{n}\sum_{i=1}^{n} e_i^2} $$</div>
 <p>\(\hat{y}_{-i}\) means "the prediction for core \(i\) from a model that did not see core \(i\)". Because \(y\) is a log, the RMSE is a typical <b>ratio</b>: an RMSE of 0.366 means predictions are typically off by a factor of \(e^{0.366} = 1.44\), that is about 44% too high or 31% too low.</p>
-<p>Part 2.2 also hides a whole <b>site</b> at once (all three cores at IM, say). That is harder, and closer to predicting a marsh area we never visited.</p>
+<p>Part 2B also hides a whole <b>site</b> at once (all three cores at IM, say). That is harder, and closer to predicting a marsh area we never visited.</p>
 </div>
 <div class="fig">
 <svg id="loo" viewBox="0 0 480 220" role="img" aria-label="Leave-one-out: one core is hidden, the model is fitted to the other eleven, and the hidden core is predicted"></svg>
@@ -194,10 +194,10 @@ section:nth-of-type(even) code{background:var(--bg)}
 <h2>4. Inverse distance weighting: near cores count more</h2>
 <div class="two">
 <div>
-<p>The simplest map is the <b>pooled mean</b>: predict the same value everywhere. Part 2.1 uses the average of the four site averages, so a site with more cores does not count more. It scored log RMSE 0.366, and every spatial method has to beat it.</p>
+<p>The simplest map is the <b>pooled mean</b>: predict the same value everywhere. Part 2A uses the average of the four site averages, so a site with more cores does not count more. It scored log RMSE 0.366, and every spatial method has to beat it.</p>
 <p><b>IDW</b> predicts a location \(x_0\) as a weighted average of the cores, with weights that shrink with distance \(d_i\):</p>
 <div class="eq">$$ \hat{y}(x_0) = \frac{\sum_i w_i\, y_i}{\sum_i w_i}, \qquad w_i = \frac{1}{d_i^{\,p}} $$</div>
-<p>The power \(p\) decides how fast influence fades. \(p = 0\) gives every core the same weight (the plain mean). Large \(p\) lets the nearest core dominate, which gives "bullseye" maps. Part 2.1 tries \(p = 1, 2, 3\) and keeps the one with the best LOO score. IDW scored 0.409, worse than the pooled mean: neighbouring cores here are not much more alike than distant ones.</p>
+<p>The power \(p\) decides how fast influence fades. \(p = 0\) gives every core the same weight (the plain mean). Large \(p\) lets the nearest core dominate, which gives "bullseye" maps. Part 2A tries \(p = 1, 2, 3\) and keeps the one with the best LOO score. IDW scored 0.409, worse than the pooled mean: neighbouring cores here are not much more alike than distant ones.</p>
 <p class="small">IDW has no idea of uncertainty and cannot predict above the highest or below the lowest core.</p>
 </div>
 <div class="fig">
@@ -218,7 +218,7 @@ section:nth-of-type(even) code{background:var(--bg)}
 <h3>The variogram</h3>
 <p>For every pair of cores a distance \(h\) apart, take half the squared difference. Averaging over all pairs in a distance bin \(N(h)\) gives the <b>semivariance</b>:</p>
 <div class="eq">$$ \gamma(h) = \frac{1}{2|N(h)|}\sum_{(i,j)\in N(h)} \big(y_i - y_j\big)^2 $$</div>
-<p>If nearby cores are alike, \(\gamma\) is small at short distances and rises to a plateau (the <b>sill</b>, about the variance of \(y\)). The distance where it levels off is the <b>range</b>. A jump at \(h = 0\) is the <b>nugget</b>: variation at scales shorter than our core spacing, plus measurement error. Part 2.1 fixes the nugget at 5% of the sill.</p>
+<p>If nearby cores are alike, \(\gamma\) is small at short distances and rises to a plateau (the <b>sill</b>, about the variance of \(y\)). The distance where it levels off is the <b>range</b>. A jump at \(h = 0\) is the <b>nugget</b>: variation at scales shorter than our core spacing, plus measurement error. Part 2A fixes the nugget at 5% of the sill.</p>
 <h3>The Matérn model</h3>
 <p>We fit a smooth curve to \(\gamma(h)\). In terms of <b>correlation</b> \(\rho(h) = 1 - \gamma(h)/\text{sill}\), the Matérn family is:</p>
 <div class="eq">$$ \rho(h) = \frac{2^{1-\nu}}{\Gamma(\nu)}\,(\kappa h)^{\nu} K_{\nu}(\kappa h), \qquad \kappa = \frac{\sqrt{8\nu}}{r} $$</div>
@@ -256,7 +256,7 @@ section:nth-of-type(even) code{background:var(--bg)}
 <div class="fig">
 <h3 style="margin-top:0">Hidden-core log RMSE, 0–15 cm (lower is better)</h3>
 <div class="bars" id="covbars"></div>
-<figcaption>From Part 2.2, core-by-core LOO. Site is shaded because it cannot be mapped between sites. Only VH clearly beats the pooled mean.</figcaption>
+<figcaption>From Part 2B, core-by-core LOO. Site is shaded because it cannot be mapped between sites. Only VH clearly beats the pooled mean.</figcaption>
 </div>
 </div>
 </div></section>
@@ -318,7 +318,7 @@ section:nth-of-type(even) code{background:var(--bg)}
 <h2>9. A spatial field is a smooth random surface, built on a mesh</h2>
 <div class="two">
 <div>
-<p>Parts 2.4 to 2.6 add a <b>spatial random field</b> \(u(\mathbf{s})\) to the model at every location \(\mathbf{s}\):</p>
+<p>Parts 2C to 2E add a <b>spatial random field</b> \(u(\mathbf{s})\) to the model at every location \(\mathbf{s}\):</p>
 <div class="eq">$$ y_i = \beta_0 + u(\mathbf{s}_i) + \varepsilon_i, \qquad \varepsilon_i \sim N(0, \sigma_\varepsilon^2) $$</div>
 <p>\(u\) is a <b>Gaussian process</b>: at any set of locations its values are jointly normal with mean 0 and covariance \(\text{Cov}\big(u(\mathbf{s}), u(\mathbf{s}')\big) = \sigma_u^2\,\rho\big(\lVert \mathbf{s}-\mathbf{s}'\rVert\big)\), where \(\rho\) is the Matérn correlation from section 5. The field is how the model says "places close together are alike", and its spread \(\sigma_u\) and range \(r\) are learned from the data.</p>
 <h3>Why a mesh</h3>
@@ -350,7 +350,7 @@ section:nth-of-type(even) code{background:var(--bg)}
 <p>The likelihood of \(\boldsymbol\theta\) needs the field \(u\) integrated out:</p>
 <div class="eq">$$ L(\boldsymbol\theta) = \int p(\mathbf{y}\mid \mathbf{u}, \boldsymbol\theta)\, p(\mathbf{u}\mid\boldsymbol\theta)\, d\mathbf{u} $$</div>
 <p>That integral has no formula. The <b>Laplace approximation</b> replaces the integrand by a normal curve centred on its peak, which can be integrated exactly. sdmTMB then finds the single \(\hat{\boldsymbol\theta}\) that maximises \(L\), and predicts as if \(\hat{\boldsymbol\theta}\) were exactly right (a "plug-in" estimate).</p>
-<p>With our 12 cores, the best fit is \(\hat\sigma_u = 0\): the likelihood is highest with no field at all. When an estimate sits on the edge of what's possible (a spread can't be below 0), its standard error can't be computed, which is the "non-positive-definite Hessian" warning. Part 2.4 then refits without the field.</p>
+<p>With our 12 cores, the best fit is \(\hat\sigma_u = 0\): the likelihood is highest with no field at all. When an estimate sits on the edge of what's possible (a spread can't be below 0), its standard error can't be computed, which is the "non-positive-definite Hessian" warning. Part 2C then refits without the field.</p>
 </div>
 <div>
 <h3 style="margin-top:0">inlabru / INLA: integrate over the hyperparameters too</h3>
@@ -363,12 +363,12 @@ section:nth-of-type(even) code{background:var(--bg)}
 <div class="scroll"><table class="stack">
 <thead><tr><th>0–15 cm</th><th>inlabru</th><th>sdmTMB</th></tr></thead>
 <tbody>
-<tr><td>Map middle (kg/m²)</td><td>3.26</td><td>3.22</td></tr>
-<tr><td>Map range</td><td>2.58–3.65</td><td>flat</td></tr>
+<tr><td>Map middle (kg/m²)</td><td>3.71</td><td>3.43</td></tr>
+<tr><td>Map range</td><td>2.77–4.02</td><td>flat</td></tr>
 <tr><td>Field SD</td><td>0.22</td><td>0.00</td></tr>
-<tr><td>95% interval width</td><td>6.2</td><td>1.35</td></tr>
+<tr><td>95% interval width</td><td>6.1</td><td>1.44</td></tr>
 </tbody></table></div>
-<figcaption>Part 2.4. Same data, same model; different ways of handling uncertainty about the settings.</figcaption>
+<figcaption>Part 2C. Same data, same model; different ways of handling uncertainty about the settings.</figcaption>
 </div>
 </div>
 </div>
@@ -393,7 +393,7 @@ section:nth-of-type(even) code{background:var(--bg)}
 <div>
 <div class="key"><b>The −42 trap.</b> With a field and a covariate, inlabru set the noise SD to 0.008. Each core is then explained almost exactly by its own bump in the field, \(p(y_i\mid\theta)\) becomes enormous, and WAIC drops to about −42 for every such model. When we actually hid cores, those models predicted <em>worse</em>. Hidden-core RMSE is the score we trust.</div>
 <div class="fig">
-<h3 style="margin-top:0">Part 2.6, 0–15 cm</h3>
+<h3 style="margin-top:0">Part 2E, 0–15 cm</h3>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Model</th><th>AICc</th><th>WAIC</th><th>Hidden RMSE</th></tr></thead>
 <tbody>
@@ -417,7 +417,7 @@ section:nth-of-type(even) code{background:var(--bg)}
 <h2>12. The AlphaEarth prior: a Gaussian process where "near" means "looks alike"</h2>
 <div class="two">
 <div>
-<p>Section 9's field says places a short <em>distance</em> apart are alike. Part 2.5 uses the same mathematics, but measures closeness by how alike two places look in AlphaEarth. It learns from 680 tidal marsh cores (54 estuaries, Alaska to Mexico) in Janousek et al. (2025), then predicts a first guess for every Chemainus cell.</p>
+<p>Section 9's field says places a short <em>distance</em> apart are alike. Part 2D uses the same mathematics, but measures closeness by how alike two places look in AlphaEarth. It learns from 680 tidal marsh cores (54 estuaries, Alaska to Mexico) in Janousek et al. (2025), then predicts a first guess for every Chemainus cell.</p>
 <h3>Step 1: similarity</h3>
 <p>Scale each 64-number embedding \(\mathbf{a}\) to length 1. The similarity of two places is their dot product, the <b>cosine</b> of the angle between them:</p>
 <div class="eq">$$ \text{sim}(\mathbf{a},\mathbf{b}) = \sum_{k=1}^{64} a_k b_k = \cos\angle(\mathbf{a},\mathbf{b}) $$</div>
@@ -476,7 +476,7 @@ section:nth-of-type(even) code{background:var(--bg)}
 <p>For two uncertain amounts \(A\) and \(B\):</p>
 <div class="eq">$$ \text{Var}(A+B) = \text{Var}(A) + \text{Var}(B) + 2\,\text{Cov}(A,B) $$</div>
 <p>If the intervals' errors were independent (\(\text{Cov} = 0\)), the SD of the total would be \(\sqrt{s_A^2 + s_B^2}\). Adding the lower limits together and the upper limits together corresponds to \(s_A + s_B\), the case where every interval is too high (or too low) at the same time. That is the widest possible, hence "cautious".</p>
-<p class="small">Strictly, the sum of medians is not the median of the sum either, but for these skews the difference is small next to the uncertainty.</p>
+<p class="small">The middle values add up exactly, because they are means: the mean of a sum is the sum of the means.</p>
 </div>
 <div class="fig">
 <h3 style="margin-top:0">Map middle, inlabru (kg C/m²)</h3>
@@ -643,9 +643,9 @@ function drawKernel() {
   $("kres").textContent = `Weight at similarity 0.95 is ${Math.exp(0.1 / l).toFixed(2)}× the weight at 0.85`;
 }
 
-bars("priorbars", [["Reference prior",4.62],["inlabru update",3.24,1],["sdmTMB update",3.22,1]], 5.2);
+bars("priorbars", [["Reference prior",5.16],["inlabru update",3.54,1],["sdmTMB update",3.38,1]], 5.8);
 $("priorbars").querySelectorAll("b").forEach(b => b.textContent = (+b.textContent).toFixed(2));
-bars("intbars", [["0–15",3.26],["15–30",3.16],["30–50",4.21],["50–100",10.76,1],["0–30 total",6.42],["0–50 total",10.62],["0–100 total",21.37,1]], 23);
+bars("intbars", [["0–15",3.71],["15–30",3.48],["30–50",4.70],["50–100",11.90,1],["0–30 total",7.21],["0–50 total",11.91],["0–100 total",23.81,1]], 26);
 $("intbars").querySelectorAll("b").forEach(b => b.textContent = (+b.textContent).toFixed(2));
 
 const drawAll = () => { drawLog(); drawIdw(); drawMatern(); drawBayes(); drawKernel(); };
