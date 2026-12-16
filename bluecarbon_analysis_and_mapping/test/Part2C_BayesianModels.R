@@ -358,9 +358,13 @@ print(comparison_plot)
 
 # Step 7 - Save ------
 
-st_write(inlabru_map, file.path(output_folder, "inlabru_stock.gpkg"), layer = paste0("stock_", depth_name),
+# The maps go in outputs/maps, one folder and one geopackage for each model, ready for ArcGIS or QGIS
+# Each geopackage has one layer for each depth interval, e.g. stock_0_15
+dir.create("outputs/maps/inlabru", recursive = TRUE, showWarnings = FALSE)
+dir.create("outputs/maps/sdmTMB", recursive = TRUE, showWarnings = FALSE)
+st_write(inlabru_map, "outputs/maps/inlabru/inlabru_stock.gpkg", layer = paste0("stock_", depth_name),
          delete_layer = TRUE, quiet = TRUE)
-st_write(sdmtmb_map, file.path(output_folder, "sdmTMB_stock.gpkg"), layer = paste0("stock_", depth_name),
+st_write(sdmtmb_map, "outputs/maps/sdmTMB/sdmTMB_stock.gpkg", layer = paste0("stock_", depth_name),
          delete_layer = TRUE, quiet = TRUE)
 write_csv(comparison_table, file.path(output_folder, paste0("model_comparison_", depth_name, ".csv")))
 write_csv(prior_test, file.path(output_folder, paste0("prior_test_", depth_name, ".csv")))

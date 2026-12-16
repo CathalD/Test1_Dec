@@ -361,8 +361,6 @@ print(nonlinear_scores)
 write_csv(covariate_results, file.path(output_folder, paste0("covariate_results_", depth_name, ".csv")))
 write_csv(model_scores, file.path(output_folder, paste0("model_scores_", depth_name, ".csv")))
 write_csv(nonlinear_scores, file.path(output_folder, paste0("nonlinear_scores_", depth_name, ".csv")))
-st_write(covariate_maps, file.path(output_folder, "covariate_maps.gpkg"), layer = paste0("stock_", depth_name),
-         delete_layer = TRUE, quiet = TRUE)
 ggsave(file.path(output_folder, paste0("covariate_maps_", depth_name, ".png")),
        covariate_map_plot, width = 10, height = 5, dpi = 200)
 ggsave(file.path(output_folder, paste0("pca_stock_", depth_name, ".png")),
