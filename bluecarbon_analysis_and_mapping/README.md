@@ -52,6 +52,23 @@ We used R 4.6.0. INLA does not come from CRAN, but `renv` knows where to get it.
 2. Open each Part below, in order, and run it line by line.
 3. To run everything for all four depth intervals (0-15, 15-30, 30-50 and 50-100 cm), run Steps 2 to 4 of `run_analysis.R`.
 
+### The maps, ready for ArcGIS or QGIS
+
+The carbon maps are saved in `outputs/maps`, one folder and one geopackage for each model:
+
+| File | Model |
+|---|---|
+| `inlabru/inlabru_stock.gpkg` | inlabru (INLA), from our cores (Part 2C) |
+| `sdmTMB/sdmTMB_stock.gpkg` | sdmTMB, from our cores (Part 2C) |
+| `inlabru_with_prior/inlabru_with_prior_stock.gpkg` | inlabru, starting from the Janousek prior (Part 2D) |
+| `sdmTMB_with_prior/sdmTMB_with_prior_stock.gpkg` | sdmTMB, starting from the Janousek prior (Part 2D) |
+
+Each geopackage has one layer for each depth: `stock_0_15`, `stock_15_30`, `stock_30_50`, `stock_50_100`,
+and the totals `stock_0_30`, `stock_0_50` and `stock_0_100` (from Step 4).
+Every map cell has `stock_pred` (the mean) and `stock_lower` / `stock_upper` (the 95% range), all in kg C/m².
+For the totals, the range is cautious: adding the limits makes it wider than 95%.
+The maps are in WGS 84 / UTM zone 10N (EPSG:32610). In ArcGIS Pro, drag the `.gpkg` file into the map and pick the layer.
+
 ---
 
 ## What this analysis does
@@ -271,7 +288,7 @@ Lower is better, and a gap under 2 is a tie.
 | `data/covariates` | Covariate rasters and the values at our cores |
 | `data/reference` | The Janousek et al. (2025) tables |
 | `gee` | Google Earth Engine scripts to collect covariates |
-| `outputs` | One folder for each Part |
+| `outputs` | One folder for each Part, plus `maps` with the four map geopackages |
 
 `chemainus/docs/math_lesson.html` is a longer lesson on the maths behind every Part.
 `test/make_test_data.R` shows how the test data was made.

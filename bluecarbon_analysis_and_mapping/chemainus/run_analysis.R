@@ -93,7 +93,7 @@ for (i in 1:length(depth_tops)) {
 
 # Step 4 - Add the intervals together ------------------------------
 
-# Each map is saved in a geopackage with one layer for each interval, e.g. stock_15_30
+# Each map is saved in outputs/maps, in a geopackage with one layer for each interval, e.g. stock_15_30
 # Here we add them cell by cell: 0-30 = 0-15 + 15-30, and so on
 # The cells are in the same order in every layer, so we can add them row by row
 
@@ -104,11 +104,10 @@ for (i in 1:length(depth_tops)) {
 library(sf)
 
 map_files <- c(
-  "outputs/part2a_spatial/stock_maps.gpkg",
-  "outputs/part2b_covariates/covariate_maps.gpkg",
-  "outputs/part2c_bayesian/inlabru_stock.gpkg",
-  "outputs/part2c_bayesian/sdmTMB_stock.gpkg",
-  "outputs/part2d_prior_data/maps.gpkg"
+  "outputs/maps/inlabru/inlabru_stock.gpkg",
+  "outputs/maps/sdmTMB/sdmTMB_stock.gpkg",
+  "outputs/maps/inlabru_with_prior/inlabru_with_prior_stock.gpkg",
+  "outputs/maps/sdmTMB_with_prior/sdmTMB_with_prior_stock.gpkg"
 )
 
 for (map_file in map_files) {

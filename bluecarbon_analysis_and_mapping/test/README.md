@@ -7,6 +7,8 @@ before you use your own cores. The full walkthrough is in the [main README](../R
 2. Run `renv::restore()` once, to install the same packages we used
 3. Open `run_analysis.R` and run Step 1, then work through the Parts in order
 
+The carbon maps for ArcGIS or QGIS are saved in `outputs/maps`, one geopackage for each model.
+
 ## Where the test data comes from
 
 | File | Source |

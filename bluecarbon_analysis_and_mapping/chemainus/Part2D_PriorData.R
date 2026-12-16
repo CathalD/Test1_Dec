@@ -427,7 +427,13 @@ write_csv(gp_settings, file.path(output_folder, paste0("gp_settings_", depth_nam
 write_csv(st_drop_geometry(core_data), file.path(output_folder, paste0("core_priors_", depth_name, ".csv")))
 write_csv(prior_scores, file.path(output_folder, paste0("prior_scores_", depth_name, ".csv")))
 write_csv(summary_table, file.path(output_folder, paste0("summary_", depth_name, ".csv")))
-st_write(all_maps, file.path(output_folder, "maps.gpkg"), layer = paste0("stock_", depth_name), delete_layer = TRUE, quiet = TRUE)
+# The maps with the prior go in outputs/maps, next to the Part 2C maps without it
+dir.create("outputs/maps/inlabru_with_prior", recursive = TRUE, showWarnings = FALSE)
+dir.create("outputs/maps/sdmTMB_with_prior", recursive = TRUE, showWarnings = FALSE)
+st_write(filter(all_maps, method == "inlabru"), "outputs/maps/inlabru_with_prior/inlabru_with_prior_stock.gpkg",
+         layer = paste0("stock_", depth_name), delete_layer = TRUE, quiet = TRUE)
+st_write(filter(all_maps, method == "sdmTMB"), "outputs/maps/sdmTMB_with_prior/sdmTMB_with_prior_stock.gpkg",
+         layer = paste0("stock_", depth_name), delete_layer = TRUE, quiet = TRUE)
 ggsave(file.path(output_folder, paste0("prior_check_", depth_name, ".png")), prior_check_plot, width = 7, height = 5, dpi = 200)
 ggsave(file.path(output_folder, paste0("maps_", depth_name, ".png")), comparison_plot, width = 11, height = 5, dpi = 200)
 

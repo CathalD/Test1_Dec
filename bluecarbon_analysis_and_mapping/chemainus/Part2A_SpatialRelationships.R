@@ -296,7 +296,6 @@ print(best_plot)
 # Step 6 - Save ------
 
 write_csv(comparison_scores, file.path(output_folder, paste0("model_rmse_", depth_name, ".csv")))
-st_write(map_panels, file.path(output_folder, "stock_maps.gpkg"), layer = paste0("stock_", depth_name), delete_layer = TRUE, quiet = TRUE)
 ggsave(file.path(output_folder, paste0("model_comparison_", depth_name, ".png")), comparison_map, width = 10, height = 5, dpi = 200)
 ggsave(file.path(output_folder, paste0("best_model_", depth_name, ".png")), best_plot, width = 7, height = 6, dpi = 200)
 
