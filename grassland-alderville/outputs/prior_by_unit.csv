@@ -1,0 +1,16 @@
+"area","stratum","unit","n_cells_touched","cell_equivalents","prior_0_30","prior_0_100","prior_0_100_unc"
+"PEM","0_5","Pemadash",16,8.75,9.28,21.51,16.3
+"BOS","10_15","Eastern Prairie",4,0.52,6.05,9.83,3.39
+"BOS","15_20","Restored Prairie",4,0.82,7.56,15.83,5.56
+"BOS","Remnant","Western Prairie",6,1.38,6.01,10.05,3.99
+"BOS","10_15","Lower Gray West",5,0.59,6.91,14.06,7.77
+"BOS","5_10","Lower Gray East",2,0.35,6.6,13.71,6.09
+"BOS","5_10","Pollinator Patch",4,0.06,6.31,11.73,4.53
+"BOS","0_5","Seth-Gray",5,0.45,6.71,13.91,7.89
+"BOS","Remnant","Savanna Central",4,0.3,6.05,10.69,4.87
+"BOS","5_10","Sav-Gray",5,0.3,6.75,14.09,6.85
+"BOS","10_15","Savanna North",2,0.1,6.18,9.22,3.39
+"BOS","Remnant","Savanna South",4,0.48,6.26,11.84,5.69
+"BOS","Remnant","The Bowl",2,0.48,6.03,11.3,3.58
+"BOS","10_15","Upper Gray",3,0.4,7.54,15.59,5.69
+"BOS","Remnant","Virgin Prairie",2,0.07,6.39,12.43,10.98

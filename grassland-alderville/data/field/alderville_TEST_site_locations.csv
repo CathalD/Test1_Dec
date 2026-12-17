@@ -1,0 +1,49 @@
+core_id,longitude,latitude,stratum,monitoring_year,core_type,sample_type,area,unit,site_source,data_status
+BOS-R5,-78.084486,44.171576,0_5,2026,HR,core,BOS,Seth-Gray,kml_design,TEST - simulated
+BOS-RA01,-78.0847483,44.1721649,0_5,2026,HR,core,BOS,Seth-Gray,added_fill,TEST - simulated
+BOS-RA02,-78.0839661,44.1697112,0_5,2026,HR,core,BOS,Seth-Gray,added_fill,TEST - simulated
+BOS-COMP_P_004,-78.084486,44.171576,0_5,2026,composite,composite,BOS,Seth-Gray,kml_design,TEST - simulated
+BOS-COMP_U_003,-78.084194,44.171134,0_5,2026,composite,composite,BOS,Seth-Gray,kml_design,TEST - simulated
+BOS-09,-78.085387,44.171807,5_10,2026,HR,core,BOS,Lower Gray East,kml_design,TEST - simulated
+BOS-RA03,-78.0854472,44.1705762,5_10,2026,HR,core,BOS,Sav-Gray,added_fill,TEST - simulated
+BOS-RA04,-78.0860038,44.1725997,5_10,2026,HR,core,BOS,Pollinator Patch,added_fill,TEST - simulated
+BOS-COMP_A_001,-78.0850656,44.1698043,5_10,2026,composite,composite,BOS,Sav-Gray,added_fill,TEST - simulated
+BOS-COMP_U_000,-78.084587,44.169661,5_10,2026,composite,composite,BOS,Lower Gray East,kml_design,TEST - simulated
+BOS-R6,-78.089207,44.174896,10_15,2026,HR,core,BOS,Eastern Prairie,kml_design,TEST - simulated
+BOS-RA05,-78.0897169,44.1745654,10_15,2026,HR,core,BOS,Eastern Prairie,added_fill,TEST - simulated
+BOS-RA06,-78.0879472,44.1755237,10_15,2026,HR,core,BOS,Savanna North,added_fill,TEST - simulated
+BOS-COMP_P_005,-78.089207,44.174896,10_15,2026,composite,composite,BOS,Eastern Prairie,kml_design,TEST - simulated
+BOS-COMP_U_002,-78.086254,44.171415,10_15,2026,composite,composite,BOS,Lower Gray West,kml_design,TEST - simulated
+BOS-COMP_U_007,-78.085861,44.172889,10_15,2026,composite,composite,BOS,Upper Gray,kml_design,TEST - simulated
+BOS-R7,-78.088642,44.173206,15_20,2026,HR,core,BOS,Restored Prairie,kml_design,TEST - simulated
+BOS-RA07,-78.087892,44.1738938,15_20,2026,HR,core,BOS,Restored Prairie,added_fill,TEST - simulated
+BOS-RA08,-78.0887359,44.1735944,15_20,2026,HR,core,BOS,Restored Prairie,added_fill,TEST - simulated
+BOS-COMP_A_002,-78.087469,44.1734106,15_20,2026,composite,composite,BOS,Restored Prairie,added_fill,TEST - simulated
+BOS-COMP_U_006,-78.087922,44.17317,15_20,2026,composite,composite,BOS,Restored Prairie,kml_design,TEST - simulated
+BOS-R1,-78.092021,44.173574,Remnant,2026,HR,core,BOS,Western Prairie,kml_design,TEST - simulated
+BOS-R2,-78.08918,44.173184,Remnant,2026,HR,core,BOS,The Bowl,kml_design,TEST - simulated
+BOS-R3,-78.091799,44.170509,Remnant,2026,HR,core,BOS,Savanna South,kml_design,TEST - simulated
+BOS-R4,-78.091433,44.173613,Remnant,2026,HR,core,BOS,Western Prairie,kml_design,TEST - simulated
+BOS-R8,-78.091837,44.171014,Remnant,2026,HR,core,BOS,Savanna South,kml_design,TEST - simulated
+BOS-COMP_P_001,-78.08918,44.173184,Remnant,2026,composite,composite,BOS,The Bowl,kml_design,TEST - simulated
+BOS-COMP_P_002,-78.091799,44.170509,Remnant,2026,composite,composite,BOS,Savanna South,kml_design,TEST - simulated
+BOS-COMP_P_003,-78.091433,44.173613,Remnant,2026,composite,composite,BOS,Western Prairie,kml_design,TEST - simulated
+BOS-COMP_U_001,-78.092436,44.172258,Remnant,2026,composite,composite,BOS,Western Prairie,kml_design,TEST - simulated
+BOS-COMP_U_004,-78.092043,44.173732,Remnant,2026,composite,composite,BOS,Western Prairie,kml_design,TEST - simulated
+BOS-COMP_U_005,-78.089983,44.173451,Remnant,2026,composite,composite,BOS,The Bowl,kml_design,TEST - simulated
+PEM-R1,-78.096524,44.185617,0_5,2026,HR,core,PEM,Pemadash,kml_design,TEST - simulated
+PEM-R2,-78.094719,44.186529,0_5,2026,HR,core,PEM,Pemadash,kml_design,TEST - simulated
+PEM-R3,-78.095932,44.184491,0_5,2026,HR,core,PEM,Pemadash,kml_design,TEST - simulated
+PEM-R4,-78.09514,44.185095,0_5,2026,HR,core,PEM,Pemadash,kml_design,TEST - simulated
+PEM-R5,-78.092922,44.186731,0_5,2026,HR,core,PEM,Pemadash,kml_design,TEST - simulated
+PEM-COMP_P_000,-78.096524,44.185617,0_5,2026,composite,composite,PEM,Pemadash,kml_design,TEST - simulated
+PEM-COMP_P_001,-78.094719,44.186529,0_5,2026,composite,composite,PEM,Pemadash,kml_design,TEST - simulated
+PEM-COMP_P_002,-78.095932,44.184491,0_5,2026,composite,composite,PEM,Pemadash,kml_design,TEST - simulated
+PEM-COMP_P_003,-78.09514,44.185095,0_5,2026,composite,composite,PEM,Pemadash,kml_design,TEST - simulated
+PEM-COMP_U_000,-78.097123,44.183529,0_5,2026,composite,composite,PEM,Pemadash,kml_design,TEST - simulated
+PEM-COMP_U_002,-78.093877,44.185107,0_5,2026,composite,composite,PEM,Pemadash,kml_design,TEST - simulated
+PEM-COMP_U_003,-78.091151,44.184735,0_5,2026,composite,composite,PEM,Pemadash,kml_design,TEST - simulated
+PEM-COMP_U_004,-78.096084,44.187427,0_5,2026,composite,composite,PEM,Pemadash,kml_design,TEST - simulated
+PEM-COMP_U_005,-78.093358,44.187056,0_5,2026,composite,composite,PEM,Pemadash,kml_design,TEST - simulated
+PEM-COMP_U_006,-78.095564,44.189376,0_5,2026,composite,composite,PEM,Pemadash,kml_design,TEST - simulated
+PEM-COMP_U_007,-78.092838,44.189005,0_5,2026,composite,composite,PEM,Pemadash,kml_design,TEST - simulated

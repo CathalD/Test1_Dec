@@ -1,0 +1,13 @@
+model,prior,age,field,n_estimated,AICc,field_sd,converged,log_rmse,delta_AICc
+"prior covariate, age in, field off",covariate,in,off,7,-82.06915959405579,NA,TRUE,0.09846193794867537,0
+"prior none, age in, field off",none,in,off,6,-80.01411020367217,NA,TRUE,0.09941888778089056,2.0550493903836156
+"prior covariate, age in, field on",covariate,in,on,9,-77.28528892304413,1639.5130449190167,FALSE,0.09866841320110947,4.783870671011655
+"prior none, age in, field on",none,in,on,8,-75.75281308766573,1042.314110169955,FALSE,0.09943768736903918,6.316346506390062
+"prior none, age out, field on",none,out,on,4,-48.21839843138356,0.2581186538092855,TRUE,0.10838672764044939,33.85076116267223
+"prior covariate, age out, field on",covariate,out,on,5,-47.82072230101552,0.2831082327619615,TRUE,0.10631038198274988,34.24843729304027
+"prior offset, age in, field on",offset,in,on,8,-38.47183462820196,0.19368363835803007,TRUE,0.1483864949110947,43.59732496585383
+"prior offset, age out, field on",offset,out,on,4,-34.895198113727716,0.4034727505808434,TRUE,0.14112110152332935,47.173961480328074
+"prior offset, age in, field off",offset,in,off,6,-34.3182239368403,NA,TRUE,0.16199787358881249,47.75093565721549
+"prior covariate, age out, field off",covariate,out,off,3,7.825029302098457,NA,TRUE,0.2652128124889103,89.89418889615425
+"prior none, age out, field off",none,out,off,2,17.274799563617062,NA,TRUE,0.2856762751433412,99.34395915767286
+"prior offset, age out, field off",offset,out,off,2,53.35653123339228,NA,TRUE,0.4159148361576666,135.42569082744808

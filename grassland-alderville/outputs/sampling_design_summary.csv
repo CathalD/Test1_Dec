@@ -1,0 +1,7 @@
+area,stratum,cores_kml,cores_added,composites_kml,composites_added,cores_total,composites_total
+BOS,0_5,1,2,2,0,3,2
+BOS,5_10,1,2,1,1,3,2
+BOS,10_15,1,2,3,0,3,3
+BOS,15_20,1,2,1,1,3,2
+BOS,Remnant,5,0,6,0,5,6
+PEM,0_5,5,0,11,0,5,11
