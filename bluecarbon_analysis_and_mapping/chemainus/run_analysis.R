@@ -13,6 +13,11 @@
 # Part 2C - Bayesian models: how can prior information help us make better predictions?
 # Part 2D - Can prior data help us make better predictions?
 # Part 2E - Given our analysis, which model is best?
+# Part 3A - The sediment record: what is the marsh made of, down each core?
+# Part 3B - How old is the sediment? Pb-210 dating with the CRS model
+# Part 3C - How fast is carbon building up? Carbon accumulation rates
+# Part 4A - Technical figures, the interactive 3-D block and the ArcGIS voxel file
+# Part 4B - Community figures
 
 
 
@@ -56,6 +61,15 @@ seed <- 42L
 # Reference cores for the prior in Part 2D: EM is emergent (tidal) marsh
 reference_ecosystem <- "EM"
 
+# Part 3 - dating and accumulation rates
+# The lab results are not back yet, so this is a SIMULATED sheet (make_fake_dating_data.R).
+# Swap in the real file when it arrives, with the same columns
+dating_file <- "data/dating/SIMULATED_radionuclides.csv"
+coring_year <- 2024              # CHECK: the coring dates are blank in the workbook
+pb210_half_life <- 22.23         # years
+n_dating_draws <- 1000           # Monte Carlo draws for the CRS uncertainty
+window_start_years <- c(1980, 1924) # accumulation rates since these years (1980 = imagery baseline)
+
 
 
 # Step 2 - Choose which Parts to run ------------------------------
@@ -68,6 +82,8 @@ run_part2B <- TRUE    # covariates
 run_part2C <- TRUE    # Bayesian models
 run_part2D <- TRUE    # prior data
 run_part2E <- FALSE   # which model is best, slow (about 10 minutes for each interval)
+run_part3 <- TRUE     # sediment record, dating and accumulation rates, once (after Part 1)
+run_part4 <- TRUE     # technical and community figures, at the end (needs Parts 1, 2C and 3)
 
 
 
@@ -75,6 +91,12 @@ run_part2E <- FALSE   # which model is best, slow (about 10 minutes for each int
 
 if (run_part0) source("Part0_JanousekData.R")
 if (run_part1) source("Part1_CoreStocks.R")
+
+if (run_part3) {
+  source("Part3A_SedimentStructure.R")
+  source("Part3B_Chronology.R")
+  source("Part3C_CarbonAccumulation.R")
+}
 
 for (i in 1:length(depth_tops)) {
 
@@ -155,3 +177,14 @@ write.csv(interval_notes, "outputs/interval_notes.csv", row.names = FALSE)
 # Put the depth back to the first interval, ready for working step by step
 depth_top <- depth_tops[1]
 depth_bottom <- depth_bottoms[1]
+
+
+
+# Step 5 - Figures ------------------------------
+
+# After the intervals are added together, as the figures use the 0-30 and 0-100 cm maps
+# Extra packages: plotly, htmlwidgets and ncdf4 (Part 4A)
+if (run_part4) {
+  source("Part4A_TechnicalFigures.R")
+  source("Part4B_CommunityFigures.R")
+}
