@@ -129,7 +129,9 @@ map_files <- c(
   "outputs/maps/inlabru/inlabru_stock.gpkg",
   "outputs/maps/sdmTMB/sdmTMB_stock.gpkg",
   "outputs/maps/inlabru_with_prior/inlabru_with_prior_stock.gpkg",
-  "outputs/maps/sdmTMB_with_prior/sdmTMB_with_prior_stock.gpkg"
+  "outputs/maps/sdmTMB_with_prior/sdmTMB_with_prior_stock.gpkg",
+  "outputs/maps/inlabru_equal_prior/inlabru_equal_prior_stock.gpkg",
+  "outputs/maps/sdmTMB_equal_prior/sdmTMB_equal_prior_stock.gpkg"
 )
 
 for (map_file in map_files) {

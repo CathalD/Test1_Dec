@@ -1,4 +1,8 @@
+# --------------------------------------------------
+
 # Part 3A - The sediment record: what is the marsh made of, down each core?
+
+# --------------------------------------------------
 
 # Part 1 added the carbon up into stocks. Here we keep every section, so we can see
 # how the physical (bulk density) and chemical (carbon, nitrogen, C:N) make-up of the
@@ -7,83 +11,69 @@
 # Part 3B adds time to it.
 
 # In this script:
-# 1. Ingest the sections (same workbook as Part 1)
-# 2. Correct for compaction, and add mass depth
+# 1. Bring in the sections and cores from Part 1 (already corrected for compaction)
+# 2. Add mass depth
 # 3. Add the chemistry: carbon density and C:N
 # 4. Build the 3-D record (x, y, depth) and save it
 # 5. Look at the profiles, by zone
 # 6. Summarize each zone by depth interval
 
-# Before you start: run Step 1 of run_analysis.R
+# Before you start: run Step 1 of run_analysis.R, and Part 1
 
-library(readxl)
 library(dplyr)
 library(tidyr)
 library(readr)
 library(ggplot2)
 library(sf)
 
-workbook <- field_workbook
+sections_file <- "outputs/part1_stocks/sections_corrected.csv"
+cores_file <- "outputs/part1_stocks/stock_increments.csv"
 output_folder <- "outputs/part3a_sediment"
 
 dir.create(output_folder, recursive = TRUE, showWarnings = FALSE)
 
 
 
-# Step 1 - Ingest the sections ------
+# ============================================================
 
-cores <- read_excel(workbook, sheet = "Core Log", skip = 2, col_types = "text") |>
-  filter(!is.na(`Core ID`)) |>
-  transmute(
-    `Core ID`,
-    `Site ID`,
-    Latitude = as.numeric(Latitude),
-    Longitude = as.numeric(Longitude),
-    zone = `Sampling zone`,
-    inserted_cm = as.numeric(`Inserted length (cm)`),
-    innerdepth_cm = as.numeric(`Inner corer depth (cm)`),
-    adjusted_cm = as.numeric(`Adjusted Core length`)
-  )
+# Step 1 - Bring in the sections and cores from Part 1 ------
 
-sections <- read_excel(workbook, sheet = "Sample Data", skip = 2, col_types = "text") |>
-  filter(!is.na(`Section ID`)) |>
-  transmute(
-    `Core ID`,
-    top_cm = as.numeric(`Top depth (cm)`),
-    bottom_cm = as.numeric(`Bottom depth (cm)`),
-    dbd = as.numeric(`Bulk density (g/cm³)`),
-    total_carbon_pct = as.numeric(`Total carbon (%)`),
-    organic_carbon_pct = as.numeric(`Organic carbon (%)`),
-    inorganic_carbon_pct = as.numeric(`Inorganic carbon (%)`),
-    nitrogen_pct = as.numeric(`Nitrogen (%)`)
-  )
+# ============================================================
+
+# Part 1 has already read the workbook and corrected every section for compaction
+# (BlueCarbon::decompact), so we start from its outputs
+sections <- read_csv(sections_file, show_col_types = FALSE)
+
+cores <- read_csv(cores_file, show_col_types = FALSE) |>
+  select(`Core ID`, `Site ID`, zone, Latitude, Longitude)
 
 # How complete is each measurement? Organic carbon is missing below the top of many cores,
 # so like Part 1 we use total carbon (inorganic carbon is small here, see the summary)
-print(summarise(sections, across(dbd:nitrogen_pct, ~ sum(!is.na(.x)))))
+print(summarise(sections, across(c(dry_bulk_density_g_cm3, total_carbon_pct, organic_carbon_pct,
+                                   inorganic_carbon_pct, nitrogen_pct), ~ sum(!is.na(.x)))))
 print(summary(sections$inorganic_carbon_pct))
 
 
 
-# Step 2 - Correct for compaction, and add mass depth ------
+# ============================================================
 
-# The same correction as Part 1 (BlueCarbon::decompact):
-#   corrected depth = depth / (1 - compaction),   corrected density = density x (1 - compaction)
-cores <- cores |>
-  mutate(compaction = (inserted_cm - innerdepth_cm) / adjusted_cm)
+# Step 2 - Add mass depth ------
+
+# ============================================================
 
 # Mass depth (g/cm²) is the dry mass above a point. Compaction squashes the core but
 # does not change its mass, so mass depth is the same before and after the correction.
 # Part 3B dates the sediment by mass depth for this reason
 record <- sections |>
-  left_join(select(cores, `Core ID`, `Site ID`, zone, Latitude, Longitude, compaction), by = "Core ID") |>
+  select(-`Site ID`) |>
+  left_join(cores, by = "Core ID") |>
   arrange(`Core ID`, top_cm) |>
   group_by(`Core ID`) |>
   mutate(
-    top_corrected_cm = top_cm / (1 - compaction),
-    bottom_corrected_cm = bottom_cm / (1 - compaction),
-    mid_corrected_cm = (top_corrected_cm + bottom_corrected_cm) / 2,
-    dbd_corrected = dbd * (1 - compaction),
+    dbd = dry_bulk_density_g_cm3,
+    top_corrected_cm = mind_corrected,
+    bottom_corrected_cm = maxd_corrected,
+    mid_corrected_cm = midd,
     section_mass_g_cm2 = dbd * (bottom_cm - top_cm),
     mass_bottom_g_cm2 = cumsum(section_mass_g_cm2),
     mass_top_g_cm2 = mass_bottom_g_cm2 - section_mass_g_cm2
@@ -98,25 +88,31 @@ stopifnot(all.equal(
 
 
 
+# ============================================================
+
 # Step 3 - Add the chemistry ------
 
+# ============================================================
+
 # Carbon density (g C/cm³) = corrected density x carbon fraction
-# Section carbon (kg C/m²) = section mass (g/cm²) x carbon fraction x 10, the same sum as Part 1
+# Section carbon (kg C/m²) and the running total down the core come straight from Part 1
 # C:N is molar: (carbon / 12) / (nitrogen / 14). Marsh plants are about 15-40, algae and
 # marine organic matter about 6-10, so C:N hints at where the carbon came from
 record <- record |>
   mutate(
     carbon_density_g_cm3 = dbd_corrected * total_carbon_pct / 100,
-    section_carbon_kg_m2 = section_mass_g_cm2 * total_carbon_pct / 100 * 10,
+    section_carbon_kg_m2 = section_carbon,
+    cumulative_carbon_kg_m2 = cumulative_carbon,
     cn_molar = (total_carbon_pct / 12) / (nitrogen_pct / 14)
-  ) |>
-  group_by(`Core ID`) |>
-  mutate(cumulative_carbon_kg_m2 = cumsum(section_carbon_kg_m2)) |>
-  ungroup()
+  )
 
 
+
+# ============================================================
 
 # Step 4 - The 3-D record ------
+
+# ============================================================
 
 # x and y in the same projection as the maps (UTM 10N), z is the corrected depth
 core_xy <- cores |>
@@ -143,7 +139,11 @@ write_csv(record, file.path(output_folder, "sediment_record.csv"))
 
 
 
+# ============================================================
+
 # Step 5 - The profiles, by zone ------
+
+# ============================================================
 
 zone_labels <- c(MF = "MF mudflat", IM = "IM intact marsh", NM = "NM new marsh", RM = "RM recessed marsh")
 
@@ -171,7 +171,11 @@ print(profile_plot)
 
 
 
+# ============================================================
+
 # Step 6 - Each zone by depth interval ------
+
+# ============================================================
 
 # For each core and interval: the mass and carbon in the interval, using only measured
 # sections (no extending below the core, unlike Part 1). A section that crosses the
@@ -222,7 +226,11 @@ print(zone_intervals, width = Inf)
 
 
 
+# ============================================================
+
 # Step 7 - Save ------
+
+# ============================================================
 
 write_csv(core_intervals, file.path(output_folder, "core_intervals.csv"))
 write_csv(zone_intervals, file.path(output_folder, "zone_intervals.csv"))

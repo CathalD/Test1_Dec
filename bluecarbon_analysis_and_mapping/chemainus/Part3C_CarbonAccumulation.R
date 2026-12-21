@@ -1,4 +1,8 @@
+# --------------------------------------------------
+
 # Part 3C - How fast is carbon building up? Carbon accumulation rates
+
+# --------------------------------------------------
 
 # Part 3B gave each layer an age. Here we ask: how much carbon has been laid down since
 # a given year, and at what rate? That is the carbon accumulation rate (CAR), in g C/m²/yr.
@@ -34,7 +38,11 @@ dir.create(output_folder, recursive = TRUE, showWarnings = FALSE)
 
 
 
+# ============================================================
+
 # Step 1 - Ingest ------
+
+# ============================================================
 
 record <- read_csv("outputs/part3a_sediment/sediment_record.csv", show_col_types = FALSE)
 draws <- readRDS("outputs/part3b_chronology/crs_draws.rds")
@@ -43,6 +51,8 @@ flags <- read_csv("outputs/part3b_chronology/background_flags.csv", show_col_typ
 
 # Cumulative carbon and corrected depth at the bottom of each section, from the surface (0)
 # Between section bottoms we interpolate in a straight line
+# Two small functions: give them a core and a mass depth,
+# they return the carbon above it (kg C/m²) and the corrected depth (cm)
 carbon_at_mass <- function(core, mass) {
   d <- filter(record, `Core ID` == core)
   approx(c(0, d$mass_bottom_g_cm2), c(0, d$cumulative_carbon_kg_m2), xout = mass)$y
@@ -55,11 +65,17 @@ depth_at_mass <- function(core, mass) {
 
 
 
+# ============================================================
+
 # Step 2 - The layer of each start year ------
+
+# ============================================================
 
 # In each draw, the age-depth line runs through the top and bottom of every dated sample
 # (age 0 at the surface). We find the mass depth where the age equals the window length.
 # If the window is older than the deepest dated layer in that draw, it is not covered
+# A function: give it one draw of one core's ages, and a window length (years),
+# it returns the mass depth of the layer that age
 mass_at_age <- function(d, window_years) {
   m <- c(0, rbind(d$mass_top_g_cm2, d$mass_bottom_g_cm2))
   a <- c(0, rbind(d$age_top, d$age_bottom))
@@ -93,7 +109,11 @@ layers <- bind_rows(layers)
 
 
 
+# ============================================================
+
 # Step 3 - Carbon, mass and depth per year ------
+
+# ============================================================
 
 # CAR (g C/m²/yr) = carbon above (kg C/m²) x 1000 / years
 # MAR (g/cm²/yr)  = mass above / years
@@ -113,7 +133,11 @@ layers <- layers |>
 
 
 
+# ============================================================
+
 # Step 4 - By core and by zone ------
+
+# ============================================================
 
 # A core gets a rate for a window only if at least 95% of its draws reach the start year.
 # Otherwise the window is older than the dated part of the core
@@ -164,7 +188,11 @@ print(car_plot)
 
 
 
+# ============================================================
+
 # Step 5 - The record in space and time ------
+
+# ============================================================
 
 # Each section gets the CRS age at its middle (best estimate), if it is in the dated part
 section_ages <- list()
@@ -185,7 +213,11 @@ print(select(record_dated, `Core ID`, x, y, mid_corrected_cm, year, total_carbon
 
 
 
+# ============================================================
+
 # Step 6 - Simulated data only: did we get the true rates back? ------
+
+# ============================================================
 
 # The fake data in make_fake_dating_data.R was made from known rates. If the CRS works,
 # the true mass accumulation rate should sit inside the 95% range for most cores.
@@ -195,6 +227,7 @@ if (grepl("SIMULATED", dating_file) && file.exists("data/dating/SIMULATED_truth.
   truth <- read_csv("data/dating/SIMULATED_truth.csv", show_col_types = FALSE)
 
   # True mass above each start year (the rate changes in 1980 for NM)
+  # A function: the true mass laid down in a window, from the known rates
   true_mass <- function(rate_before, rate_after, years) {
     after_years <- pmin(years, coring_year - 1980)
     rate_after * after_years + rate_before * (years - after_years)
@@ -218,7 +251,11 @@ if (grepl("SIMULATED", dating_file) && file.exists("data/dating/SIMULATED_truth.
 
 
 
+# ============================================================
+
 # Step 7 - Save ------
+
+# ============================================================
 
 write_csv(core_rates, file.path(output_folder, "core_accumulation_rates.csv"))
 write_csv(zone_rates, file.path(output_folder, "zone_accumulation_rates.csv"))

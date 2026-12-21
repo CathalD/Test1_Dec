@@ -1,14 +1,21 @@
+# ---------------------------------------
+
 # Part 0 - Bring in the Janousek dataset
+
+# ----------------------------------------
+
 
 # Janousek et al. (2025) measured carbon in hundreds of tidal marsh cores along the Pacific coast
 # This script turns their three tables into one clean table, one row for each tidal marsh core,
-# with its carbon stock in each depth interval and its 64 AlphaEarth numbers. Part 2D uses it
+# with its carbon stock in each depth interval and its 64 AlphaEarth embeddings values:
 
-# Before you start: run Step 1 of run_analysis.R
+# Note: Beofre running this script - set-up and configure run_analysis.R file
 # You only need to run this once
 
 library(dplyr)
 library(readr)
+
+# First lets bring in the reference data:
 
 locations_file <- "data/reference/janousek_core_locations.csv.gz"
 profiles_file <- "data/reference/janousek_profiles_v1.csv.gz"
@@ -19,28 +26,32 @@ output_folder <- "outputs/part0_reference"
 dir.create(output_folder, recursive = TRUE, showWarnings = FALSE)
 
 
+# ===========================================================
 
-# Step 1 - Read the three Janousek tables ------
+# Step 1 - Read the three data tables for teh reference data
 
-# Locations - one row per core, with its estuary
+# ===========================================================
+
+# Locations - Data for each full Core sample
 locations <- read.csv(locations_file)
 
-# Profiles - one row per core, with its ecosystem
+# Profiles - Data for each sample - Core ID matches 1 CoreID in Locations
 profiles <- read.csv(profiles_file)
 
-# Layers - one row per sample layer, with its carbon stock (kg C/m²)
+# Layers - Data for each sample matching profiles and location with Carbon data
 layers <- read.csv(layers_file)
 
 head(locations)
 head(profiles)
 head(layers)
 
+# ====================================
+
+# Step 2 - Filter out Tidal Marshes
 
 
-# Step 2 - Link the profiles to the locations ------
+# ======================================
 
-# The two tables do not share an ID, but they share coordinates
-# The locations file repeats its header row at the bottom, so we remove that row first
 locations <- locations |>
   filter(ecosystem != "Ecosystem") |>
   mutate(
@@ -50,7 +61,6 @@ locations <- locations |>
     core_key = paste0(study_id, "/", core_id)
   )
 
-# Keep only our ecosystem, tidal marsh
 profiles <- profiles |>
   filter(source_ecosystem_code == reference_ecosystem) |>
   mutate(xy = paste(round(latitude, 4), round(longitude, 4), source_ecosystem_code))
@@ -60,8 +70,11 @@ profiles$core_key <- locations$core_key[match(profiles$xy, locations$xy)]
 profiles$estuary <- locations$estuary_id[match(profiles$core_key, locations$core_key)]
 
 
+# =====================================================
 
 # Step 3 - Carbon stock in each depth interval ------
+
+# =================================================
 
 # Sort each core's layers from the top down
 layers <- layers |>
@@ -103,7 +116,11 @@ for (i in 1:length(depth_tops)) {
 
 
 
+# ============================================
+
 # Step 4 - Add the AlphaEarth values ------
+
+# ==============================================
 
 alphaearth <- read.csv(reference_alphaearth_file, check.names = FALSE)
 embedding_columns <- paste0("var", 1:64)
@@ -124,11 +141,11 @@ for (i in 1:length(depth_tops)) {
 }
 
 
+# ============================================
 
-# Step 5 - Save ------
+# Step 5 - Save the new dataframe
+
+# =================================
 
 write_csv(reference_cores, file.path(output_folder, "reference_cores.csv"))
 
-# What we found:
-# 680 tidal marsh cores from 54 estuaries have a 0-15 cm stock
-# Fewer cores reach the deeper intervals: 372 reach 100 cm

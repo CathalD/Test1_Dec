@@ -1,4 +1,8 @@
+# --------------------------------------------------
+
 # Part 3B - How old is the sediment? Pb-210 dating with the CRS model
+
+# --------------------------------------------------
 
 # Pb-210 falls from the air at a steady rate, gets buried with the sediment and decays
 # with a half-life of 22.2 years. The deeper (older) the layer, the less is left.
@@ -30,7 +34,11 @@ set.seed(seed)
 
 
 
+# ============================================================
+
 # Step 1 - Ingest the lab results ------
+
+# ============================================================
 
 lab <- read_csv(dating_file, show_col_types = FALSE) |>
   transmute(
@@ -64,7 +72,11 @@ if (any(is.na(lab$mass_top_g_cm2))) {
 
 
 
+# ============================================================
+
 # Step 2 - Excess Pb-210 ------
+
+# ============================================================
 
 # Supported Pb-210 comes from radium in the sediment itself, so it carries no age.
 # Each core's supported level is the mean of its Ra-226 samples
@@ -90,7 +102,11 @@ lab <- lab |>
 
 
 
+# ============================================================
+
 # Step 3 - The background depth ------
+
+# ============================================================
 
 # Below a certain depth the excess is indistinguishable from zero: the Pb-210 has decayed away.
 # A sample is below detection when its excess is under 2 errors. The background starts at the
@@ -119,7 +135,11 @@ print(core_flags)
 
 
 
+# ============================================================
+
 # Step 4 - The CRS model ------
+
+# ============================================================
 
 # CRS: Constant Rate of Supply. The Pb-210 flux to the surface is constant, but the
 # sediment rate can change. With A0 the total excess inventory (Bq/cm²) and A(m) the
@@ -139,6 +159,8 @@ print(core_flags)
 #                               uncertain on the log scale, so each sample is weighted by
 #                               (activity / error)^2. These cores are flagged
 
+# A function: give it one core's samples (mass depths and excess Pb-210),
+# it returns the CRS age and mass accumulation rate of each sample
 crs_age_model <- function(mass_top, mass_bottom, excess_bq_kg, excess_error_bq_kg, dated, reached_background) {
 
   n <- length(mass_top)
@@ -218,7 +240,11 @@ print(inventories)
 
 
 
+# ============================================================
+
 # Step 5 - Uncertainty, by Monte Carlo ------
+
+# ============================================================
 
 # Draw every activity from its counting error, redo the CRS, and repeat n_dating_draws times.
 # The spread of the ages is their uncertainty. The background depth stays as found in Step 3
@@ -275,7 +301,11 @@ ages <- best |>
 
 
 
+# ============================================================
+
 # Step 6 - Check against Cs-137 ------
+
+# ============================================================
 
 # Cs-137 comes from bomb tests and peaked in 1963. It is not used in the CRS, so it is an
 # independent check: the CRS date range of the Cs-137 peak sample should cover 1963.
@@ -299,7 +329,11 @@ print(cs_check)
 
 
 
+# ============================================================
+
 # Step 7 - Look at it and save ------
+
+# ============================================================
 
 pb_plot <- ggplot(lab, aes(y = mass_mid_g_cm2)) +
   geom_vline(aes(xintercept = supported), linetype = "dashed", colour = "grey40") +
