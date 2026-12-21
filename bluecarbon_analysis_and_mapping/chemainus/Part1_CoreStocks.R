@@ -81,7 +81,10 @@ sections <- read_excel(workbook, sheet = "Sample Data", skip = 2, col_types = "t
     top_cm = as.numeric(`Top depth (cm)`),
     bottom_cm = as.numeric(`Bottom depth (cm)`),
     dry_bulk_density_g_cm3 = as.numeric(`Bulk density (g/cm³)`),
-    total_carbon_pct = as.numeric(`Total carbon (%)`)
+    total_carbon_pct = as.numeric(`Total carbon (%)`),
+    organic_carbon_pct = as.numeric(`Organic carbon (%)`),     # not used here, kept for Part 3A
+    inorganic_carbon_pct = as.numeric(`Inorganic carbon (%)`), # not used here, kept for Part 3A
+    nitrogen_pct = as.numeric(`Nitrogen (%)`)                  # not used here, kept for Part 3A
   )
 
 head(sites)
@@ -255,6 +258,8 @@ stock_cumulative <- left_join(core_info, stock_cumulative, by = "Core ID")
 
 write_csv(stock_increments, file.path(output_folder, "stock_increments.csv"))
 write_csv(stock_cumulative, file.path(output_folder, "stock_cumulative.csv"))
+# Every section, corrected for compaction. Part 3A builds the sediment record from this
+write_csv(corrected_sections, file.path(output_folder, "sections_corrected.csv"))
 ggsave(file.path(output_folder, "carbon_profiles.png"), carbon_plot, width = 9, height = 5, dpi = 200)
 ggsave(file.path(output_folder, "density_profiles.png"), density_plot, width = 9, height = 5, dpi = 200)
 ggsave(file.path(output_folder, "cumulative_carbon.png"), cumulative_plot, width = 8, height = 6, dpi = 200)

@@ -279,7 +279,7 @@ st_write(cells, file.path(output_folder, "prediction_grid.gpkg"), delete_layer =
 
 # None - the average is already a mean of the stocks, so it needs no back-transform
 pooled_map <- cells
-pooled_map$stock_pred <- mean(tapply(core_data$stock, core_data$Site.ID, mean))
+pooled_map$stock_pred <- mean(core_data$stock)
 
 # IDW - with all of the cores. IDW has no variance of its own, so we use the squared error on hidden cores
 idw_prediction <- idw(log_stock ~ 1, locations = core_data, newdata = pred_points, idp = best_power, debug.level = 0)
