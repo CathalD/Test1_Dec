@@ -1,8 +1,9 @@
-# Part 2B - How about other things we can measure? Covariates
+# ========================================================================
 
-# Covariates are maps of things we can measure everywhere, not just at our cores
-# e.g. elevation, how green the plants are (NDVI) and radar (Sentinel-1 VH)
-# If carbon goes up or down with a covariate, we can use the covariate to map carbon
+# Part 2B - How about other things we can measure? 
+
+# ======================================================================
+
 
 # In this script:
 # 1. Read the cores and their covariates
@@ -11,12 +12,8 @@
 # 4. Which one predicts hidden cores (and hidden sites) best?
 # 5. Non-linear relationships - curves, PCA and random forest
 
-# Collect your own covariates with the Google Earth Engine (GEE) scripts in the gee folder
-#   gee/BlueCarbon_Coastal_Export.js    - elevation, NDVI, Sentinel-1 VH and more
-#   gee/BlueCarbon_AlphaEarth_Export.js - the 64 AlphaEarth embedding layers
-# Each script samples the layers at your cores (a csv) and exports them over your AOI (rasters)
 
-# Before you start: run Step 1 of run_analysis.R
+# Setting up the analysis
 
 library(dplyr)
 library(readr)
@@ -32,23 +29,29 @@ output_folder <- "outputs/part2b_covariates"
 
 dir.create(output_folder, recursive = TRUE, showWarnings = FALSE)
 
-# The stock column for our depth interval, e.g. stock_0_15
+# From the configuration fo the "run_analysis.R file"
 stock_column <- paste0("stock_", depth_top, "_", depth_bottom)
 depth_label <- paste0(depth_top, "-", depth_bottom, " cm")
 depth_name <- paste0(depth_top, "_", depth_bottom)
 
 
 
-# Step 1 - Read the cores and their covariates ------
+# ====================================================================
+
+# Step 1 - Read in the core data and the covariate data ------
+
+# ========================================================================
 
 cores <- read.csv(stocks_file)
 
-core_covariates <- read.csv(covariate_file, na.strings = c("", "-9999"))
+core_covariates <- read.csv(covariate_file)
 
 head(cores)
 head(core_covariates)
 
-# Add the covariates to the cores, and keep the stock for our chosen depth
+
+# Join the core field data with the covariate data
+
 core_data <- cores |>
   left_join(
     select(core_covariates, Core.ID, elevation_m, ndvi, sentinel1_vh_db),
@@ -63,15 +66,20 @@ head(core_data)
 core_points <- st_as_sf(core_data, coords = c("Longitude", "Latitude"), crs = 4326) |>
   st_transform(analysis_crs)
 
-# The prediction grid from Part 2A, with one point inside each cell
+# Import the prediction grid from Part 2
 cells <- st_read(grid_file, quiet = TRUE)
 cell_points <- st_point_on_surface(st_geometry(cells))
 
 
+# ===============================================================================
 
-# Step 2 - Linear relationships: one covariate all the way through (elevation) ------
+# Step 2 - Assessing teh linear relationship between carbon thw covariance data -
 
-# 2a. Map the covariate with our cores on top
+# ===============================================================================
+
+# Start with 1 Covariate - elevation
+
+# Map the covariate with our cores on top
 elevation <- terra::rast("data/covariates/elevation_m.tif")
 
 print(
@@ -83,7 +91,7 @@ print(
     theme_minimal()
 )
 
-# 2b. Plot the covariate against the stock
+#  Plot the covariate against the stock
 print(
   ggplot(core_data, aes(elevation_m, log_stock)) +
     geom_point(aes(colour = site), size = 2.5) +
@@ -92,11 +100,11 @@ print(
     theme_minimal()
 )
 
-# 2c. Fit a simple linear model
+# Fit a simple linear model
 elevation_fit <- lm(log_stock ~ elevation_m, data = core_data)
 print(summary(elevation_fit))
 
-# 2d. Leave one core out at a time and predict it from the others
+# Leave one  out  cross validation 
 elevation_error <- c()
 
 for (i in 1:nrow(core_data)) {
@@ -110,11 +118,10 @@ for (i in 1:nrow(core_data)) {
 elevation_rmse <- sqrt(mean(elevation_error^2))
 print(elevation_rmse)
 
-# 2e. Predict over the prediction grid
+# Predict over the prediction grid
 elevation_map <- cells
 elevation_map$elevation_m <- terra::extract(elevation, vect(cell_points), ID = FALSE)$elevation_m
-# Back from the log scale to kg C/m². The mean is exp(prediction + variance / 2)
-# sigma() is the spread of the points around the line, on the log scale
+# Convert back from Log units
 elevation_map$stock_pred <- exp(predict(elevation_fit, newdata = st_drop_geometry(elevation_map)) + sigma(elevation_fit)^2 / 2)
 
 # Leave out cells that are outside of the range we sampled
@@ -133,20 +140,23 @@ print(
 )
 
 
+#==========================================================================
 
-# Step 3 - Linear relationships: the same steps for every covariate ------
+# Step 3 - Loop for the rest of the covariates of interest ------
+
+# =================================================================
 
 covariates <- c("elevation_m", "ndvi", "sentinel1_vh_db")
 
 covariate_results <- data.frame()
 covariate_maps <- data.frame()
 
+# AI helped write this for-loop
+
 for (covariate in covariates) {
 
-  # Use the same name, x, for whichever covariate we are on
   core_data$x <- core_data[[covariate]]
 
-  # Plot the covariate against the stock
   print(
     ggplot(core_data, aes(x, log_stock)) +
       geom_point(aes(colour = site), size = 2.5) +
@@ -155,17 +165,16 @@ for (covariate in covariates) {
       theme_minimal()
   )
 
-  # Fit the linear model
   fit <- lm(log_stock ~ x, data = core_data)
 
-  # Leave one core out at a time
+ 
   error <- c()
   for (i in 1:nrow(core_data)) {
     fit_i <- lm(log_stock ~ x, data = core_data[-i, ])
     error[i] <- predict(fit_i, newdata = core_data[i, ]) - core_data$log_stock[i]
   }
 
-  # Add a row to the results
+  
   covariate_results <- bind_rows(
     covariate_results,
     data.frame(
@@ -177,7 +186,6 @@ for (covariate in covariates) {
     )
   )
 
-  # Predict over the grid, leaving out cells outside of the range we sampled
   covariate_raster <- terra::rast(paste0("data/covariates/", covariate, ".tif"))
   map_i <- cells
   map_i$covariate <- covariate
@@ -199,17 +207,20 @@ covariate_map_plot <- ggplot(covariate_maps) +
   facet_wrap(~ covariate, nrow = 1) +
   scale_fill_viridis_c(name = "kg C/m²", na.value = "grey85") +
   coord_sf(datum = NA) +
-  labs(title = paste("Stock predicted from each covariate,", depth_label),
-       caption = "Grey cells are outside of the range we sampled, or have no covariate data.") +
+  labs(title = paste("Stock predicted from each covariate")) +
   theme_minimal()
 
 print(covariate_map_plot)
 
 
 
-# Step 4 - Which one predicts hidden cores best? ------
+# ==================================================================
 
-# Each model is written as a formula. The average has no formula
+# Step 4 - Use Leave One Out CV to assess model fit of linear relationships
+
+# =============================================================================
+
+
 model_scores <- data.frame(
   model = c("Pooled mean", "VH", "NDVI", "Elevation", "Site ID", "Site ID + VH"),
   formula = c(NA, "log_stock ~ sentinel1_vh_db", "log_stock ~ ndvi", "log_stock ~ elevation_m",
@@ -218,7 +229,8 @@ model_scores <- data.frame(
 model_scores$log_rmse_core <- NA
 model_scores$log_rmse_site <- NA
 
-# 4a. Hide one core at a time
+# AI helped to write this for loop
+
 for (j in 1:nrow(model_scores)) {
 
   error <- c()
@@ -240,8 +252,7 @@ for (j in 1:nrow(model_scores)) {
   model_scores$log_rmse_core[j] <- sqrt(mean(error^2))
 }
 
-# 4b. Hide a whole site at a time, a harder test
-# The two site models cannot do this: they have never seen the hidden site
+# AI helped to write this for loop
 for (j in 1:4) {
 
   error <- c()
@@ -267,18 +278,20 @@ model_scores <- arrange(select(model_scores, -formula), log_rmse_core)
 print(model_scores)
 
 
+# =====================================================================
 
-# Step 5 - Non-linear relationships ------
+# Step 5 - Assessing Non-linear relationships ------
 
-# So far every model draws a straight line. Here we try two new tools:
-# PCA - squeezes many related layers into a few new ones
-# Random forest - can fit curves and steps, not just straight lines
+# ==================================================================
 
-# 5a. PCA on the AlphaEarth layers
-# AlphaEarth has 64 layers, and we only have 12 cores. That is too many to use directly
+
+# We will assess if AlphaEarth Embeddings data (64 dimetnsional) can provide some insight
+
+#First import the emebddings file
 alphaearth <- terra::rast(alphaearth_file)
 
-# Build the PCA from the whole landscape, not from our cores
+# We will apply a PCA analysis on the 64 dimensional data across the entire AOI
+
 set.seed(seed)
 landscape <- spatSample(alphaearth, size = 5000, na.rm = TRUE)
 pca <- prcomp(landscape, center = TRUE, scale. = TRUE)
@@ -304,8 +317,9 @@ core_pca <- predict(pca, newdata = core_embeddings)
 core_data$PC1 <- core_pca[, 1]
 core_data$PC2 <- core_pca[, 2]
 
-# A straight line and a smooth curve on the same plot
-# If they look very different, the relationship may not be linear
+
+# Plot the relationship between the PCA 1 and Carbon stock at each core location
+
 pca_plot <- ggplot(core_data, aes(PC1, log_stock)) +
   geom_point(aes(colour = site), size = 2.5) +
   geom_smooth(aes(linetype = "Straight line"), method = "lm", formula = y ~ x, se = FALSE, colour = "grey30") +
@@ -315,13 +329,18 @@ pca_plot <- ggplot(core_data, aes(PC1, log_stock)) +
 
 print(pca_plot)
 
-# 5b. Random forest compared to a linear model, using the same covariates
+
+
+# Next we can apply a ML alogorithm to assess out covaraites for non-linearity
+
 predictor_sets <- list(
   "Elevation + NDVI + VH" = log_stock ~ elevation_m + ndvi + sentinel1_vh_db,
   "PC1 + PC2" = log_stock ~ PC1 + PC2
 )
 
 nonlinear_scores <- data.frame()
+
+# Note AI helped with writing this for loop
 
 for (set_name in names(predictor_sets)) {
 
@@ -356,7 +375,23 @@ print(nonlinear_scores)
 
 
 
-# Step 6 - Save ------
+# =========================
+
+# Step 6 - Build a model ----
+
+# -------------------------------
+
+
+# This section is moved to part 2c where we can use the INLABRU and sdmTMD function to incorporate spatial, covariate, and non-linearity altogther
+# and assess the models systematically in an AIC score criteria (most parsimonious wins)
+
+
+
+# =============================
+
+# Step 7 - Save ------
+
+# ==============================
 
 write_csv(covariate_results, file.path(output_folder, paste0("covariate_results_", depth_name, ".csv")))
 write_csv(model_scores, file.path(output_folder, paste0("model_scores_", depth_name, ".csv")))
@@ -366,7 +401,4 @@ ggsave(file.path(output_folder, paste0("covariate_maps_", depth_name, ".png")),
 ggsave(file.path(output_folder, paste0("pca_stock_", depth_name, ".png")),
        pca_plot, width = 7, height = 5, dpi = 200)
 
-# What we found (0-15 cm):
-# VH radar is the only covariate that beats the average on hidden cores (0.31 against 0.37)
-# The relationship leans on the three MF cores, which have low VH and low carbon
-# Site beats everything (0.17) but cannot be mapped between the sites
+

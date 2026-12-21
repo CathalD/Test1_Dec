@@ -1,8 +1,9 @@
-# Part 2A - What is the spatial relationship between the data and within the AOI?
+# =========================================================================================
 
-# Are cores that are close together more alike than cores far apart?
-# If they are, we can use that to fill in the map between our cores
-# If they are not, the best guess anywhere is just the average
+# Part 2A - What is the spatial relationship between the data and within the Boundary?
+
+# ====================================================================================
+
 
 # In this script:
 # 1. Read the cores
@@ -11,7 +12,8 @@
 # 4. Which one predicts hidden cores best?
 # 5. Introducing the prediction grid, and making the maps
 
-# Before you start: run Step 1 of run_analysis.R
+
+# First set up the analysis
 
 library(sf)
 library(gstat)
@@ -31,23 +33,30 @@ depth_name <- paste0(depth_top, "_", depth_bottom)
 
 
 
+# ==========================================
+
 # Step 1 - Read the cores ------
 
-# Turn the cores into points, in metres (UTM)
+# =================================================
+
+# Turn the core locations into a spatial feature
+# Using the sf package:
+
 core_data <- read.csv(stocks_file) |>
   st_as_sf(coords = c("Longitude", "Latitude"), crs = 4326) |>
   st_transform(analysis_crs)
 
 core_data$stock <- core_data[[stock_column]]
 
-# Carbon stocks are skewed (a few high values), so we work with the log of the stock
+# Carbon stock analysis is always run on a log scale (Data cannot be below 0)
 core_data$log_stock <- log(core_data$stock)
 
-# Our study area (the AOI), with a buffer around it
+# Import the boundary file
 boundary <- st_read(boundary_file, quiet = TRUE) |>
   st_transform(analysis_crs) |>
   st_make_valid()
 
+# (Personal Note from Cathal)Add a buffer around it because I needed to fit 2 cores that were outise the area
 aoi <- st_buffer(st_union(boundary), dist = aoi_buffer_m)
 
 print(
@@ -62,23 +71,24 @@ print(
 print(summary(core_data$stock))
 
 
+# ========================================================================
 
-# Step 2 - Is there a spatial relationship? What does it look like? ------
+# Step 2 - Is there a spatial relationship we can uncover?
 
-# 2a. The variogram
-# For every pair of cores: half of the squared difference in log stock
-# Then group the pairs by how far apart they are, and average each group
-# If close cores are more alike, the points start low and rise with distance
+# ========================================================================
+
+# 2a. Fit a variogram to assess spatial correlation
+
 variogram_data <- variogram(log_stock ~ 1, locations = core_data, cutoff = 1500, width = 250)
 print(variogram_data)
 
-# 2b. Fit a Matérn curve to the variogram
-# The curve has a range (how far until cores stop being alike) and a smoothness
-# We try 12 combinations and keep the one closest to the points
-# The nugget, the jump at distance 0, is fixed at 5% of the total
+# 2b. Fit a Matérn covariance model to the variogram
+
 candidates <- expand.grid(range_m = c(250, 500, 1000, 2000), smoothness = c(0.5, 1.5, 2.5))
 candidates$sill <- NA
 candidates$fit_error <- NA
+
+# AI helped write this loop function to assess variogram hyperparameters
 
 for (j in 1:nrow(candidates)) {
 
@@ -97,6 +107,11 @@ for (j in 1:nrow(candidates)) {
 print(arrange(candidates, fit_error))
 
 best <- which.min(candidates$fit_error)
+# Given the list of potential parameters for this specific site, which model had teh lowest measured error
+
+
+# Fit the best model to a matern covariance model
+# Can switch the spherical, or gaussian as well, change "model = "Gau", "Sph', etc
 matern_model <- vgm(
   psill = 0.95 * candidates$sill[best],
   model = "Mat",
@@ -110,30 +125,41 @@ print(plot(variogram_data, matern_model, main = paste("Variogram,", depth_label)
 
 
 
-# Step 3 - Calculating covariance three ways ------
+# ==================================================================
 
-# How much should each core count when we predict a new place?
-# None   - every core counts the same (the average)
-# IDW    - closer cores count more:   weight = 1 / distance ^ power
+# Step 3 - Assessing which spatial model best suots our data ------
+
+# ===================================================================
+
+# 3 spatial models:
+
+# Equal weight   - every core counts the same (the average)
+# Distance Weight    - closer cores count more:   weight = 1 / distance ^ power
 # Kriging - the variogram from Step 2 decides the weights
 
-# We test each one the same way: hide one core, predict it from the other 11,
-# and see how far off we are. We work on the log scale, so the error is a ratio (0.1 = about 10% off)
+# Each model is assess using Leave-One-Out Cross valdiation
 
-# 3a. None - the average
-# We average the four site averages, so a site with more cores does not count more
+
+# 3a. Equal weight
+# We average all core so 
 pooled_error <- c()
 
 for (i in 1:nrow(core_data)) {
   train <- core_data[-i, ]
   test <- core_data[i, ]
-
-  site_means_i <- tapply(train$stock, train$Site.ID, mean)
-  pooled_error[i] <- log(mean(site_means_i)) - test$log_stock
+  
+  pooled_mean_i <- mean(train$stock)
+  pooled_error[i] <- log(pooled_mean_i) - test$log_stock
 }
 
-# 3b. IDW - a bigger power gives the nearest core more of the say. We try three powers
-idw_powers <- c(1, 2, 3)
+pooled_rmse <- sqrt(mean(pooled_error^2))
+
+print(pooled_rmse)
+
+# 3b. Inverse distance weighting
+
+idw_powers <- c(0,1, 2, 3) # These can be adjusted
+
 idw_scores <- data.frame(power = idw_powers, log_rmse = NA)
 
 for (j in 1:length(idw_powers)) {
@@ -185,9 +211,13 @@ for (i in 1:nrow(core_data)) {
 
 
 
-# Step 4 - Which one predicts hidden cores best? ------
+# =====================================================================
 
-# RMSE on the log scale: 0.37 means a typical error of about 37% (exp(0.37) = 1.45 times)
+# Step 4 - Apply Lovea-One-Out Cross validation to assess model parsimony
+
+# ============================================================================
+
+# RMSE on the log scale
 comparison_scores <- data.frame(
   method = c("Pooled mean", "IDW", "Matérn"),
   log_rmse = c(sqrt(mean(pooled_error^2)), sqrt(mean(idw_error^2)), sqrt(mean(kriging_error^2))),
@@ -218,14 +248,22 @@ print(
 
 
 
-# Step 5 - Introducing the prediction grid, and making the maps ------
 
-# A grid of square cells over the AOI. Each cell gets one prediction
+# ==========================================================================
+
+# Step 5 - Spatial Interpolation using the above models
+
+# ==============================================================================
+
+
+
+# First create a grid at the user defined resolution
 cells <- st_sf(geometry = st_make_grid(aoi, cellsize = cell_size_m, square = TRUE)) |>
   st_filter(aoi) |>
   mutate(cell_id = row_number())
 
-# The middle of each cell is where we predict
+# Assign a point in the middle of each cell
+
 pred_points <- st_point_on_surface(cells)
 
 print(
@@ -238,9 +276,6 @@ print(
 
 # Save the grid. Parts 2B to 2D use it too
 st_write(cells, file.path(output_folder, "prediction_grid.gpkg"), delete_layer = TRUE, quiet = TRUE)
-
-# The models predict the log of the stock. exp() alone gives the median (the typical value)
-# For the mean, which we can add up over area and depth: exp(log prediction + variance / 2)
 
 # None - the average is already a mean of the stocks, so it needs no back-transform
 pooled_map <- cells
@@ -292,8 +327,11 @@ best_plot <- ggplot(filter(map_panels, method == best_method)) +
 print(best_plot)
 
 
+# ================================
 
-# Step 6 - Save ------
+# Step 6 - Save and Export the results
+
+# ======================================
 
 write_csv(comparison_scores, file.path(output_folder, paste0("model_rmse_", depth_name, ".csv")))
 ggsave(file.path(output_folder, paste0("model_comparison_", depth_name, ".png")), comparison_map, width = 10, height = 5, dpi = 200)
@@ -304,6 +342,3 @@ png(file.path(output_folder, paste0("variogram_", depth_name, ".png")), width = 
 print(plot(variogram_data, matern_model, main = paste("Variogram,", depth_label)))
 dev.off()
 
-# What we found (0-15 cm):
-# The variogram is close to flat - nearby cores are not much more alike than far apart ones
-# So the average beats IDW and kriging on hidden cores (0.37 against 0.41 and 0.42)

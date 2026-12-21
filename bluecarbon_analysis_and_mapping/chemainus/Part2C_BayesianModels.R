@@ -1,24 +1,29 @@
+# =========================================================================================
+
 # Part 2C - Bayesian models: how can prior information help us make better predictions?
 
-# A Bayesian model starts with what we believe before we see the data (the prior),
-# then updates it with our cores to get what we believe after (the posterior)
+# =========================================================================================
 
-# The model:
-#   log(stock) at a place = intercept + spatial field + noise
-# The spatial field is a smooth surface. Places close together get similar values
+
 
 # In this script:
 # 1. The prediction grid as a mesh
-# 2. Spatial relationships - the Matérn kernel
+# 2. Assessign spatial erlationships with a Matérn covariance kernel
 # 3. Incorporating prior information, and fitting the model (inlabru)
 # 4. Testing prior assumptions - does the answer change if we change the prior?
 # 5. Making the map
-# 6. The same model in a second package (sdmTMB), and comparing the two
+# 6. The same model using the sdmTMB package
+# 7. (optional) Comparing the outputs
+
+# Why both packages?
+# inlabru runs seperately out of R, and it can crash because of this
+# sdmTMB is slower and does not apply the INLA methodlogy that allows iterations of the analysis, but its fine.
 
 # inlabru - averages over all of the likely settings for the field (Bayesian)
+
 # sdmTMB  - finds the single best setting for the field (maximum likelihood)
 
-# Before you start: run Step 1 of run_analysis.R
+# Set up the scripts:
 
 library(dplyr)
 library(readr)
@@ -41,10 +46,14 @@ depth_label <- paste0(depth_top, "-", depth_bottom, " cm")
 depth_name <- paste0(depth_top, "_", depth_bottom)
 
 
+# ==============================================================
 
-# Step 1 - The prediction grid as a mesh ------
+# Step 1 - Turn the prediction grid into a triangulation mesh
 
-# The same cores and prediction grid used in Part 2A
+# ==============================================================
+
+
+# Import the same core data and prediction grid used in Part 2A
 core_data <- read.csv(stocks_file) |>
   st_as_sf(coords = c("Longitude", "Latitude"), crs = 4326) |>
   st_transform(analysis_crs)
@@ -63,11 +72,13 @@ boundary <- st_read(boundary_file, quiet = TRUE) |>
   st_transform(analysis_crs) |>
   st_make_valid()
 
+# Added a buffer to the AOi because I made it too small
 aoi <- st_buffer(st_union(st_geometry(boundary)), dist = aoi_buffer_m)
 
-# In Part 2A we predicted at the middle of every square cell
-# Here the field is estimated at the corners of a net of triangles (the mesh),
-# then filled in across each triangle. Small triangles in our area, bigger ones outside of it
+
+# Here the continuations spatial field (carbon stock), is estimated at the corners of a net of trianglular features (the mesh),
+# Predictions are then filled in across each triangle
+
 mesh <- fm_mesh_2d(
   loc = core_data,
   boundary = aoi,
@@ -87,44 +98,50 @@ print(mesh_plot)
 
 
 
-# Step 2 - Spatial relationships: the Matérn kernel ------
+# ==================================================================================
 
-# The field uses the same Matérn curve as kriging in Part 2A, but as a correlation:
-# how alike are two places, by how far apart they are?
-# Range - the distance where two places are only about 13% alike (correlation 0.13)
-# Sigma - how much the field goes up and down (log scale)
+# Step 2 - Assess spatial relationships using the Matern Covariance Model ------
 
-# Here is the curve for a range of 300 m and 1000 m
-# (smoothness 1, which is what the mesh method uses in 2D)
+# ===================================================================================
+
+
+# two assumptions we are going to test to see which makes the most sense for our dataL
+
+# 1 is the Range - which is the distance where two places are only about 13% alike (correlation 0.13)
+# 2 is called Sigma - which is how much the field goes up and down
+
+# Here is the curve for a range of 100m, 300 m 500, 1000 m
 distance_m <- seq(0, 2000, by = 10)
 matern_curves <- rbind(
   data.frame(distance_m = distance_m, range = "300 m", correlation = (sqrt(8) * distance_m / 300) * besselK(pmax(sqrt(8) * distance_m / 300, 1e-10), 1)),
-  data.frame(distance_m = distance_m, range = "1000 m", correlation = (sqrt(8) * distance_m / 1000) * besselK(pmax(sqrt(8) * distance_m / 1000, 1e-10), 1))
+  data.frame(distance_m = distance_m, range = "1000 m", correlation = (sqrt(8) * distance_m / 1000) * besselK(pmax(sqrt(8) * distance_m / 1000, 1e-10), 1)),
+  data.frame(distance_m = distance_m, range = "500 m", correlation = (sqrt(8) * distance_m / 500) * besselK(pmax(sqrt(8) * distance_m / 500, 1e-10), 1)),
+  data.frame(distance_m = distance_m, range = "100 m", correlation = (sqrt(8) * distance_m / 100) * besselK(pmax(sqrt(8) * distance_m / 100, 1e-10), 1))
 )
 
 print(
   ggplot(matern_curves, aes(distance_m, correlation, colour = range)) +
     geom_line(linewidth = 1) +
-    labs(x = "Distance between two places (m)", y = "Correlation", colour = "Range",
-         title = "The Matérn kernel") +
+    labs(x = "Distance between two places (m)", y = "Correlation", colour = "Range") +
     theme_minimal()
 )
 
 
+# ========================================================================================
 
 # Step 3 - Incorporating prior information, and fitting the model ------
 
-# The priors, what we believe before we see the data
-# Range - only a 5% chance it is under 300 m (prior_range_m, prior_probability)
-# Sigma - only a 5% chance it is over 2 (prior_sigma, prior_probability)
-# These are called penalised complexity (PC) priors. They lean towards a simple, flat field
+# =======================================================================================
+
+# Now we solve the matern kernel using stochastic partial differential equations form the inalbru package over our mesh
+
 spde <- inla.spde2.pcmatern(
   mesh = mesh,
   prior.range = c(prior_range_m, prior_probability),
   prior.sigma = c(prior_sigma, prior_probability)
 )
 
-# First name the pieces of the model, then say how they add up
+# Then we define the model components
 components <- ~ Intercept(1) + field(geometry, model = spde)
 
 observations <- bru_obs(
@@ -133,16 +150,24 @@ observations <- bru_obs(
   data = core_data
 )
 
+
+
+# This function will crash if you cannot get INLA running
+
+
 inlabru_fit <- bru(components, observations, options = list(num.threads = "1:1"))
 print(summary(inlabru_fit))
 
 
 
+# If this function crashed, please go to step 6 to try the other package that implements this step
+
+# ===================================================
+
 # Step 4 - Testing prior assumptions ------
 
-# 4a. Prior against posterior for the range
-# The PC prior for the range (in 2D) is:  lambda / range^2 x exp(-lambda / range)
-# where lambda = -log(prior_probability) x prior_range_m
+# ===================================================
+
 range_m <- seq(10, 3000, by = 10)
 lambda <- -log(prior_probability) * prior_range_m
 
@@ -162,7 +187,7 @@ prior_plot <- ggplot(rbind(range_prior, range_posterior), aes(range_m, density, 
 
 print(prior_plot)
 
-# 4b. Change the prior and fit again
+# Adjust the prior and fit again
 # If the map changes a lot, the answer comes from our prior, not from our cores
 prior_test <- data.frame(prior_range_m = c(100, 300, 1000))
 prior_test$range_m <- NA
@@ -170,6 +195,7 @@ prior_test$field_sigma <- NA
 prior_test$noise_sd <- NA
 prior_test$middle_stock <- NA
 
+# AI helped write this for loop
 for (j in 1:nrow(prior_test)) {
 
   spde_j <- inla.spde2.pcmatern(
@@ -201,12 +227,12 @@ for (j in 1:nrow(prior_test)) {
 print(prior_test)
 
 
+# ================================================
 
-# Step 5 - Making the map ------
+# Step 5 - Use the predictions to make a new map --
 
-# Take 500 draws from the model, and turn each one back to stock units
-# exp(Intercept + field) alone would be the median. The mean adds half of the noise variance
-# inlabru stores the noise as a precision, 1 / variance, so variance / 2 = 1 / (2 x precision)
+# =====================================================
+
 inlabru_pred <- predict(
   inlabru_fit,
   newdata = pred_points,
@@ -234,9 +260,13 @@ print(inlabru_plot)
 
 
 
-# Step 6 - The same model in sdmTMB, and comparing the two ------
+# ========================================================================
 
-# 6a. Put the data in the format sdmTMB wants: a plain data frame with X and Y in kilometres
+# Step 6 - The steps above but with the sdmTMB package
+
+# ===========================================================================
+
+# Put the data in the sdmTMB format: Data frame with X and Y in kilometres
 core_xy <- st_coordinates(core_data) / 1000
 pred_xy <- st_coordinates(pred_points) / 1000
 
@@ -246,11 +276,12 @@ sdmtmb_data <- core_data |>
 
 sdmtmb_grid <- data.frame(cell_id = pred_points$cell_id, X = pred_xy[, 1], Y = pred_xy[, 2])
 
-# 6b. The same mesh that inlabru used, with its corners changed to kilometres, and the same priors
+# The same mesh that inlabru used, with its corners changed to kilometres, and the same priors
 mesh_km <- mesh
 mesh_km$loc <- mesh$loc / 1000
 mesh_km$crs <- NULL
 sdmtmb_mesh <- make_mesh(sdmtmb_data, xy_cols = c("X", "Y"), mesh = mesh_km)
+plot(sdmtmb_mesh)
 
 sdmtmb_priors <- sdmTMBpriors(
   matern_s = pc_matern(
@@ -261,7 +292,8 @@ sdmtmb_priors <- sdmTMBpriors(
   )
 )
 
-# 6c. Fit the model. spatial = "on" adds the field, so we only write the intercept (1)
+
+# Fit the model. spatial = "on" adds the field, so we only write the intercept (1)
 sdmtmb_fit <- sdmTMB(
   stock ~ 1,
   data = sdmtmb_data,
@@ -278,25 +310,15 @@ sdmtmb_settings <- tidy(sdmtmb_fit, effects = "ran_pars")
 print(sdmtmb_settings)
 field_sd <- sdmtmb_settings$estimate[sdmtmb_settings$term == "sigma_O"]
 
-# If sigma_O is zero, the best fit is a flat field. The sanity check says to leave it out
-# So we fit again with only the intercept, which gives the same map with a working error
 sdmtmb_final <- sdmtmb_fit
 
-if (field_sd < 0.01) {
-  print("The spatial field is zero, fitting again without it")
-  sdmtmb_final <- sdmTMB(
-    stock ~ 1,
-    data = sdmtmb_data,
-    family = lognormal(link = "log"),
-    spatial = "off"
-  )
-}
-
-# 6d. Predict over the grid. sdmTMB's lognormal family already predicts the mean
 final_settings <- tidy(sdmtmb_final, effects = "ran_pars")
 noise_sd <- final_settings$estimate[final_settings$term == "phi"]
 
-# est is the log of the mean, and est_se is its standard error
+# ----
+# Use the model parameters to predict across mesh ===
+# ---
+
 sdmtmb_pred <- predict(sdmtmb_final, newdata = sdmtmb_grid, se_fit = TRUE)
 
 sdmtmb_map <- cells |>
@@ -316,7 +338,12 @@ sdmtmb_plot <- ggplot(sdmtmb_map) +
 
 print(sdmtmb_plot)
 
-# 6e. Compare the two
+# ==========================================
+
+# ====== (Optional) -Step 7 - Compare outputs
+
+# ================================================
+
 both_maps <- bind_rows(inlabru_map, sdmtmb_map)
 
 comparison_table <- both_maps |>
@@ -375,8 +402,3 @@ ggsave(file.path(output_folder, paste0("inlabru_stock_", depth_name, ".png")), i
 ggsave(file.path(output_folder, paste0("sdmTMB_stock_", depth_name, ".png")), sdmtmb_plot, width = 7, height = 6, dpi = 200)
 ggsave(file.path(output_folder, paste0("model_comparison_", depth_name, ".png")), comparison_plot, width = 9, height = 5, dpi = 200)
 
-# What we found (0-15 cm):
-# inlabru keeps a small field (SD 0.22). sdmTMB's best fit has no field at all
-# With only 12 cores, the data cannot pin down the field, so the two packages handle that uncertainty differently
-# Testing the prior: the range we get back follows the range we put in (170, 804 and 7508 m for priors
-# of 100, 300 and 1000 m), but the map middle only moves from 3.5 to 3.7 kg C/m²

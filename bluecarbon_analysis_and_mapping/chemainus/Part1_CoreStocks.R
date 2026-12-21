@@ -1,4 +1,8 @@
-# Part 1 - From the field sheet to carbon stocks
+# --------------------------------------------------
+
+# Part 1 - Ingest the Digital Data Sheet and calculate stocks
+
+# -----------------------------------------------
 
 # How much carbon is under each square metre at each of our cores?
 
@@ -6,9 +10,8 @@
 # 1. Ingest and organize the Excel workbook (sites, cores and sections)
 # 2. Correct for compaction
 # 3. Look at the profiles, carbon and bulk density down each core
-# 4. Calculate the carbon stock for one depth, 0-15 cm
-# 5. Calculate the carbon stock for every depth interval
-# 6. Save
+# 4. Calculate the carbon stock for one depth, 0-15 cm and Calculate the carbon stock for every depth interval
+# 5. Save
 
 # Before you start: run Step 1 of run_analysis.R
 
@@ -16,7 +19,7 @@ library(readxl)
 library(dplyr)
 library(readr)
 library(ggplot2)
-library(BlueCarbon)
+library(BlueCarbon) # Package for correcting for compationa and calulating C-stocks to defined depths
 
 # The workbook is set in Step 1 of run_analysis.R (field_workbook)
 workbook <- field_workbook
@@ -25,10 +28,13 @@ output_folder <- "outputs/part1_stocks"
 dir.create(output_folder, recursive = TRUE, showWarnings = FALSE)
 
 
+# ======================================================
 
 # Step 1 - Ingest and organize the Excel workbook ------
 
-# Sites - one row per site, with its location and zone
+# ====================================================
+# First organize the data by site
+
 sites <- read_excel(workbook, sheet = "Field Data", skip = 2, col_types = "text") |>
   filter(!is.na(`Site ID`)) |>
   transmute(
@@ -44,7 +50,7 @@ sites <- read_excel(workbook, sheet = "Field Data", skip = 2, col_types = "text"
     site_zone = first(na.omit(site_zone))
   )
 
-# Cores - one row per core, with how far the tube went in and how long the core came out
+# then by each individual core
 cores <- read_excel(workbook, sheet = "Core Log", skip = 2, col_types = "text") |>
   filter(!is.na(`Core ID`)) |>
   transmute(
@@ -65,7 +71,7 @@ cores <- read_excel(workbook, sheet = "Core Log", skip = 2, col_types = "text") 
     zone = coalesce(zone, site_zone)
   )
 
-# Sections - one row per slice of core, with its bulk density and carbon
+# Organize by sections
 sections <- read_excel(workbook, sheet = "Sample Data", skip = 2, col_types = "text") |>
   filter(!is.na(`Section ID`)) |>
   transmute(
@@ -83,10 +89,12 @@ head(cores)
 head(sections)
 
 
+# ===============================================
 
 # Step 2 - Correct for compaction ------
 
-# Pushing the tube into soft mud squashes the core
+# =================================================
+
 # Compaction (%) = how much shorter the core is, out of its full length
 cores <- cores |>
   mutate(
@@ -99,8 +107,8 @@ print(select(cores, `Core ID`, inserted_cm, innerdepth_cm, compaction_pct))
 sections <- sections |>
   left_join(select(cores, `Core ID`, compaction_pct), by = "Core ID")
 
-# decompact() stretches each depth back:   corrected depth = depth / (1 - compaction)
-# and spreads the mass over more volume:   corrected density = density x (1 - compaction)
+# decompact() function corrects compaction by depth:   corrected depth = depth / (1 - compaction)
+# and by volume r more volume:   corrected density = density x (1 - compaction)
 corrected_sections <- decompact(
   df = sections,
   core = "Core ID",
@@ -119,10 +127,14 @@ corrected_sections <- corrected_sections |>
   )
 
 
+# ==============================================
 
-# Step 3 - Look at the profiles ------
+# Step 3 - Visualizing the data -----------------
 
-# Carbon and bulk density against depth, one line for each core
+# ========================================
+
+# Carbon and bulk density depth profile graphs
+
 carbon_plot <- ggplot(corrected_sections, aes(total_carbon_pct, midd, colour = `Site ID`, group = `Core ID`)) +
   geom_path(alpha = 0.5) +
   geom_point(alpha = 0.75) +
@@ -141,9 +153,9 @@ density_plot <- ggplot(corrected_sections, aes(dbd_corrected, midd, colour = `Si
 
 print(density_plot)
 
-# The carbon in each section, then added up down the core
+# Cumulative Carbon Curves
 #   carbon (g/cm²) = density (g/cm³) x carbon fraction x thickness (cm)
-#   x 10 turns g/cm² into kg/m²
+#  Convert units by: x  g/cm² x 1000/100 =  kg/m²
 corrected_sections <- corrected_sections |>
   arrange(`Core ID`, midd) |>
   group_by(`Core ID`) |>
@@ -163,11 +175,14 @@ cumulative_plot <- ggplot(corrected_sections, aes(cumulative_carbon, midd, colou
 print(cumulative_plot)
 
 
+# ====================================================================
 
-# Step 4 - Calculate the carbon stock for one depth, 0-15 cm ------
+# Step 4 - Calculate the carbon stock for different depth intervals
 
-# estimate_oc_stock() adds up the sections down to the depth we give it
-# If a core is shorter than that depth, it extends a straight line through its cumulative carbon
+# =====================================================================
+
+# first we calculate the first 15 cm of sediment
+
 stock_15 <- estimate_oc_stock(
   df = corrected_sections,
   core = "Core ID",
@@ -178,16 +193,17 @@ stock_15 <- estimate_oc_stock(
   oc = "oc"
 )
 
-# The package gives g/cm², multiply by 10 to get kg/m²
+# Convert to kg/m^2
 stock_15$stock_kg_m2 <- stock_15$stock * 10
 print(stock_15)
 
 
-
-# Step 5 - Calculate the carbon stock for every depth interval ------
+# Repeat this for all depth intervals
 
 # First the stock from the surface down to each depth (cumulative)
 stock_cumulative <- select(cores, `Core ID`)
+
+# Note - AI helped to write this loop function
 
 for (bottom in depth_bottoms) {
 
@@ -205,8 +221,9 @@ for (bottom in depth_bottoms) {
   stock_cumulative$maxd <- stock_i$maxd[match(stock_cumulative$`Core ID`, stock_i$core)]
 }
 
-# Then each interval is one depth minus the depth above it, e.g. 15-30 = (0-30) - (0-15)
 stock_increments <- select(stock_cumulative, `Core ID`, maxd)
+
+# Note - AI helped to write this loop function
 
 for (i in 1:length(depth_tops)) {
 
@@ -221,12 +238,14 @@ for (i in 1:length(depth_tops)) {
   }
 }
 
-# maxd is how long each core is. Below that, the stock is extended by the straight line
 print(stock_increments)
 
 
+# =====================================
 
-# Step 6 - Save ------
+# Step 5 - Save outputs  ------
+
+# ====================================
 
 # Add the core locations, which the maps need
 core_info <- select(cores, `Core ID`, `Site ID`, zone, Latitude, Longitude)
@@ -240,6 +259,4 @@ ggsave(file.path(output_folder, "carbon_profiles.png"), carbon_plot, width = 9, 
 ggsave(file.path(output_folder, "density_profiles.png"), density_plot, width = 9, height = 5, dpi = 200)
 ggsave(file.path(output_folder, "cumulative_carbon.png"), cumulative_plot, width = 8, height = 6, dpi = 200)
 
-# What we found:
-# At 0-15 cm the cores hold 1.5 to 4.5 kg C/m². The three MF cores are the lowest
-# The cores are 28 to 71 cm long, so the 30-50 and 50-100 cm stocks are mostly extended
+
